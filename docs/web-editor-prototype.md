@@ -7,7 +7,7 @@ Create the first browser application surface for VRM Fashion Studio without over
 ## Implemented source
 
 - `apps/web`: Vite + React + TypeScript app scaffold.
-- `AvatarViewport`: Three.js scene, camera, lighting, grid, responsive canvas sizing, local GLB/glTF/VRM loading via GLTFLoader and `@pixiv/three-vrm`.
+- `AvatarViewport`: Three.js scene, camera, lighting, grid, responsive canvas sizing, orbit/zoom controls, VRM update loop, and local GLB/VRM loading via GLTFLoader and `@pixiv/three-vrm`.
 - `App`: style selector, workspace navigation, Face/Body control rendering from `@vrm-fashion/editor-model`, parameter state, workspace reset, and model inspector.
 - UI stylesheet: desktop three-column editor and narrow-screen stacked layout.
 
