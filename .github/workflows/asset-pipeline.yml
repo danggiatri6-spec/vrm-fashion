@@ -7,7 +7,7 @@ on:
       - "assets/catalog/**"
       - ".github/workflows/asset-pipeline.yml"
   push:
-    branches: [main]
+    branches: [main, feat/asset-acquisition-pipeline]
     paths:
       - "tools/asset-pipeline/**"
       - "assets/catalog/**"
