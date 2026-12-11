@@ -40,6 +40,9 @@ Avatar · Skin · Face · Hair · Clothing · Accessories · Asset Library · Ex
 - [Two-style character example](examples/avatar-recipes/two-style-character.example.json)
 - [Roadmap](docs/roadmap.md)
 - [Resource catalog](docs/resource-catalog.md)
+- [Development log](docs/development-log.md)
+- [Architecture decision records](docs/decisions/README.md)
+- [Development documentation workflow](docs/development-documentation.md)
 
 ## License
 
