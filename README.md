@@ -40,4 +40,4 @@ The current web app is an early development scaffold. See [web prototype notes](
 - [UV Region Mask Set v1](docs/UV_REGION_MASKS_V1.md)
 - [UV region mask schema](assets/catalog/uv-region-mask.schema.json)
 
-- [Skin system package](packages/skin-system/README.md)
+- [Skin system package](packages/skin-system/README.md)\n- [Skin overlay stack schema](assets/catalog/skin-overlay-stack.schema.json)
