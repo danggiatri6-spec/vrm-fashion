@@ -63,3 +63,25 @@ For each shortlisted candidate:
 - Begin realistic asset validation against MPFB2 + the CC0 MakeHuman system asset pack, using VRM Avatar Maker as a practical export/catalog reference.
 - Keep the anime canonical avatar unselected. Continue searching for a genuinely complete CC0 or otherwise redistributable anime resource set; if none exists, author a complete project-owned set from individually licensed components rather than promoting a partial base mesh.
 - Do not connect semantic face/body sliders to a candidate until its actual morph inventory has been inspected and mapped.
+
+
+## Updated official MPFB2 acquisition findings — 2026-12-11
+
+The official MPFB2 documentation confirms that MPFB2 2.0.8 and later is distributed as a Blender extension, with separate asset-pack downloads. MPFB2 requires Blender 4.2 or newer; the getting-started guide recommends the **MakeHuman system assets** pack as the baseline dependency. MPFB2 and MakeHuman share the same asset formats and system assets, including the base mesh and body modifications.
+
+The upstream license statement is unusually clear and suitable for our intake pipeline: MPFB2 code is GPLv3, while its bundled graphical data is CC0 1.0. The declared asset scope includes base mesh/proxies, targets/modifiers, textures, MHCLO clothing, rigs, poses, expressions and mesh-related JSON. This supports the realistic candidate decision, but does not prove that an unacquired source archive has passed our own topology, UV, morph, skin-weight, and export tests.
+
+The official asset-pack index provides a more precise acquisition plan than a blanket “all MakeHuman assets are CC0” assumption:
+- CC0 system packs and target packs can be considered for the first base-body/morph batch.
+- CC0 material packs include female, male and non-natural skin collections.
+- CC0 mesh packs include hair, dresses, pants, shirts, shoes, gloves and accessories.
+- Some packs are explicitly CC-BY (including selected animal/furry target packs and eye materials); these must be separately attributed and cannot be silently merged into a CC0-only bundle.
+
+**Current decision remains unchanged:** MPFB2/MakeHuman is the primary realistic canonical candidate, but it is not yet approved. The repository still contains no acquired MPFB2 asset archive, no Blender-generated report from a real model, and no verified VRM export from this candidate.
+
+Official references:
+- MPFB2 license split: https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md
+- Asset pack index: https://static.makehumancommunity.org/assets/assetpacks/index.html
+- MPFB2 getting started: https://static.makehumancommunity.org/mpfb/docs/getting_started.html
+- Asset download instructions: https://static.makehumancommunity.org/assets/downloadassets.html
+- MPFB2 vs MakeHuman asset compatibility: https://static.makehumancommunity.org/mpfb/faq/differences_between_mpfb2_and_makehuman.html
