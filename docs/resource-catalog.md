@@ -122,3 +122,31 @@ Static shoes, glasses, bags, hats, and jewelry can be packaged as rigid accessor
 7. Validate in the browser viewer and test equip/unequip.
 8. Write the per-asset manifest and license notice.
 9. Publish the curated pack as a versioned release or Git LFS pack.
+
+
+## MakeHuman Asset Packs: concrete collection targets
+
+The official MakeHuman Asset Packs index is more useful than treating the application installer as one monolithic source. It lists separately downloadable categories and their licenses. Initial collection targets include:
+
+- **CC0 system assets:** proxies, eyes, teeth, system clothes/hair materials and poses.
+- **CC0 targets:** arms, cheeks, ears, hands and nose deformation targets.
+- **CC0 skin materials:** natural female skins, natural male skins and non-natural/stylized skins.
+- **CC0 meshes:** dresses, pants, shirts/tops, shoes/boots, hair, glasses, gloves, hats/caps, beards/moustaches, eyebrows and eyelashes.
+- **CC0 poses:** sitting, sports, standing, dramatic/fantasy and fighting poses.
+- **CC-BY collections:** certain animal/furry target packs and some eye-material packs. These must remain in a separately attributed pack and must not be mixed into a CC0-only release.
+
+Official indexes:
+- https://static.makehumancommunity.org/assets/assetpacks.html
+- https://static.makehumancommunity.org/assets/assetpacks/
+
+This is a source inventory, not a statement that all assets have been downloaded or converted. Each downloaded file still needs an individual sidecar and hash.
+
+## First implementation: local curation pipeline
+
+The repository now contains:
+- `tools/asset-pipeline/asset_pipeline.py`: safe ZIP extraction and provenance/hash catalog generation.
+- `tools/asset-pipeline/README.md`: sidecar format and operating instructions.
+- `assets/catalog/asset-manifest.schema.json`: versioned asset metadata schema.
+- `assets/incoming/README.md`: staging-area rules.
+
+The pipeline deliberately does not infer licenses or claim that an OBJ/FBX is wearable. The next technical stages are MHCLO/OBJ ingestion, canonical skeleton mapping, weight transfer, GLB conversion, preview generation, and VRM validation.
