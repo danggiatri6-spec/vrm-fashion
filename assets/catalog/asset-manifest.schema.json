@@ -37,6 +37,14 @@
         "environment"
       ]
     },
+    "style": {
+      "enum": [
+        "realistic",
+        "anime",
+        "shared"
+      ],
+      "description": "Use shared only when cross-style compatibility is technically validated."
+    },
     "name": {
       "type": "string"
     },
@@ -79,6 +87,27 @@
     },
     "skeletonProfile": {
       "type": "string"
+    },
+    "bodyProfileCompatibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materialWorkflow": {
+      "enum": [
+        "pbr-metallic-roughness",
+        "mtoon",
+        "unlit",
+        "custom",
+        "none"
+      ]
+    },
+    "materialSlots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
     "clothingSlot": {
       "type": "string"
