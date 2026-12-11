@@ -7,7 +7,14 @@
       "sourceUrl": "https://github.com/makehumancommunity/makehuman",
       "licenseId": "CC0-1.0",
       "licenseUrl": "https://www.makehumancommunity.org/about/license.html",
-      "assetCategories": ["body", "morph", "skin", "clothing", "pose", "expression"],
+      "assetCategories": [
+        "body",
+        "morph",
+        "skin",
+        "clothing",
+        "pose",
+        "expression"
+      ],
       "packagingTier": "core",
       "status": "source-approved-awaiting-curation",
       "notes": "Only graphical assets are CC0; MakeHuman application code is AGPL. Keep these records separate."
@@ -18,7 +25,15 @@
       "sourceUrl": "https://github.com/makehumancommunity/mpfb2",
       "licenseId": "CC0-1.0",
       "licenseUrl": "https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md",
-      "assetCategories": ["body", "morph", "skin", "clothing", "rig", "pose", "expression"],
+      "assetCategories": [
+        "body",
+        "morph",
+        "skin",
+        "clothing",
+        "rig",
+        "pose",
+        "expression"
+      ],
       "packagingTier": "standard",
       "status": "source-approved-awaiting-curation",
       "notes": "MPFB2 program code is GPL-3.0. Do not treat the code license as the asset license."
@@ -29,10 +44,47 @@
       "sourceUrl": "https://polyhaven.com/",
       "licenseId": "CC0-1.0",
       "licenseUrl": "https://polyhaven.com/license",
-      "assetCategories": ["pbr-material", "hdri", "environment-model"],
+      "assetCategories": [
+        "pbr-material",
+        "hdri",
+        "environment-model"
+      ],
       "packagingTier": "standard",
       "status": "source-approved-awaiting-selection",
       "notes": "Select assets relevant to avatar skin, clothing, accessories, and preview lighting."
+    },
+    {
+      "id": "sketchfab-user-licensed-assets",
+      "name": "Sketchfab Per-Asset Imports",
+      "sourceUrl": "https://sketchfab.com/",
+      "licenseId": "PER-ASSET-CREATIVE-COMMONS-OR-PAID",
+      "licenseUrl": "https://sketchfab.com/licenses",
+      "assetCategories": [
+        "hair",
+        "clothing",
+        "shoes",
+        "accessory",
+        "character"
+      ],
+      "packagingTier": "optional",
+      "status": "metadata-only-user-authenticated-import",
+      "notes": "Do not bulk mirror. Require user authentication for Download API, exact asset license check, and creator/source attribution carried into downstream exports."
+    },
+    {
+      "id": "mint-cc0-model-candidates",
+      "name": "Mint CC0 Model Candidates",
+      "sourceUrl": "https://mint.gg/free-3d-models/",
+      "licenseId": "CC0-1.0-verify-per-model",
+      "licenseUrl": "https://mint.gg/free-3d-models/collection/clothing-shoes-and-wearables",
+      "assetCategories": [
+        "clothing-prop",
+        "shoes",
+        "wearable-accessory",
+        "human-reference"
+      ],
+      "packagingTier": "optional",
+      "status": "candidate-pending-per-model-review",
+      "notes": "Collection pages describe assets as CC0; verify exact model page, provenance, download terms, and wearable/rigged suitability before bundling."
     }
   ]
 }
