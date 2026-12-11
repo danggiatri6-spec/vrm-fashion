@@ -45,9 +45,9 @@ A style change on an existing avatar is not a material toggle. It creates or upd
 
 ## 3. Canonical avatar foundation
 
-Each supported style is built around a complete, validated canonical avatar resource set, not an abstract UV layout. The canonical package includes body/head geometry, UV sets, skin maps, humanoid rig and weights, face/body morph inventory, material definitions, hair and clothing compatibility contracts, export evidence, and per-component provenance. See [Canonical Avatar Standard v1](CANONICAL_AVATAR_STANDARD_V1.md) and [canonical avatar manifest schema](../assets/catalog/canonical-avatar.schema.json).
+Each supported style is built around a complete, validated canonical avatar resource set, not an abstract UV layout. The canonical package includes body/head geometry, UV sets, skin maps, humanoid rig and weights, face/body morph inventory, material definitions, hair and clothing compatibility contracts, export evidence, and per-component provenance. See [Canonical Avatar Standard v1](CANONICAL_AVATAR_STANDARD_V1.md), [Unified Body Mesh Standard v1](unified-body-mesh-standard.md), and [canonical avatar manifest schema](../assets/catalog/canonical-avatar.schema.json).
 
-Realistic and anime may use separate canonical meshes, UVs, morph targets, and wearable geometry. Both must implement the same editor-level contracts. A VRM import is only a candidate until it passes the complete-package gate. No profile may claim real topology counts, hashes, morph targets, or license permissions before the actual asset is inspected.
+Realistic and anime share canonical body topology, UVs and armature indexing. They use separate style-specific morph profiles, skin artwork/material settings, and may use garment variants where necessary. Both must implement the same editor-level contracts. A VRM import is only a candidate until it passes the complete-package gate. No profile may claim real topology counts, hashes, morph targets, or license permissions before the actual asset is inspected.
 
 ## 4. Avatar composition
 
