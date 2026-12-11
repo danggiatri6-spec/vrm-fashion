@@ -41,6 +41,57 @@ export type MorphValues = Record<string, number>;
 const clamp = (value: number, min: number, max: number): number =>
   Math.min(max, Math.max(min, value));
 
+export type MorphProfileValidation = {
+  valid: boolean;
+  errors: string[];
+};
+
+/**
+ * Validate an asset-authored profile before it is trusted by the runtime.
+ * This checks the profile contract only; mesh/topology compatibility must
+ * still be verified against the actual avatar asset manifest.
+ */
+export function validateMorphProfile(profile: MorphProfile): MorphProfileValidation {
+  const errors: string[] = [];
+  if (!profile.profileId.trim()) errors.push("profileId must not be empty");
+  if (profile.schemaVersion !== "1.0.0") errors.push("unsupported schemaVersion");
+  if (profile.style !== "realistic" && profile.style !== "anime") errors.push("style must be realistic or anime");
+  if (!Array.isArray(profile.controls)) errors.push("controls must be an array");
+
+  const controlIds = new Set<string>();
+  const targetNames = new Set<string>();
+  for (const [index, control] of (Array.isArray(profile.controls) ? profile.controls : []).entries()) {
+    const prefix = `controls[${index}]`;
+    if (!control.controlId.trim()) errors.push(`${prefix}.controlId must not be empty`);
+    if (controlIds.has(control.controlId)) errors.push(`duplicate controlId: ${control.controlId}`);
+    controlIds.add(control.controlId);
+    if (![control.min, control.max, control.default].every(Number.isFinite)) {
+      errors.push(`${prefix} range and default must be finite`);
+    } else {
+      if (control.min >= control.max) errors.push(`${prefix} min must be less than max`);
+      if (control.default < control.min || control.default > control.max) {
+        errors.push(`${prefix} default must be within min/max`);
+      }
+    }
+    if (!Array.isArray(control.mappings) || control.mappings.length === 0) {
+      errors.push(`${prefix} must define at least one mapping`);
+      continue;
+    }
+    for (const [mappingIndex, mapping] of control.mappings.entries()) {
+      const mappingPrefix = `${prefix}.mappings[${mappingIndex}]`;
+      if (!mapping.morphTarget.trim()) errors.push(`${mappingPrefix}.morphTarget must not be empty`);
+      if (targetNames.has(mapping.morphTarget)) errors.push(`duplicate morphTarget mapping: ${mapping.morphTarget}`);
+      targetNames.add(mapping.morphTarget);
+      if (!Number.isFinite(mapping.weightScale)) errors.push(`${mappingPrefix}.weightScale must be finite`);
+      if (mapping.weightOffset !== undefined && !Number.isFinite(mapping.weightOffset)) {
+        errors.push(`${mappingPrefix}.weightOffset must be finite`);
+      }
+    }
+  }
+  return { valid: errors.length === 0, errors };
+}
+
+
 /**
  * Applies a complete semantic value snapshot. Controlled morph targets are
  * reset to zero first, so repeated slider updates never accumulate offsets.
