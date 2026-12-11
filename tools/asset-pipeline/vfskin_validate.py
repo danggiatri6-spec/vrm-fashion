@@ -9,7 +9,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import struct
+from urllib.parse import urlparse
 import sys
 from pathlib import Path, PureWindowsPath
 from typing import Any
@@ -89,8 +91,30 @@ def validate_package(package_root: Path) -> dict[str, Any]:
         return {"valid": False, "issues": ["skin.json root must be an object"],
                 "warnings": [], "effectiveStatus": "HOLD_FOR_LICENSE_REVIEW"}
 
+    allowed_top = {
+        "schemaVersion", "assetId", "displayName", "style", "bodyProfileId",
+        "bodyProfileVersion", "uvProfileId", "uvProfileVersion", "coverage",
+        "materialWorkflow", "normalConvention", "atlasLayout", "textures",
+        "provenance", "curationStatus", "preview"
+    }
+    unknown_top = set(manifest) - allowed_top
+    if unknown_top:
+        issues.append("unknown top-level field(s): " + ", ".join(sorted(unknown_top)))
     if manifest.get("schemaVersion") != SUPPORTED_SCHEMA:
         issues.append(f"schemaVersion must be {SUPPORTED_SCHEMA}")
+    if manifest.get("style") not in {"realistic", "anime", "shared"}:
+        issues.append("style must be realistic, anime or shared")
+    if manifest.get("materialWorkflow") not in {"pbr-metallic-roughness", "mtoon", "unlit"}:
+        issues.append("materialWorkflow is missing or invalid")
+    if "normalConvention" in manifest and manifest["normalConvention"] not in {"opengl-y-plus", "directx-y-minus"}:
+        issues.append("normalConvention is invalid")
+    if "atlasLayout" in manifest and manifest["atlasLayout"] not in {"separate-face-body", "single-atlas"}:
+        issues.append("atlasLayout is invalid")
+    if "preview" in manifest and not isinstance(manifest["preview"], str):
+        issues.append("preview must be a string")
+    asset_id = manifest.get("assetId")
+    if isinstance(asset_id, str) and not re.fullmatch(r"[a-z0-9][a-z0-9-]*", asset_id):
+        issues.append("assetId must use lowercase letters, digits and hyphens")
     for field in ("assetId", "displayName", "style", "bodyProfileId",
                   "bodyProfileVersion", "uvProfileId", "uvProfileVersion"):
         if not isinstance(manifest.get(field), str) or not manifest[field].strip():
@@ -111,10 +135,24 @@ def validate_package(package_root: Path) -> dict[str, Any]:
         if not isinstance(texture, dict):
             issues.append(f"{prefix} must be an object")
             continue
+        allowed_texture_keys = {"role", "file", "width", "height", "channels", "colorSpace", "alphaMeaning"}
+        unknown_texture_keys = set(texture) - allowed_texture_keys
+        if unknown_texture_keys:
+            issues.append(f"{prefix} has unknown field(s): " + ", ".join(sorted(unknown_texture_keys)))
+        required_texture_keys = {"role", "file", "width", "height", "channels", "colorSpace"}
+        missing_texture_keys = required_texture_keys - set(texture)
+        if missing_texture_keys:
+            issues.append(f"{prefix} missing field(s): " + ", ".join(sorted(missing_texture_keys)))
         role, filename = texture.get("role"), texture.get("file")
         if not isinstance(role, str) or not isinstance(filename, str):
             issues.append(f"{prefix} requires string role and file")
             continue
+        if role not in {"face-basecolor", "body-basecolor", "face-normal", "body-normal",
+                        "face-roughness", "body-roughness", "face-ao", "body-ao",
+                        "makeup-overlay", "detail-overlay"}:
+            issues.append(f"{prefix} has unsupported role: {role}")
+        if texture.get("colorSpace") not in {"sRGB", "linear"}:
+            issues.append(f"{prefix} has invalid colorSpace")
         if role in seen_roles:
             issues.append(f"duplicate texture role: {role}")
         seen_roles.add(role)
@@ -155,6 +193,19 @@ def validate_package(package_root: Path) -> dict[str, Any]:
             issues.append(f"provenance[{index}] must be an object")
             license_states.append("HOLD_FOR_LICENSE_REVIEW")
             continue
+        required_provenance = {"creator", "sourceUrl", "licenseId", "licenseUrl", "retrievedAt",
+                               "originalFilename", "sha256", "modificationAllowed", "redistributionAllowed"}
+        missing_provenance = required_provenance - set(record)
+        if missing_provenance:
+            issues.append(f"provenance[{index}] missing field(s): " + ", ".join(sorted(missing_provenance)))
+        for url_field in ("sourceUrl", "licenseUrl"):
+            parsed = urlparse(str(record.get(url_field, "")))
+            if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                issues.append(f"provenance[{index}] has invalid {url_field}")
+        if not re.fullmatch(r"[a-f0-9]{64}", str(record.get("sha256", ""))):
+            issues.append(f"provenance[{index}] sha256 must be 64 lowercase hexadecimal characters")
+        if not isinstance(record.get("modificationAllowed"), bool) or not isinstance(record.get("redistributionAllowed"), bool):
+            issues.append(f"provenance[{index}] permission flags must be booleans")
         if str(record.get("creator", "")).startswith("REPLACE_") or str(record.get("originalFilename", "")).startswith("REPLACE_"):
             warnings.append(f"provenance[{index}] contains placeholder metadata")
         try:
