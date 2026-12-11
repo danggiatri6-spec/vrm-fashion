@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "1.0.0",
+  "assetPacks": [
+    {
+      "id": "makehuman-core-assets",
+      "name": "MakeHuman Core Assets",
+      "sourceUrl": "https://github.com/makehumancommunity/makehuman",
+      "licenseId": "CC0-1.0",
+      "licenseUrl": "https://www.makehumancommunity.org/about/license.html",
+      "assetCategories": ["body", "morph", "skin", "clothing", "pose", "expression"],
+      "packagingTier": "core",
+      "status": "source-approved-awaiting-curation",
+      "notes": "Only graphical assets are CC0; MakeHuman application code is AGPL. Keep these records separate."
+    },
+    {
+      "id": "mpfb2-core-assets",
+      "name": "MPFB2 Bundled Assets",
+      "sourceUrl": "https://github.com/makehumancommunity/mpfb2",
+      "licenseId": "CC0-1.0",
+      "licenseUrl": "https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md",
+      "assetCategories": ["body", "morph", "skin", "clothing", "rig", "pose", "expression"],
+      "packagingTier": "standard",
+      "status": "source-approved-awaiting-curation",
+      "notes": "MPFB2 program code is GPL-3.0. Do not treat the code license as the asset license."
+    },
+    {
+      "id": "polyhaven-materials",
+      "name": "Poly Haven Materials and HDRIs",
+      "sourceUrl": "https://polyhaven.com/",
+      "licenseId": "CC0-1.0",
+      "licenseUrl": "https://polyhaven.com/license",
+      "assetCategories": ["pbr-material", "hdri", "environment-model"],
+      "packagingTier": "standard",
+      "status": "source-approved-awaiting-selection",
+      "notes": "Select assets relevant to avatar skin, clothing, accessories, and preview lighting."
+    }
+  ]
+}
