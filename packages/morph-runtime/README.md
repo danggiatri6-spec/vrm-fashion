@@ -22,3 +22,7 @@ Pass those fields as a `MorphTargetHost`, together with the selected style/body-
 - Missing targets are reported; they are never silently substituted.
 - Procedural vertex deformation, garment fitting, and expression conflict resolution are not implemented here.
 - Runtime tests and browser integration are still required.
+
+## Profile validation
+
+Use `validateMorphProfile(profile)` before applying a profile. It checks schema version, style, unique semantic control IDs, finite and ordered ranges, in-range defaults, non-empty mappings, unique morph target ownership, and finite mapping weights. A valid profile is not proof that it matches a mesh: asset ID, topology fingerprint, and skeleton/body compatibility remain separate asset-pipeline checks.
