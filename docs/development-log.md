@@ -364,3 +364,18 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Located the official MakeHuman system asset ZIP URL; the upstream page reports approximately 267 MB and itemizes the CC0 contents.
 - Added the exact archive URL and a hash-before-extract requirement to the resource catalog.
 - Download attempt from this environment failed because the external asset host could not be resolved. No binary, SHA-256, or Blender audit is claimed; the source URL is ready for a local acquisition step.
+
+
+## 2026-12-11 — MHCLO fitting-map parser
+
+### Implementation
+- Added `tools/asset-pipeline/mhclo_parser.py` to parse MakeHuman/MPFB MHCLO metadata, OBJ/MHMAT/MHW references, exact and barycentric vertex mappings, delete-vertex indices, tags, scale references and source SHA-256.
+- Converted MakeHuman Y-up/Z-depth fitting offsets to Blender Z-up coordinates using the upstream documented mapping `(x, -z, y)`.
+- Added path containment, absolute-path, symlink, file-size, vertex-count and delete-range safety checks.
+- License parsing uses an anchored declaration instead of MPFB's documented loose substring heuristic. An embedded license remains unverified and cannot pass the publication gate.
+- Added parser tests for exact/weighted maps, offsets, deletion ranges, missing/unknown license, false-positive license text, traversal, Windows absolute paths, symlinks, malformed mappings and missing OBJ declarations.
+- Documented the command and limitations in the asset-pipeline README.
+
+### Verification status
+- The new Python tests are committed but a fresh Asset pipeline CI result has not yet been confirmed.
+- No actual upstream MHCLO/OBJ package has been downloaded or used for a real-world compatibility smoke test.
