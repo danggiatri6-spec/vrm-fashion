@@ -1,0 +1,49 @@
+# Asset acquisition and curation pipeline
+
+This pipeline processes files already obtained lawfully from their providers. It does not scrape websites, bypass logins, or infer a license from a filename.
+
+## Workflow
+
+1. Download an asset using the provider's permitted method.
+2. Put it under a staging directory, e.g. \`assets/incoming/makehuman/\`.
+3. Add a sidecar named exactly \`filename.ext.asset-source.json\`.
+4. Run the scanner. Assets without complete provenance are excluded from the catalog.
+5. Resolve all license holds before publishing a pack.
+6. Run technical validation and Blender conversion separately; the current scanner does not claim a model is rigged or VRM-ready.
+
+## Sidecar example
+
+\`\`\`json
+{
+  "assetId": "mh-example-dress-001",
+  "assetType": "clothing",
+  "name": "Example dress",
+  "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+  "creator": "MakeHuman Community / original asset author",
+  "licenseId": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "",
+  "redistributionAllowed": true,
+  "retrievedAt": "2026-12-11",
+  "sourcePack": "Dress 01",
+  "skeletonProfile": "makehuman-default",
+  "clothingSlot": "dress",
+  "occlusionRegions": ["torso", "pelvis", "upper-legs"]
+}
+\`\`\`
+
+For CC-BY assets, set \`licenseId\` to \`CC-BY-4.0\` (or the exact version), set \`redistributionAllowed\` to true only after checking the terms, and fill creator/attribution. Share-alike and non-commercial terms require separate review and must not be silently accepted.
+
+## Commands
+
+\`\`\`bash
+python tools/asset-pipeline/asset_pipeline.py scan --input assets/incoming
+python tools/asset-pipeline/asset_pipeline.py scan --input assets/incoming --output assets/catalog/generated-assets.json
+python tools/asset-pipeline/asset_pipeline.py extract-zip source-pack.zip --to assets/incoming/extracted
+\`\`\`
+
+The ZIP extractor rejects traversal paths, symlinks, excessive file counts, expansion above 8 GiB, and suspicious compression ratios. It does not make untrusted model files safe; scan them and only open files from trusted sources.
+
+## Current limitation
+
+This is the first curation stage. It records and hashes assets. It does not yet download MakeHuman packs, convert MHCLO/OBJ to GLB, transfer weights, generate previews, or validate VRM spring bones. Those require separate, testable adapters.
