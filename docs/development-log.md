@@ -139,3 +139,24 @@ See [Architecture Decision Records](decisions/README.md) and [Dual-Style System]
 - No browser editor implementation has yet been verified.
 
 This is the chronological engineering journal. Record factual progress only; distinguish documentation, implementation, and verified behavior.
+
+
+## 2026-12-11 — VFSkin curation and non-commercial license gate
+
+### Implementation
+- Added VFSkin v1 format specification, JSON Schema, and a deliberately held example manifest.
+- Added a conservative license-status function to the asset scanner.
+- Added CC-BY-NC-4.0 and CC-BY-NC-SA-4.0 metadata support, requiring explicit non-commercial project context, modification permission, redistribution permission, and attribution where applicable.
+- Added tests for non-commercial context, NoDerivatives hold behavior, and CC-BY attribution.
+- Linked the VFSkin specification and schema from the README.
+
+### Verification status
+- Changes are committed to `feat/asset-acquisition-pipeline` and included in draft PR #1.
+- Tests were added but have not been executed in this session.
+- No third-party binary skin assets were downloaded or bundled. The sample manifest remains a placeholder and is not publishable.
+
+### Next tasks
+1. Run the asset-pipeline unit tests in CI.
+2. Add a skin-specific scanner command that validates VFSkin manifests and texture dimensions.
+3. Build a canonical female base-body/UV profile and a neutral test texture with project-owned rights.
+4. Build a Blender surface-transfer prototype and render seam-check test images.
