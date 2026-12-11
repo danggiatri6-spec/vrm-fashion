@@ -58,17 +58,17 @@ MakeHuman/MPFB are import sources and authoring aids, not runtime dependencies a
 
 ### Anime profile
 
-- Body sources: dedicated stylized/anime base meshes; do not assume MakeHuman geometry can become production-quality anime geometry through material changes.
-- Geometry: stylized body and head proportions expressed on the shared canonical topology through validated anime morph profiles.
-- Face: anime eye, nose, mouth, and facial proportion systems with dedicated expression shapes.
-- Skin: stylized color and shading profile; MToon-compatible material configuration where supported.
+- Body sources: prefer the shared canonical body mesh when the requested anime archetype fits its validated morph range; use a separately versioned stylized base only when the required silhouette cannot be achieved without topology changes.
+- Geometry: stylized body and head proportions expressed on the shared canonical topology through validated anime morph profiles. A material swap alone is not considered a full anime conversion.
+- Face: anime eye, nose, mouth, and facial proportion systems with dedicated expression shapes; oversized eye/mouth components may be replaceable assets.
+- Skin: UV-preserving anime skin texture conversion from a compatible realistic skin source, plus a non-destructive stylized color and shading profile; MToon-compatible material configuration where supported.
 - Hair: stylized clumps/cards/meshes with intentional silhouette and spring-bone setup.
 - Clothing: anime-proportioned garment meshes or separately validated variants.
 - Authoring: Blender or other DCC tools may prepare assets; importers normalize them to the shared contracts.
 
 ## 4. Cross-style character variants
 
-A character identity may own more than one avatar variant. Variants can share non-geometric design metadata such as:
+A character identity may own more than one avatar variant. The preferred realistic-to-anime conversion keeps the exact same canonical body mesh, UV coordinates, rig and weights, then derives an anime skin texture in the same UV space and applies validated anime morphs. This path is tracked in [Realistic ↔ Anime Style Conversion v1](realistic-to-anime-style-conversion.md). Variants can share non-geometric design metadata such as:
 
 - Character name and description
 - Palette and color intent
@@ -76,7 +76,7 @@ A character identity may own more than one avatar variant. Variants can share no
 - Outfit concept and wardrobe references
 - Selected expression and pose labels
 
-Both variants retain the same canonical body topology, UV and rig contract. They do not automatically share morph-target names/weights, skin artwork, face-detail assets, hair geometry, or garment variants. A garment is shared only after fit tests across both styles and their supported body-shape ranges. Cross-style conversion is a guided asset-generation workflow and may require replacement or manual review of body, face, hair, and clothing assets.
+Both variants retain the same canonical body topology, UV and rig contract. They do not automatically share morph-target names/weights, skin artwork, face-detail assets, hair geometry, or garment variants. A garment is shared only after fit tests across both styles and their supported body-shape ranges. Cross-style conversion is a guided asset-generation workflow. It must declare whether it is material-only, same-topology morph conversion, or component replacement. It may require manual review or replacement of face-detail, hair, and clothing assets; it must never claim a topology-changing result is same-mesh.
 
 ## 5. Asset taxonomy and storage
 
