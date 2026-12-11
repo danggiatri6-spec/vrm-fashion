@@ -540,4 +540,4 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Root `npm run typecheck` and `npm test` now include the skin-system workspace.
 - The browser preview downsamples large source textures to a maximum 2048-pixel longest edge for bounded preview memory while requiring each mask's original dimensions to match the source texture.
 - The UI rejects masks that decode as colored or non-opaque pixels; the asset package validator remains the authoritative 8-bit grayscale PNG check.
-- Web/package CI #221 passed all stages after the package integration and preview downsampling. CI #222 is running against the final grayscale-input guard.
+- Web/package CI #221 passed all stages after the package integration and preview downsampling. CI #222 passed all stages, including the final grayscale-input guard.
