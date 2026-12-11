@@ -6,7 +6,17 @@ export interface AvatarVariantRecipe {
   bodyAssetId: string;
   morphValues: Record<string, number>;
   equippedAssets: Array<{ assetId: string; slot: string; enabled?: boolean }>;
-  materialWorkflow: "pbr-metallic-roughness" | "mtoon";
+  materialWorkflow: "pbr-metallic-roughness" | "mtoon" | "custom";
+  faceAssetId?: string;
+  skinAssetId?: string;
+  skeletonProfile?: string;
+  bodyProfile?: string;
+  morphProfileId?: string;
+  morphProfileVersion?: string;
+  morphPresetId?: string;
+  expressionPreset?: string;
+  posePreset?: string;
+  exportSettings?: { format?: "vrm-1.0" | "glb"; includeExpressions?: boolean; includeSpringBones?: boolean };
 }
 
 export interface AvatarRecipe {
@@ -14,6 +24,7 @@ export interface AvatarRecipe {
   characterId: string;
   displayName: string;
   description: string;
+  sharedDesign?: Record<string, unknown>;
   variants: AvatarVariantRecipe[];
 }
 
