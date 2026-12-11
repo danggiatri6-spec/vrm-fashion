@@ -193,3 +193,27 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification status
 - The previous asset-pipeline CI run passed all 13 tests.
 - The strict-manifest additions now bring the suite to 15 tests; CI for the latest commit is pending.
+
+
+## 2026-12-11 — Complete canonical avatar foundation
+
+### Decision
+- Adopt a complete avatar resource set as the foundation of each supported style. UV profiles are selected from the actual canonical mesh, not designed independently and retrofitted to arbitrary VRM files.
+- Realistic and anime may have separate canonical geometry, UVs, morph targets and wearable assets while sharing the same application/editor contracts.
+- A VRM file is a candidate/import format, not proof of a complete reusable avatar resource set.
+
+### Artifacts added
+- `docs/CANONICAL_AVATAR_STANDARD_V1.md`: required geometry, UV, skin, rig, deformation, hair, clothing, material, export and provenance evidence; lifecycle states; acceptance criteria.
+- `assets/catalog/canonical-avatar.schema.json`: machine-readable manifest contract.
+- Updated architecture, roadmap and README links.
+
+### Verification and limitations
+- Documentation and schema were committed to `feat/asset-acquisition-pipeline`.
+- No real canonical avatar has been selected, bundled or validated yet. No mesh counts, topology fingerprints, morph inventory or redistribution rights are claimed.
+- The schema is a metadata contract; runtime package validation and actual asset validation remain to be implemented.
+
+### Next tasks
+1. Build a candidate evaluation matrix and inspect complete resource sets, not isolated meshes or skin textures.
+2. Acquire and license-review the strongest realistic and anime candidates.
+3. Implement a manifest validator and Blender-side mesh/UV/rig/morph inspection report.
+4. Only then register concrete canonical body/UV profiles and connect face/body controls to real morph targets.
