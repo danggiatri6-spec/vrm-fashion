@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vrm-fashion.example/schemas/avatar-recipe.schema.json",
+  "title": "VRM Fashion Avatar Recipe",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "characterId",
+    "displayName",
+    "variants"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "characterId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string"
+    },
+    "sharedDesign": {
+      "type": "object",
+      "description": "Non-geometric character intent that may be reused by style variants.",
+      "properties": {
+        "hairColor": {
+          "type": "string"
+        },
+        "eyeColor": {
+          "type": "string"
+        },
+        "palette": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "outfitConcepts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "variantId",
+          "style",
+          "bodyAssetId",
+          "equippedAssets"
+        ],
+        "properties": {
+          "variantId": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]*$"
+          },
+          "style": {
+            "enum": [
+              "realistic",
+              "anime"
+            ]
+          },
+          "bodyAssetId": {
+            "type": "string"
+          },
+          "faceAssetId": {
+            "type": "string"
+          },
+          "skinAssetId": {
+            "type": "string"
+          },
+          "skeletonProfile": {
+            "type": "string"
+          },
+          "bodyProfile": {
+            "type": "string"
+          },
+          "materialWorkflow": {
+            "enum": [
+              "pbr-metallic-roughness",
+              "mtoon",
+              "custom"
+            ]
+          },
+          "morphProfileId": {
+            "type": "string",
+            "description": "Style- and body-profile-specific semantic morph mapping profile."
+          },
+          "morphProfileVersion": {
+            "type": "string"
+          },
+          "morphPresetId": {
+            "type": "string"
+          },
+          "morphValues": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "equippedAssets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "assetId",
+                "slot"
+              ],
+              "properties": {
+                "assetId": {
+                  "type": "string"
+                },
+                "slot": {
+                  "enum": [
+                    "hair",
+                    "headwear",
+                    "face-accessory",
+                    "neck",
+                    "upper-body",
+                    "lower-body",
+                    "dress",
+                    "underwear",
+                    "shoes",
+                    "socks",
+                    "gloves",
+                    "back",
+                    "other"
+                  ]
+                },
+                "materialVariant": {
+                  "type": "string"
+                },
+                "enabled": {
+                  "type": "boolean",
+                  "default": true
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "expressionPreset": {
+            "type": "string"
+          },
+          "posePreset": {
+            "type": "string"
+          },
+          "exportSettings": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "enum": [
+                  "vrm-1.0",
+                  "glb"
+                ]
+              },
+              "includeExpressions": {
+                "type": "boolean"
+              },
+              "includeSpringBones": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

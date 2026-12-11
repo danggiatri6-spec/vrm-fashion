@@ -85,6 +85,28 @@
       "packagingTier": "optional",
       "status": "candidate-pending-per-model-review",
       "notes": "Collection pages describe assets as CC0; verify exact model page, provenance, download terms, and wearable/rigged suitability before bundling."
+    },
+    {
+      "id": "makehuman-official-asset-packs",
+      "name": "MakeHuman Official Asset Packs",
+      "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+      "licenseId": "MIXED-CC0-AND-CC-BY",
+      "licenseUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+      "assetCategories": [
+        "body-proxy",
+        "skin",
+        "hair",
+        "clothing",
+        "shoe",
+        "accessory",
+        "morph-target",
+        "pose",
+        "expression",
+        "material"
+      ],
+      "packagingTier": "core",
+      "status": "source-indexed-awaiting-individual-download-and-validation",
+      "notes": "The official index lists distinct CC0 and CC-BY packs. Keep CC0 and attribution-required assets in separate pack groups; inspect each pack's own license before distribution."
     }
   ]
 }

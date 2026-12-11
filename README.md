@@ -1,43 +1,36 @@
 # VRM Fashion Studio
 
-A browser-based VRM avatar and fashion creation studio with a curated, redistributable starter asset library.
+A browser-based VRM avatar and fashion creation studio with realistic and anime workflows.
 
-## Product goal
+## Quick start
 
-Create, customize, dress, and export humanoid avatars in VRM 1.0 / GLB formats. The editor is designed around a replaceable base body and independent skin, hair, clothing, and accessory assets.
+Requirements: Node.js 20+ and npm 10+.
 
-## The product includes both software and content
+```bash
+npm install
+npm run dev
+```
 
-- Web avatar editor and 3D preview.
-- Base human bodies, body proportions, UV templates, and humanoid rig presets.
-- Realistic and stylized/anime skin and face presets.
-- Hair, clothing, shoes, accessories, materials, and complete sample avatars.
-- Import, conversion, validation, and VRM 1.0 / GLB export tools.
-- A searchable asset browser with source and license metadata.
+Open the local Vite URL printed by the command.
 
-## Core principles
+## Monorepo commands
 
-- **Base body first:** a reusable humanoid body mesh, UV layout, materials, and skeleton.
-- **Independent wearables:** hair, clothing, and accessories remain separate assets and can be equipped or removed without rebuilding the avatar.
-- **Two visual styles:** realistic PBR and stylized/anime MToon pipelines share asset contracts where technically appropriate.
-- **Web-first:** browser-based editing and preview; heavier asset authoring and retopology may use a Blender pipeline.
-- **Interoperability:** prioritize VRM 1.0 and GLB export, with explicit validation of skeleton, materials, expressions, and spring bones.
-- **License-aware asset packs:** code, models, textures, and sample assets have separate provenance and license records.
+- `npm run dev` — start the web editor.
+- `npm run build` — production-build the web editor.
+- `npm run typecheck` — typecheck the app and TypeScript packages.
+- `npm test` — run package unit tests.
 
-## Asset library
+The current web app is an early development scaffold. See [web prototype notes](docs/web-editor-prototype.md) for implemented behavior and limitations.
 
-See [docs/resource-catalog.md](docs/resource-catalog.md) and [assets/catalog/asset-packs.json](assets/catalog/asset-packs.json). The initial approved source candidates are MakeHuman/MPFB graphical assets and Poly Haven CC0 assets. Individual files still require curation, metadata, and compatibility validation before they are shipped.
-
-## Workspaces
-
-Avatar · Skin · Face · Hair · Clothing · Accessories · Asset Library · Export
-
-## Architecture and roadmap
+## Product and asset documentation
 
 - [Architecture](docs/architecture.md)
+- [Dual-style system](docs/dual-style-system.md)
 - [Roadmap](docs/roadmap.md)
 - [Resource catalog](docs/resource-catalog.md)
-
-## License
-
-The repository license and each third-party dependency or asset license must be reviewed before distribution. Do not assume that an open-source tool's code license also covers its bundled models, textures, or generated assets.
+- [Canonical Avatar Standard v1](docs/CANONICAL_AVATAR_STANDARD_V1.md)
+- [Canonical Avatar candidate evaluation](docs/CANONICAL_AVATAR_CANDIDATES.md)
+- [Canonical Avatar manifest schema](assets/catalog/canonical-avatar.schema.json)
+- [VFSkin v1 skin asset format](docs/VFSKIN_FORMAT_V1.md)
+- [VFSkin manifest schema](assets/catalog/vfskin.schema.json)
+- [Asset pipeline](tools/asset-pipeline/README.md)

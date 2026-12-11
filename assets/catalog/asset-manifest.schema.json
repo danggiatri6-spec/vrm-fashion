@@ -1,0 +1,159 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vrm-fashion.example/schemas/asset-manifest.schema.json",
+  "title": "VRM Fashion Asset Manifest",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "assetId",
+    "assetType",
+    "name",
+    "sourceUrl",
+    "creator",
+    "licenseId",
+    "licenseUrl",
+    "redistributionAllowed",
+    "modificationAllowed"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "assetType": {
+      "enum": [
+        "body",
+        "skin",
+        "face",
+        "hair",
+        "clothing",
+        "shoe",
+        "accessory",
+        "material",
+        "pose",
+        "expression",
+        "environment"
+      ]
+    },
+    "style": {
+      "enum": [
+        "realistic",
+        "anime",
+        "shared"
+      ],
+      "description": "Use shared only when cross-style compatibility is technically validated."
+    },
+    "name": {
+      "type": "string"
+    },
+    "sourceUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "creator": {
+      "type": "string"
+    },
+    "licenseId": {
+      "type": "string"
+    },
+    "licenseUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "attribution": {
+      "type": "string"
+    },
+    "redistributionAllowed": {
+      "type": "boolean"
+    },
+    "retrievedAt": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "file": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    },
+    "fileSize": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "skeletonProfile": {
+      "type": "string"
+    },
+    "bodyProfileCompatibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "materialWorkflow": {
+      "enum": [
+        "pbr-metallic-roughness",
+        "mtoon",
+        "unlit",
+        "custom",
+        "none"
+      ]
+    },
+    "materialSlots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "clothingSlot": {
+      "type": "string"
+    },
+    "occlusionRegions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "morphProfileId": {
+      "type": "string",
+      "description": "Compatible semantic morph profile for this exact mesh/topology."
+    },
+    "morphProfileVersion": {
+      "type": "string"
+    },
+    "morphTargets": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "springBoneProfile": {
+      "type": "string"
+    },
+    "curationStatus": {
+      "enum": [
+        "HOLD_FOR_LICENSE_REVIEW",
+        "READY_FOR_TECHNICAL_REVIEW",
+        "TECHNICALLY_VALIDATED",
+        "PUBLISHED"
+      ]
+    },
+    "modificationAllowed": {
+      "type": "boolean",
+      "description": "Explicit permission to modify/adapt this source asset."
+    },
+    "projectUse": {
+      "enum": [
+        "non-commercial",
+        "commercial"
+      ],
+      "description": "Required for non-commercially licensed assets."
+    }
+  },
+  "additionalProperties": true
+}

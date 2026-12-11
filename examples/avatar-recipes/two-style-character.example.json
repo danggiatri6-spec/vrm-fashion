@@ -1,0 +1,82 @@
+{
+  "schemaVersion": "1.0.0",
+  "characterId": "sample-character",
+  "displayName": "Sample Character",
+  "description": "Illustrative project showing two independent visual variants under one character identity.",
+  "sharedDesign": {
+    "hairColor": "#3A2630",
+    "eyeColor": "#6B8FA8",
+    "palette": [
+      "#3A2630",
+      "#6B8FA8",
+      "#D8C6B8"
+    ],
+    "outfitConcepts": [
+      "casual urban",
+      "winter outerwear"
+    ],
+    "notes": "Design metadata is shared; geometry and fitted assets are variant-specific."
+  },
+  "variants": [
+    {
+      "variantId": "sample-character-realistic",
+      "style": "realistic",
+      "bodyAssetId": "REPLACE_WITH_VALIDATED_REALISTIC_BODY_ASSET",
+      "faceAssetId": "REPLACE_WITH_VALIDATED_REALISTIC_FACE_ASSET",
+      "skinAssetId": "REPLACE_WITH_VALIDATED_REALISTIC_SKIN_ASSET",
+      "skeletonProfile": "vrm-humanoid-v1",
+      "bodyProfile": "realistic-female-base-a",
+      "materialWorkflow": "pbr-metallic-roughness",
+      "morphValues": {},
+      "equippedAssets": [
+        {
+          "assetId": "REPLACE_WITH_REALISTIC_HAIR_ASSET",
+          "slot": "hair",
+          "enabled": true
+        },
+        {
+          "assetId": "REPLACE_WITH_REALISTIC_TOP_ASSET",
+          "slot": "upper-body",
+          "enabled": true
+        }
+      ],
+      "expressionPreset": "realistic-neutral",
+      "posePreset": "standing-neutral",
+      "exportSettings": {
+        "format": "vrm-1.0",
+        "includeExpressions": true,
+        "includeSpringBones": true
+      }
+    },
+    {
+      "variantId": "sample-character-anime",
+      "style": "anime",
+      "bodyAssetId": "REPLACE_WITH_VALIDATED_ANIME_BODY_ASSET",
+      "faceAssetId": "REPLACE_WITH_VALIDATED_ANIME_FACE_ASSET",
+      "skinAssetId": "REPLACE_WITH_VALIDATED_ANIME_SKIN_ASSET",
+      "skeletonProfile": "vrm-humanoid-v1",
+      "bodyProfile": "anime-female-base-a",
+      "materialWorkflow": "mtoon",
+      "morphValues": {},
+      "equippedAssets": [
+        {
+          "assetId": "REPLACE_WITH_ANIME_HAIR_ASSET",
+          "slot": "hair",
+          "enabled": true
+        },
+        {
+          "assetId": "REPLACE_WITH_ANIME_TOP_ASSET",
+          "slot": "upper-body",
+          "enabled": true
+        }
+      ],
+      "expressionPreset": "anime-neutral",
+      "posePreset": "standing-neutral",
+      "exportSettings": {
+        "format": "vrm-1.0",
+        "includeExpressions": true,
+        "includeSpringBones": true
+      }
+    }
+  ]
+}

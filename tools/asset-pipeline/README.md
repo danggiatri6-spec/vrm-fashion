@@ -1,0 +1,74 @@
+# Asset acquisition and curation pipeline
+
+This pipeline processes files already obtained lawfully from their providers. It does not scrape websites, bypass logins, or infer a license from a filename.
+
+## Workflow
+
+1. Download an asset using the provider's permitted method.
+2. Put it under a staging directory, e.g. \`assets/incoming/makehuman/\`.
+3. Add a sidecar named exactly \`filename.ext.asset-source.json\`.
+4. Run the scanner. Assets without complete provenance are excluded from the catalog.
+5. Resolve all license holds before publishing a pack.
+6. Run technical validation and Blender conversion separately; the current scanner does not claim a model is rigged or VRM-ready.
+
+## Sidecar example
+
+\`\`\`json
+{
+  "assetId": "mh-example-dress-001",
+  "assetType": "clothing",
+  "name": "Example dress",
+  "sourceUrl": "https://static.makehumancommunity.org/assets/assetpacks.html",
+  "creator": "MakeHuman Community / original asset author",
+  "licenseId": "CC0-1.0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "attribution": "",
+  "redistributionAllowed": true,
+  "modificationAllowed": true,
+  "retrievedAt": "2026-12-11",
+  "sourcePack": "Dress 01",
+  "skeletonProfile": "makehuman-default",
+  "clothingSlot": "dress",
+  "occlusionRegions": ["torso", "pelvis", "upper-legs"]
+}
+\`\`\`
+
+For CC-BY assets, set \`licenseId\` to \`CC-BY-4.0\` (or the exact version), set \`redistributionAllowed\` to true only after checking the terms, and fill creator/attribution. Share-alike and non-commercial terms require separate review and must not be silently accepted.
+
+## Commands
+
+\`\`\`bash
+python tools/asset-pipeline/asset_pipeline.py scan --input assets/incoming
+python tools/asset-pipeline/asset_pipeline.py scan --input assets/incoming --output assets/catalog/generated-assets.json
+python tools/asset-pipeline/asset_pipeline.py extract-zip source-pack.zip --to assets/incoming/extracted
+\`\`\`
+
+The ZIP extractor rejects traversal paths, symlinks, excessive file counts, expansion above 8 GiB, and suspicious compression ratios. It does not make untrusted model files safe; scan them and only open files from trusted sources.
+
+## VFSkin package validation
+
+Validate a package directory containing `skin.json`:
+
+```bash
+python tools/asset-pipeline/vfskin_validate.py examples/skins/vfskin-anime-female.example --json
+```
+
+The first validator release accepts PNG texture files only. It checks the PNG signature and IHDR metadata (dimensions and channel count), safe relative paths, required face/body base-color roles, full-body coverage metadata, strict manifest enums/fields, provenance URLs and SHA-256 format, and the provenance license gate. It does not fully decode pixel data or verify PNG CRCs. WebP is described by the format roadmap but is not accepted by this validator yet.
+
+The validator never promotes a package to `TECHNICALLY_VALIDATED` or `PUBLISHED`; passing means only `READY_FOR_TECHNICAL_REVIEW`. A package with placeholder provenance or a license hold remains on hold.
+
+## Current limitation
+
+This is the first curation stage. It records and hashes assets. It does not yet download MakeHuman packs, convert MHCLO/OBJ to GLB, transfer weights, generate previews, or validate VRM spring bones. Those require separate, testable adapters.
+
+
+## Canonical avatar source-package audit
+
+After downloading a complete source package through the provider's permitted method, unpack it into a staging directory and create an evidence inventory:
+
+```bash
+python tools/asset-pipeline/audit_avatar_package.py assets/incoming/makehuman-source \
+  --output build/reports/makehuman-source-audit.json
+```
+
+The report lists every file, size, SHA-256, extension counts, and filename/extension-based evidence hints. It is intentionally **not an approval tool**: it cannot parse mesh topology, UVs, skin weights, morph deltas, or license scope. Its status always remains `INCOMPLETE_REQUIRES_MANUAL_REVIEW` until separate Blender-side technical inspection and component-by-component license review are completed.
