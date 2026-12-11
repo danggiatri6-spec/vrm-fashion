@@ -72,3 +72,20 @@ python tools/asset-pipeline/audit_avatar_package.py assets/incoming/makehuman-so
 ```
 
 The report lists every file, size, SHA-256, extension counts, and filename/extension-based evidence hints. It is intentionally **not an approval tool**: it cannot parse mesh topology, UVs, skin weights, morph deltas, or license scope. Its status always remains `INCOMPLETE_REQUIRES_MANUAL_REVIEW` until separate Blender-side technical inspection and component-by-component license review are completed.
+
+
+## Blender technical inspection
+
+Run the inspector with Blender's bundled Python and a locally acquired source file:
+
+```bash
+blender --background --python tools/asset-pipeline/inspect_avatar_blender.py -- \
+  assets/incoming/makehuman/base-avatar.blend \
+  build/reports/makehuman-base-avatar-blender.json
+```
+
+The first adapter supports `.blend`, `.glb`, `.gltf`, `.fbx`, and `.obj`. It inventories mesh counts, an index-connectivity topology fingerprint, UV layer names/counts/bounds, shape-key names/ranges, vertex groups and weight coverage counts, material image-node references, and armature bones.
+
+This is **technical evidence, not an approval**. It cannot infer whether morphs are useful facial/body controls, whether weights deform correctly, whether UV islands map to the intended body regions, whether materials look correct, or whether each component may legally be redistributed. Those require visual/DCC review and per-component license evidence. Topology fingerprints are index-sensitive and must not be treated as a cross-remesh identity key.
+
+The pure helper tests run in normal Python CI; Blender itself is not installed in the GitHub Actions job and the DCC integration still requires a real Blender smoke test.
