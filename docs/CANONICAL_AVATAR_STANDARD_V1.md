@@ -55,7 +55,7 @@ A shape variant is compatible only if it preserves vertex count and ordering, fa
 - realistic: realistic proportions, PBR metallic-roughness materials, realistic face/body morph mappings.
 - anime: stylized proportions and facial geometry, MToon-capable materials, anime-specific morph mappings.
 
-Both provide the same semantic editor intents (for example eye spacing, jaw width, shoulder width and waist width), but map them to style-specific morph targets and safe ranges. They do not have to share topology, UVs, textures or garment meshes.
+Both provide the same semantic editor intents (for example eye spacing, jaw width, shoulder width and waist width), but map them to style-specific morph targets and safe ranges. They share canonical body topology, UVs and armature indexing; skin artwork and garment variants may differ.
 
 A style conversion creates or updates a sibling avatar variant. It is not a material toggle.
 
