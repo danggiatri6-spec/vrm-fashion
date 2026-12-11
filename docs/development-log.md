@@ -421,3 +421,9 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification status
 - The Python test suite is now included in Web/package CI on feature-branch pushes. The current CI run is being checked; no MHM parser test result is claimed until that run completes.
 - No real upstream MHM preset has yet been parsed against a downloaded MPFB asset library.
+
+
+### Verification update — 2026-12-11
+- Asset pipeline workflow run #47 passed on commit `4a7d0c2519ad2d5aaa3f9e589e10f71c1bc4b515`: **43 tests passed**, including the new MHCLO and MHM parser suites.
+- Web/package CI run #144 also completed successfully for that commit.
+- The latest development-log-only commit is newer than those code-tested commits; no code changes were made after the tested parser versions.
