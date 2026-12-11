@@ -93,7 +93,7 @@ The pure helper tests run in normal Python CI; Blender itself is not installed i
 
 ## MHCLO clothing/proxy metadata and fitting-map inspection
 
-MHCLO files describe a child mesh (clothing, hair, eyes, proxies and other attached parts) and how its vertices map to the MakeHuman base mesh. The parser below reads the metadata, exact/barycentric vertex mappings, delete-vertex ranges, and linked OBJ/MHMAT/MHW file references:
+MHCLO files describe a child mesh (clothing, hair, eyes, proxies and other attached parts) and how its vertices map to the MakeHuman base mesh. The parser below reads the metadata, exact/barycentric vertex mappings, delete-vertex ranges, and linked OBJ/MHMAT files and the MHW filename hint:
 
 ```bash
 python tools/asset-pipeline/mhclo_parser.py assets/incoming/makehuman/clothes/shirt/shirt.mhclo \
@@ -105,7 +105,7 @@ Safety and interpretation:
 - Exact mappings contain one base vertex index. Barycentric mappings contain three base vertex indices, three weights, and three offsets.
 - MakeHuman stores fitting offsets in Y-up/Z-depth coordinates; the report converts them to Blender Z-up as `(x, -z, y)`.
 - `delete_verts` ranges are expanded with a safety cap.
-- License declarations are extracted only from an anchored license comment. The parser deliberately does not reproduce MPFB's documented loose substring license heuristic.
+- License declarations are extracted only from an anchored license comment. Legacy copyright/license comment lines are preserved for manual review. The parser deliberately does not reproduce MPFB's documented loose substring license heuristic. The MHW field is retained as a hint because MPFB derives the effective filename by convention rather than using that declaration as an authoritative path.
 - An in-file CC0/CC-BY label remains `DECLARED_UNVERIFIED`; missing, custom, NC, SA, or otherwise unknown declarations remain on hold until compared with the official pack/item license and the sidecar provenance.
 - Parsing does not prove that the garment fits, has valid skin weights, or is compatible with the canonical body's topology. The output remains `TECHNICAL_EVIDENCE_COLLECTED_REQUIRES_REVIEW`.
 
