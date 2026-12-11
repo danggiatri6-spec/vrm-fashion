@@ -43,8 +43,13 @@
 
 - [ ] Export VRM 1.0 and GLB.
 - [ ] Validate expressions, humanoid mapping, and spring bones.
-- [ ] Build local asset library and reusable presets.
-- [ ] Add provenance/license report to project export.
+- [ ] Curate and package MakeHuman/MPFB CC0 base bodies, morphs, skin assets, and clothes.
+- [ ] Curate and package selected Poly Haven CC0 PBR materials and HDRIs.
+- [ ] Build an asset importer for per-item licensed sources such as Sketchfab; preserve attribution.
+- [ ] Review additional CC0 clothing, hair, shoe, and accessory sources per individual asset.
+- [ ] Convert and normalize selected assets into compatible GLB/VRM wardrobe packs.
+- [ ] Build searchable local asset library and reusable presets.
+- [ ] Add provenance/license report to project and exported asset packs.
 
 ## Non-goals for the first release
 
