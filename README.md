@@ -29,6 +29,7 @@ The current web app is an early development scaffold. See [web prototype notes](
 - [Roadmap](docs/roadmap.md)
 - [Resource catalog](docs/resource-catalog.md)
 - [Canonical Avatar Standard v1](docs/CANONICAL_AVATAR_STANDARD_V1.md)
+- [Canonical Avatar candidate evaluation](docs/CANONICAL_AVATAR_CANDIDATES.md)
 - [Canonical Avatar manifest schema](assets/catalog/canonical-avatar.schema.json)
 - [VFSkin v1 skin asset format](docs/VFSKIN_FORMAT_V1.md)
 - [VFSkin manifest schema](assets/catalog/vfskin.schema.json)
