@@ -493,3 +493,9 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Added defensive type checks for malformed enum/region/path values so untrusted JSON produces validation errors instead of uncaught type errors.
 - Capped each decoded mask at 16,777,216 pixels (4096 × 4096) to bound image and overlap-check memory use.
 - Added a regression test for unhashable JSON values; the full suite is being re-run by GitHub Actions.
+
+### UV mask composition utility
+- Added uv_mask_compose.py to validate a mask package and combine selected semantic regions using per-pixel maximum blending.
+- The compositor records selected region IDs and source hashes, body/UV profile identity, output hash and conservative review/license state in a sidecar.
+- Added synthetic tests for composition, missing regions, overwrite protection and invalid source packages.
+- Its output can be passed to skin_style_converter.py as the existing grayscale --mask input for region-targeted stylization.
