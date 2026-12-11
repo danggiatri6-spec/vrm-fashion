@@ -14,7 +14,7 @@ from pathlib import Path
 from typing import Any
 
 try:
-    from PIL import Image, ImageEnhance, ImageFilter, ImageOps
+    from PIL import Image, ImageEnhance, ImageFilter
 except ImportError as exc:  # pragma: no cover - exercised by CLI environment
     raise SystemExit(
         "Pillow is required. Install it with: python -m pip install Pillow"
@@ -55,9 +55,12 @@ def _validate_paths(source: Path, output: Path, sidecar: Path) -> None:
 
 
 def _quantize_rgb(image: Image.Image, levels: int) -> Image.Image:
-    """Posterize RGB channels while leaving alpha outside this operation."""
-    bits = max(2, min(8, math.ceil(math.log2(levels))))
-    return ImageOps.posterize(image.convert("RGB"), bits)
+    """Quantize RGB channels to exactly the requested number of tonal levels."""
+    lookup = [
+        round(round(value * (levels - 1) / 255) * 255 / (levels - 1))
+        for value in range(256)
+    ]
+    return image.convert("RGB").point(lookup * 3)
 
 
 def _blend_with_mask(
