@@ -382,3 +382,10 @@ This is the chronological engineering journal. Record factual progress only; dis
 
 - Follow-up hardening preserves legacy free-form license/copyright comments for human review without auto-classifying them, rejects a symlinked MHCLO source, ignores fields beyond the documented nine-value weighted mapping, caps delete-range expansion, and treats the MHW filename field as an informational hint per MPFB's format reference.
 - Added regression tests for legacy license comments, MHW hint semantics, ignored extra mapping fields, and symlinked source files.
+
+
+## 2026-12-11 — Ensure Python asset tests run on feature pushes
+
+- The standalone asset-pipeline workflow's push trigger was restricted to `main`, while feature branch commits were only running the web workflow. To make the new MHCLO tests verifiable before merge, added Python 3.12 setup and `unittest discover` to `.github/workflows/web-ci.yml`.
+- Also expanded the standalone asset-pipeline workflow's push branch filter to include `feat/asset-acquisition-pipeline`.
+- The new Web/package CI run is queued/in progress; do not count the MHCLO tests as passing until its test step completes successfully.
