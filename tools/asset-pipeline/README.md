@@ -153,3 +153,13 @@ python tools/asset-pipeline/skin_style_converter.py source.png anime.png --mask 
 The tool writes a new PNG and a sibling `.style-conversion.json` sidecar containing source/output SHA-256, resolution, parameters, algorithm version, source map classification, license identifier and warnings. It refuses to overwrite source/output files, preserves alpha, requires exact mask dimensions, and marks every result `GENERATED_REQUIRES_REVIEW`. Derivative redistribution is always false until a separate human license review.
 
 **Known MVP limits:** this is Gaussian smoothing plus RGB posterization and modest color/contrast adjustment. It does not recover physically correct albedo, understand skin semantics, repair UV seams, generate missing details, or create MToon material files. A `BAKED_LIGHTING` source requires an explicit opt-in and produces a warning; `UNKNOWN` is also warned. The default classification is UNKNOWN. Do not use the output as a finished skin without a 3D preview and manual review.
+
+## UV semantic region mask packages
+
+UV region masks bind semantic areas to one exact body profile, UV profile and resolution. The v1 contract and validator are documented in [UV Region Mask Set v1](../../docs/UV_REGION_MASKS_V1.md) and [uv-region-mask.schema.json](../../assets/catalog/uv-region-mask.schema.json).
+
+Validate a package containing uv-regions.json:
+
+    python tools/asset-pipeline/uv_region_mask_validate.py assets/incoming/uv-mask-set --json
+
+The validator checks safe paths, symlinks, PNG decoding, 8-bit grayscale mode, dimensions, SHA-256, non-empty masks, required region IDs and optional non-zero pixel overlap. It never certifies anatomical semantics: a valid package is only READY_FOR_HUMAN_REVIEW, and the semanticReviewGranted field is always false. No real mask set is included until a canonical body/UV profile is acquired and manually reviewed.
