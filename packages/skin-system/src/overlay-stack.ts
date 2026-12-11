@@ -51,7 +51,7 @@ const BLEND_MODES = new Set<SkinOverlayBlendMode>(["normal", "multiply", "screen
 const KINDS = new Set<SkinOverlayKind>(["makeup", "freckles", "tattoo", "scar", "detail", "custom"]);
 
 function safeRelativePath(value: string): boolean {
-  if (!value || value.includes("\\\\") || value.startsWith("/") || /^[a-zA-Z]:/.test(value)) return false;
+  if (!value || value.includes("\\") || value.startsWith("/") || /^[a-zA-Z]:/.test(value)) return false;
   const parts = value.split("/");
   return parts.every((part) => part.length > 0 && part !== "." && part !== "..");
 }
