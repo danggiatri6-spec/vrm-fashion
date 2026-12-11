@@ -35,6 +35,7 @@ Avatar · Skin · Face · Hair · Clothing · Accessories · Asset Library · Ex
 ## Architecture and roadmap
 
 - [Architecture](docs/architecture.md)
+- [Dual-style system specification](docs/dual-style-system.md)
 - [Roadmap](docs/roadmap.md)
 - [Resource catalog](docs/resource-catalog.md)
 
