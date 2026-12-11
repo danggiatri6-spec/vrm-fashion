@@ -7,7 +7,7 @@ VRM Fashion Studio is one application with two first-class creation styles:
 - `realistic`: realistic human proportions and physically based materials.
 - `anime`: stylized proportions and anime-oriented shading, including VRM MToon.
 
-This is not two applications and not a material toggle on one universal mesh. The editor, project model, asset browser, wardrobe operations, validation framework, and export workflow are shared. Style-specific bodies, faces, UV layouts, textures, hair geometry, garment geometry, and material presets may be independent.
+This is not two applications or two unrelated body foundations. The editor, project model, asset browser, wardrobe operations, validation framework, and export workflow are shared. Both styles use one canonical body topology, vertex order, UV profile, and armature contract so the core wardrobe can be reused. Realistic and anime use distinct morph profiles, skin artwork/material settings, face styling, and may use style-specific hair or garment variants. See [Unified Body Mesh Standard v1](unified-body-mesh-standard.md).
 
 ## 1. User experience
 
@@ -76,7 +76,7 @@ A character identity may own more than one avatar variant. Variants can share no
 - Outfit concept and wardrobe references
 - Selected expression and pose labels
 
-Do not assume they can share meshes, UVs, textures, morph target topology, garment geometry, or skinning weights. Cross-style conversion is a guided asset-generation workflow and may require replacement or manual review of body, face, hair, and clothing assets.
+Both variants retain the same canonical body topology, UV and rig contract. They do not automatically share morph-target names/weights, skin artwork, face-detail assets, hair geometry, or garment variants. A garment is shared only after fit tests across both styles and their supported body-shape ranges. Cross-style conversion is a guided asset-generation workflow and may require replacement or manual review of body, face, hair, and clothing assets.
 
 ## 5. Asset taxonomy and storage
 
