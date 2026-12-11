@@ -138,15 +138,16 @@ export default function SkinTextureEditor() {
         }
 
         if (showMask && maskPixels) {
-          const overlay = context.createImageData(width, height);
+          const preview = context.getImageData(0, 0, width, height);
           const alphaScale = opacity / 100;
           for (let i = 0; i < maskPixels.length; i += 4) {
-            overlay.data[i] = 126;
-            overlay.data[i + 1] = 93;
-            overlay.data[i + 2] = 230;
-            overlay.data[i + 3] = Math.round(luminance(maskPixels[i], maskPixels[i + 1], maskPixels[i + 2]) * alphaScale * 255);
+            const alpha = luminance(maskPixels[i], maskPixels[i + 1], maskPixels[i + 2]) * alphaScale;
+            if (alpha <= 0) continue;
+            preview.data[i] = Math.round(preview.data[i] * (1 - alpha) + 126 * alpha);
+            preview.data[i + 1] = Math.round(preview.data[i + 1] * (1 - alpha) + 93 * alpha);
+            preview.data[i + 2] = Math.round(preview.data[i + 2] * (1 - alpha) + 230 * alpha);
           }
-          context.putImageData(overlay, 0, 0);
+          context.putImageData(preview, 0, 0);
         }
 
         const regionLabel = REGIONS.find((item) => item.id === activeRegion)?.label;
