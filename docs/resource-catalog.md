@@ -255,3 +255,12 @@ The CC0 index also includes additional packs beyond the first P0/P1 batch, such 
 - AniForge repository and MIT code license: https://github.com/beijixingdeyan/AniForge
 - Base mesh specification: https://github.com/beijixingdeyan/AniForge/blob/main/docs/BASEMESH.md
 - AniForge README documents the ten CC0 base characters and installation path: https://github.com/beijixingdeyan/AniForge#readme
+
+
+### Direct system-pack archive
+
+The official pack page currently links the CC0 system archive at:
+
+`https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip`
+
+The page reports the archive as approximately 267 MB and lists its included source items (including proxy meshes, skins, hair, clothing, eyes, brows, lashes, teeth and tongue) with CC0 declarations. Download it from the official source, then preserve the original ZIP and calculate its SHA-256 before extraction. The archive was **not** downloaded into this development environment in this session, so no archive hash or technical inspection result is recorded.
