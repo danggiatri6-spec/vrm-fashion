@@ -453,3 +453,18 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification update
 - Asset pipeline CI run #49 passed on commit d59cda3089cc434ed3c3a8e22d8f7a39a020e99f: **48 tests passed**, including five new style-conversion schema contract tests.
 - Web/package CI run #164 has completed the Python asset-test step successfully; dependency installation and TypeScript/build stages are still running at the time of this entry.
+
+
+## 2026-12-11 — Deterministic anime skin stylizer MVP
+
+### Implementation
+- Added `tools/asset-pipeline/skin_style_converter.py`: non-destructive PNG stylization using Gaussian smoothing, RGB posterization and controlled saturation/contrast.
+- Supports optional same-resolution grayscale masks, preserves source alpha and output dimensions, hashes source/output, and writes a conversion sidecar with algorithm/version, parameters, source classification and license provenance.
+- Refuses to overwrite source or existing output files. BAKED_LIGHTING inputs require explicit opt-in; UNKNOWN inputs produce a warning.
+- All outputs remain `GENERATED_REQUIRES_REVIEW`; derivative redistribution is never approved automatically.
+- Added nine unit tests and installed Pillow in the asset-pipeline CI workflow.
+- Documented CLI usage and the MVP's limitations in the asset pipeline README and style conversion specification.
+
+### Verification boundaries
+- This is a deterministic image stylizer, not albedo reconstruction, semantic skin segmentation, seam repair, AI inpainting, MToon generation or a 3D preview.
+- No real avatar texture has been converted in this session; tests use synthetic PNG fixtures. A real UV atlas and its corresponding mesh are still required for visual validation.
