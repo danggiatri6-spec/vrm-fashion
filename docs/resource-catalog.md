@@ -237,3 +237,10 @@ The official index also lists additional CC0 packs (including shoes, skirts, sui
 - MPFB2 bundled-asset license: https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md
 
 **Acquisition rule:** the first realistic source package to inspect is the official MPFB2 extension plus the MakeHuman system asset pack and the P0 CC0 packs above. Keep the MPFB2 GPLv3 toolchain outside the browser application's shipped runtime; only bring separately verified asset data and our own conversion outputs into VRM Fashion.
+
+
+### Explicit CC-BY pack boundary (do not include in the CC0-only core)
+
+The current official index lists a broader CC-BY group than only animal/furry targets and eye materials. It includes, among others: Animal 02/03/04; Bodyparts 02/03/06; Dress 02/03; Equipment 02/03; Glasses 02; Hair 02/03; Hats 03/04; Jewelry02; Masks02; Pants02/03; Shirts02/03; Shoes02/03; Skirts02; Suits03/04; Underwear02/03; and System eye materials03. Verify the exact creator/attribution text on each pack page before redistribution. Keep these in a separate attributed catalog/pack rather than describing them as CC0.
+
+The CC0 index also includes additional packs beyond the first P0/P1 batch, such as Hats01/02, Jewelry01, Masks01, Skirts01, Suits01/02/05, Underwear01/04, Bodyparts01/04/05, and the functional Hair editor / Visemes / Faceunits packs. The official index is the source of truth and can change; refresh it before each release.
