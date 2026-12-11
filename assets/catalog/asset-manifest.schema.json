@@ -12,7 +12,8 @@
     "creator",
     "licenseId",
     "licenseUrl",
-    "redistributionAllowed"
+    "redistributionAllowed",
+    "modificationAllowed"
   ],
   "properties": {
     "schemaVersion": {
@@ -141,6 +142,17 @@
         "TECHNICALLY_VALIDATED",
         "PUBLISHED"
       ]
+    },
+    "modificationAllowed": {
+      "type": "boolean",
+      "description": "Explicit permission to modify/adapt this source asset."
+    },
+    "projectUse": {
+      "enum": [
+        "non-commercial",
+        "commercial"
+      ],
+      "description": "Required for non-commercially licensed assets."
     }
   },
   "additionalProperties": true
