@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { stylizeMaskedPixels } from "../../../packages/skin-system/src/index";
 
 const REGIONS = [
   { id: "face", label: "脸部" },
@@ -111,30 +112,14 @@ export default function SkinTextureEditor() {
           sourceContext.drawImage(baseImage, 0, 0);
           sourceContext.filter = "none";
           const styledSource = sourceContext.getImageData(0, 0, width, height);
-          const output = context.createImageData(width, height);
-          const step = 255 / Math.max(2, levels - 1);
-          const saturationFactor = saturation / 100;
-          const contrastFactor = contrast / 100;
-          for (let i = 0; i < original.data.length; i += 4) {
-            const influence = luminance(maskPixels[i], maskPixels[i + 1], maskPixels[i + 2]);
-            if (influence <= 0) {
-              output.data[i] = original.data[i];
-              output.data[i + 1] = original.data[i + 1];
-              output.data[i + 2] = original.data[i + 2];
-              output.data[i + 3] = original.data[i + 3];
-              continue;
-            }
-            const gray = luminance(styledSource.data[i], styledSource.data[i + 1], styledSource.data[i + 2]) * 255;
-            for (let channel = 0; channel < 3; channel++) {
-              let value = gray + (styledSource.data[i + channel] - gray) * saturationFactor;
-              value = (value - 128) * contrastFactor + 128;
-              value = Math.max(0, Math.min(255, value));
-              value = Math.round(value / step) * step;
-              output.data[i + channel] = Math.round(original.data[i + channel] * (1 - influence) + value * influence);
-            }
-            output.data[i + 3] = original.data[i + 3];
-          }
-          context.putImageData(output, 0, 0);
+          const output = stylizeMaskedPixels(original.data, styledSource.data, maskPixels, {
+            levels,
+            saturation: saturation / 100,
+            contrast: contrast / 100,
+          });
+          const outputImage = context.createImageData(width, height);
+          outputImage.data.set(output);
+          context.putImageData(outputImage, 0, 0);
         }
 
         if (showMask && maskPixels) {
