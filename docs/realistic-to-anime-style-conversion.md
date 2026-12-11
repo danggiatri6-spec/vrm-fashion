@@ -196,3 +196,12 @@ The Skin workspace now provides a browser-side, non-destructive preview for the 
 - The pure pixel operation lives in `packages/skin-system` and is covered by unit tests.
 
 This remains a deterministic stylization preview, not AI skin reconstruction or physically correct albedo extraction. The exported browser PNG is diagnostic (and can include the purple mask overlay), not a production skin texture. No mesh UV projection, seam repair, anatomical validation or MToon material authoring is included.
+
+
+## 13. Non-destructive skin overlay stack (2026-12-11)
+
+Added a versioned overlay-stack contract in `assets/catalog/skin-overlay-stack.schema.json` and a dependency-free metadata validator in `packages/skin-system/src/overlay-stack.ts`.
+
+A stack is bound to an exact body profile/version, UV profile/version, resolution and sRGB color space. Each layer has a stable ID, kind (makeup, freckles, tattoo, scar, detail or custom), texture and optional mask paths/hashes, enabled state, opacity, blend mode, explicit ordering, source license/rights and review status. The runtime helper sorts by layer order and derives the active layer list without changing the original BaseColor.
+
+The current implementation validates metadata only. It does not decode layer images, render blend modes, validate mask dimensions/hashes against bytes, project layers to the mesh or verify anatomical placement. The stack and every imported layer remain subject to human and license review; stack approval cannot override an unapproved layer.
