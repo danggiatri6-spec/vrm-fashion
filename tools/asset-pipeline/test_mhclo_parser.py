@@ -52,6 +52,29 @@ class MhcloParserTests(unittest.TestCase):
             result = module.parse_mhclo(source)
             self.assertEqual(result["licenseReview"]["status"], "HOLD_FOR_LICENSE_REVIEW")
 
+    def test_legacy_license_comment_is_preserved_but_not_auto_approved(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = self.make_asset(
+                Path(tmp),
+                "# Copyright MakeHuman Team; released as CC0 in 2020\n"
+                "obj_file shirt.obj\n",
+            )
+            result = module.parse_mhclo(source)
+            self.assertEqual(result["licenseReview"]["status"], "HOLD_FOR_LICENSE_REVIEW")
+            self.assertTrue(result["metadata"]["licenseCommentLines"])
+
+    def test_vertex_bone_weights_declaration_is_kept_as_hint(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = self.make_asset(
+                Path(tmp),
+                "obj_file shirt.obj\nvertexboneweights_file missing-custom.mhw\n",
+            )
+            result = module.parse_mhclo(source)
+            self.assertEqual(
+                result["references"]["vertexBoneWeights"]["resolution"],
+                "MPFB_DERIVES_FILENAME_BY_CONVENTION",
+            )
+
     def test_license_parser_does_not_infer_from_unrelated_by_text(self):
         with tempfile.TemporaryDirectory() as tmp:
             source = self.make_asset(
