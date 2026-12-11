@@ -83,7 +83,7 @@ export function applyMorphValues(
       continue;
     }
 
-    const value = clamp(rawValue, control.min, control.max);
+    const value = clamp(rawValue ?? control.default, control.min, control.max);
     let mappedAny = false;
     for (const mapping of control.mappings) {
       const index = dictionary[mapping.morphTarget];
