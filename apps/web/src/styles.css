@@ -93,3 +93,12 @@ h2{font-size:16px;margin:5px 0 0;font-weight:600}
 .skin-editor{flex:1;overflow:auto}
 .skin-canvas-wrap{flex:1;max-height:none}
 .skin-workspace-help{padding:24px 12px}
+
+.skin-style-controls{border:1px solid #38334a;background:#211e2d;border-radius:8px;padding:10px}
+.skin-toggle{display:flex;align-items:center;gap:7px;color:#e0d6fa;font-size:11px}
+.skin-toggle input{accent-color:#a78bfa}
+.skin-style-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;margin-top:10px}
+.skin-style-grid label{display:grid;grid-template-columns:1fr auto;gap:6px 8px;color:#cbd0dc;font-size:10px}
+.skin-style-grid output{font:10px 'DM Mono',monospace;color:#b9a6ed}
+.skin-style-grid input{grid-column:1/3;width:100%;accent-color:#a78bfa}
+.skin-style-grid input:disabled{opacity:.35}
