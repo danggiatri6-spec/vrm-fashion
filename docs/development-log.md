@@ -160,3 +160,25 @@ This is the chronological engineering journal. Record factual progress only; dis
 2. Add a skin-specific scanner command that validates VFSkin manifests and texture dimensions.
 3. Build a canonical female base-body/UV profile and a neutral test texture with project-owned rights.
 4. Build a Blender surface-transfer prototype and render seam-check test images.
+
+
+## 2026-12-11 — VFSkin package validator
+
+### Implementation
+- Added `tools/asset-pipeline/vfskin_validate.py` with standard-library-only validation for VFSkin v1 packages.
+- Checks manifest version and key identity fields, complete body coverage, unique texture roles/files, required face/body base-color maps, safe package-relative paths, texture existence, PNG signature/IHDR dimensions, and declared channel count.
+- Evaluates every provenance record through the existing license gate. A license hold or explicit hold status keeps the package on hold.
+- The validator cannot promote assets to `TECHNICALLY_VALIDATED` or `PUBLISHED`; those states remain human-review decisions.
+- Added dedicated VFSkin validator tests for valid packages, path traversal, missing textures, dimension mismatch, unsupported WebP input, NoDerivatives holds, and placeholder provenance.
+- Removed duplicate license-gate definitions and duplicate test methods from the original asset-pipeline module/tests.
+
+### Verification status
+- Validator and tests are committed to `feat/asset-acquisition-pipeline`.
+- PNG validation currently checks signature and IHDR metadata; it does not fully decode pixel streams or verify CRCs.
+- VFSkin validator v1 accepts PNG only. WebP support remains future work.
+- GitHub Actions result is pending; do not treat tests as passed until a run is visible.
+
+### Next tasks
+1. Verify the complete asset-pipeline test suite in GitHub Actions and fix any failures.
+2. Add strict manifest validation for every VFSkin schema field.
+3. Define the first project-owned female base-body and UV profile before attempting third-party texture transfer.
