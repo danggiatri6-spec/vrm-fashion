@@ -33,7 +33,8 @@
 - [ ] Audit the VRM Avatar Maker and HumanForge asset pipelines as implementation references.
 - [x] Initial anime candidate search: no complete package yet meets the canonical gate; VRoid sample models are excluded because their terms prohibit use in a character-creation service.
 - [ ] Continue searching for a complete, redistributable anime avatar package or author a project-owned full package from individually cleared components.
-- [ ] Select one canonical avatar per style only after geometry, UV, skin, rig, morphs, hair/clothing compatibility, export and redistribution checks.
+- [ ] Select one canonical body topology/UV/rig foundation shared by both styles after geometry, skin, morph, garment-fit, export and redistribution checks.
+- [ ] Prove realistic and anime silhouettes can both be achieved on the same canonical topology before freezing the body profile.
 - [ ] Compute real mesh topology fingerprints and record exact vertex/triangle counts from acquired assets.
 - [ ] Define canonical semantic humanoid skeleton contract.
 - [ ] Define style-specific body profiles, face controls, morph targets, and body-region groups.
@@ -55,7 +56,8 @@
 ## Milestone 4 — Clothing and accessories
 
 - [ ] Define shared garment slots and style/body compatibility metadata.
-- [ ] Import realistic and anime garment GLB assets as separate variants where needed.
+- [ ] Author garments against the one canonical body topology and armature; add style variants only when fit or visual design requires them.
+- [ ] Validate garment morph/corrective support across realistic and anime body-shape envelopes.
 - [ ] Equip/unequip without modifying the base body.
 - [ ] Implement body-region occlusion.
 - [ ] Add garment material and texture editing for PBR and MToon workflows.
