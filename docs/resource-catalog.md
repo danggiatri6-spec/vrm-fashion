@@ -193,3 +193,10 @@ Every style-bound manifest should set `style` to `realistic` or `anime`; cross-s
 The character/project model may keep realistic and anime variants under one character identity. Variants may share descriptive metadata and design intent, but mesh topology, UVs, textures, morph targets, weights, and fitted garments remain independently addressable unless compatibility is demonstrated.
 
 See [Dual-Style System Specification](dual-style-system.md) for the editor, runtime, and export contracts.
+
+
+## Non-commercial project license policy
+
+VRM Fashion is currently distributed as a non-commercial project. The asset pipeline may consider CC-BY-NC and CC-BY-NC-SA assets only when the exact asset license permits redistribution and the planned modifications, and the sidecar records `projectUse: "non-commercial"`. Attribution must be retained where required. NoDerivatives licenses remain on hold because skin normalization, UV conversion, recoloring, and style conversion create adaptations. A free download or a non-commercial project description is not evidence of redistribution permission. Custom creator terms and platform restrictions take precedence and require documented review.
+
+The scanner is intentionally conservative: it places missing permission fields, missing CC-BY attribution, unknown/custom terms, NoDerivatives terms, and non-commercial assets without an explicit non-commercial project context into `HOLD_FOR_LICENSE_REVIEW`. Passing this automated gate means only that the metadata is internally complete enough for technical review; it is not a legal opinion or final publication approval.
