@@ -200,3 +200,40 @@ See [Dual-Style System Specification](dual-style-system.md) for the editor, runt
 VRM Fashion is currently distributed as a non-commercial project. The asset pipeline may consider CC-BY-NC and CC-BY-NC-SA assets only when the exact asset license permits redistribution and the planned modifications, and the sidecar records `projectUse: "non-commercial"`. Attribution must be retained where required. NoDerivatives licenses remain on hold because skin normalization, UV conversion, recoloring, and style conversion create adaptations. A free download or a non-commercial project description is not evidence of redistribution permission. Custom creator terms and platform restrictions take precedence and require documented review.
 
 The scanner is intentionally conservative: it places missing permission fields, missing CC-BY attribution, unknown/custom terms, NoDerivatives terms, and non-commercial assets without an explicit non-commercial project context into `HOLD_FOR_LICENSE_REVIEW`. Passing this automated gate means only that the metadata is internally complete enough for technical review; it is not a legal opinion or final publication approval.
+
+
+## MPFB2 acquisition baseline — official pack structure and license split
+
+The current MPFB2 distribution is an extension for Blender 4.2 or newer. Since MPFB2 2.0.8, the official documentation recommends installing through Blender's extension platform; the graphical asset packs are downloaded separately. The official getting-started guide identifies **MakeHuman system assets** as the first required pack for a useful setup (skins, eyes, teeth and related system data).
+
+The upstream license split is explicit:
+
+- MPFB2 program code: GPLv3.
+- MPFB2 bundled graphical data: CC0 1.0, including base mesh/proxies, targets and modifiers, textures, MHCLO clothing, rigs, poses, expressions and mesh-related JSON data.
+- MakeHuman community-contributed assets are not automatically covered by the core CC0 statement. Use the license shown for each pack/item and preserve creator attribution where required.
+
+### First acquisition batch
+
+| Priority | Official pack/category | Upstream license evidence | VRM Fashion use | Intake status |
+|---|---|---|---|---|
+| P0 | MakeHuman system assets | CC0 | Base mesh support, proxies, eyes, teeth and system dependencies | Acquire and inspect |
+| P0 | Skins 01 / Skins 02 / Skins 03 | CC0 | Female, male and non-natural skin/material candidates | Acquire and inspect; verify coverage and UV compatibility |
+| P0 | Arms 01 / Cheek 01 / Ears 01 / Hands 01 / Nose 01 | CC0 | Realistic shape-target source candidates | Acquire and inspect; map semantics only after actual target review |
+| P1 | Hair 01 and Hair editor functional pack | CC0 per official pack index | Hair geometry/editor reference and hair asset candidates | Acquire and inspect |
+| P1 | Dress 01, Pants 01, Shirts 01, Shoes 01, Gloves 01 | CC0 per official pack index | First wearable-fitting and occlusion test set | Acquire and inspect |
+| P1 | Poses 01 / Poses 02 and system poses | CC0 | Pose and rig smoke tests | Acquire and inspect |
+| HOLD | Animal 02/03/04 and System eye materials 03 | CC-BY per official pack index | Optional attributed extension pack, not the CC0 core pack | Hold pending attribution records |
+
+The official index also lists additional CC0 packs (including shoes, skirts, suits and underwear) and later additions. Do not hard-code the table above as the complete upstream inventory; refresh the official index during each acquisition batch. A pack's declared license is an intake lead, not a substitute for hashing the downloaded archive and recording the original item-level metadata.
+
+### Official acquisition references
+
+- MPFB2 downloads and extension-platform migration: https://www.makehumancommunity.org/mpfb/downloads.html
+- MPFB2 getting started (Blender version and system asset pack): https://static.makehumancommunity.org/mpfb/docs/getting_started.html
+- Downloading assets and asset-pack installation: https://static.makehumancommunity.org/assets/downloadassets.html
+- Current asset-pack index and category-level license declarations: https://static.makehumancommunity.org/assets/assetpacks/index.html
+- MPFB2 license split and asset scope: https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md
+- MPFB2 source-code license: https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.CODE.md
+- MPFB2 bundled-asset license: https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.ASSETS.md
+
+**Acquisition rule:** the first realistic source package to inspect is the official MPFB2 extension plus the MakeHuman system asset pack and the P0 CC0 packs above. Keep the MPFB2 GPLv3 toolchain outside the browser application's shipped runtime; only bring separately verified asset data and our own conversion outputs into VRM Fashion.
