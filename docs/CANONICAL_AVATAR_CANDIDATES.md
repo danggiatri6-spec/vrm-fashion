@@ -85,3 +85,20 @@ Official references:
 - MPFB2 getting started: https://static.makehumancommunity.org/mpfb/docs/getting_started.html
 - Asset download instructions: https://static.makehumancommunity.org/assets/downloadassets.html
 - MPFB2 vs MakeHuman asset compatibility: https://static.makehumancommunity.org/mpfb/faq/differences_between_mpfb2_and_makehuman.html
+
+
+## Anime candidate re-evaluation — AniForge + CC0 KayKit/Quaternius bases
+
+AniForge is a useful Blender-side reference for a procedural anime/NPR pipeline and a small CC0 base-mesh library. Its README describes ten installed characters (five KayKit Adventurers and five Quaternius humanoids), with rigging and textures, and its base-mesh specification documents GLB/glTF/BLEND ingestion. The assets are installed into the user's Blender configuration directory rather than bundled inside the AniForge plugin ZIP.
+
+However, AniForge's own base-mesh contract currently limits existing base meshes to height scaling and material/lighting changes; it explicitly says head-to-body ratio changes are not yet supported on that route and hair/clothing are not separately swappable. The documented Blink/Smile/Mouth_Open keys are automatically generated heuristically when needed, not evidence of a comprehensive authored face/body morph library. Therefore:
+
+- **Accept as a technical reference and possible CC0 anime starting assets.**
+- **Do not approve as the canonical anime avatar package.**
+- Before using any of its ten character files, download the upstream files, hash them, verify each source license and attribution record, and inspect the actual geometry, UVs, textures, rig/weights and expressions in Blender.
+- If a KayKit/Quaternius base is selected, VRM Fashion must add its own validated face/body morph system, skin/material coverage, separable hair and clothing interfaces, and export-tested VRM humanoid mapping.
+
+References:
+- AniForge README and stated asset-install behavior: https://github.com/beijixingdeyan/AniForge
+- AniForge base-mesh contract: https://github.com/beijixingdeyan/AniForge/blob/main/docs/BASEMESH.md
+- AniForge license: https://github.com/beijixingdeyan/AniForge/blob/main/LICENSE
