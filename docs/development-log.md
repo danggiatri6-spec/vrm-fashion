@@ -182,3 +182,14 @@ This is the chronological engineering journal. Record factual progress only; dis
 1. Verify the complete asset-pipeline test suite in GitHub Actions and fix any failures.
 2. Add strict manifest validation for every VFSkin schema field.
 3. Define the first project-owned female base-body and UV profile before attempting third-party texture transfer.
+
+
+## 2026-12-11 — Strict VFSkin manifest gate
+
+### Implementation
+- Extended the VFSkin validator to reject unknown top-level and texture fields, invalid style/material/normal/atlas enums, malformed asset IDs, incomplete provenance, invalid source/license URLs, malformed SHA-256 strings, non-boolean permission flags, invalid texture dimensions, and malformed coverage arrays.
+- Added regression tests for missing material workflow and invalid provenance hashes.
+
+### Verification status
+- The previous asset-pipeline CI run passed all 13 tests.
+- The strict-manifest additions now bring the suite to 15 tests; CI for the latest commit is pending.
