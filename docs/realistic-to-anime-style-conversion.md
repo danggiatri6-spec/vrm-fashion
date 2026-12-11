@@ -162,3 +162,25 @@ Generated output status begins as GENERATED_REQUIRES_REVIEW. It must never be au
 - Do not silently remesh or change canonical topology during same-mesh conversion.
 - Do not publish generated textures without source-license and derivative-rights review.
 - Do not claim real-time AI texture generation until implemented and benchmarked.
+
+
+## 11. Prototype implementation status (2026-12-11)
+
+The repository now contains a deterministic PNG stylization MVP at `tools/asset-pipeline/skin_style_converter.py`.
+
+Implemented:
+- Gaussian smoothing, RGB posterization and restrained saturation/contrast controls.
+- Optional same-resolution grayscale mask (white applies stylization; black preserves source pixels).
+- PNG alpha preservation and exact source/output dimensions.
+- Source/output SHA-256 sidecar, algorithm version, input classification, parameter record and warnings.
+- Refusal to overwrite source or existing outputs.
+- `BAKED_LIGHTING` explicit opt-in and `UNKNOWN` warning behavior.
+- Every output remains `GENERATED_REQUIRES_REVIEW`; redistribution is never automatically allowed.
+
+Not implemented:
+- Physically correct albedo extraction or baked-light removal.
+- Semantic face/body segmentation, UV island/seam detection or seam repair.
+- AI inpainting, texture synthesis, MToon material generation or browser preview.
+- Actual VRM mesh/UV/rig compatibility verification.
+
+The prototype is intentionally an image stylizer only. It must not be described as a complete realistic-skin-to-anime-skin conversion until it has been tested on real UV atlases and reviewed on the corresponding 3D avatar.
