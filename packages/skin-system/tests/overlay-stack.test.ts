@@ -36,6 +36,9 @@ describe("skin overlay stack", () => {
     expect(result.errors.some((error) => error.includes("Duplicate layerId"))).toBe(true);
     expect(result.errors.some((error) => error.includes("unique"))).toBe(true);
     expect(result.errors.some((error) => error.includes("safe relative path"))).toBe(true);
+    const windowsPath = structuredClone(base);
+    windowsPath.layers[0] = { ...windowsPath.layers[0], file: "layers\\\\..\\\\outside.png" };
+    expect(validateSkinOverlayStack(windowsPath).errors.some((error) => error.includes("safe relative path"))).toBe(true);
   });
 
   it("requires a mask hash when a mask file is supplied", () => {
