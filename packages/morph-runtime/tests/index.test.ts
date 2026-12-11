@@ -5,9 +5,10 @@ const profile: MorphProfile = {
   profileId: "test-realistic",
   schemaVersion: "1.0.0",
   style: "realistic",
+  assetProfile: "test-human-v1",
   controls: [
-    { controlId: "face.jaw.width", min: -1, max: 1, default: 0, mappings: [{ morphTarget: "JawWide", weightScale: 1 }] },
-    { controlId: "body.waist.width", min: 0, max: 1, default: 0.25, mappings: [{ morphTarget: "WaistWide", weightScale: 1 }] }
+    { controlId: "face.jaw.width", group: "jaw-chin", labelKey: "face.jaw.width", step: 0.01, min: -1, max: 1, default: 0, mappings: [{ morphTarget: "JawWide", weightScale: 1 }] },
+    { controlId: "body.waist.width", group: "midsection", labelKey: "body.waist.width", step: 0.01, min: 0, max: 1, default: 0.25, mappings: [{ morphTarget: "WaistWide", weightScale: 1 }] }
   ]
 };
 
