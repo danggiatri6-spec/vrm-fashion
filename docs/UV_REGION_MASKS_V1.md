@@ -43,7 +43,7 @@ Run:
 
     python tools/asset-pipeline/uv_region_mask_validate.py assets/incoming/uv-mask-set --json
 
-The validator verifies manifest fields, safe relative paths, symlink rejection, PNG decoding, grayscale mode, dimensions, non-empty masks, SHA-256, required-region presence and optional overlap policy. It is bounded to 67,108,864 pixels per mask.
+The validator verifies manifest fields, safe relative paths, symlink rejection, PNG decoding, grayscale mode, dimensions, non-empty masks, SHA-256, required-region presence and optional overlap policy. It is bounded to 16,777,216 pixels per mask (4096 × 4096).
 
 A structurally valid package is only READY_FOR_HUMAN_REVIEW. The validator always returns semanticReviewGranted: false; it cannot tell whether a mask actually covers the face, neck, torso or limbs on the mesh. Anatomical correctness requires opening the mask on the declared UV layout and checking it against the corresponding mesh in a 3D viewer. License flags are evidence only and are not legal approval.
 
