@@ -55,9 +55,13 @@ A shape variant is compatible only if it preserves vertex count and ordering, fa
 - realistic: realistic proportions, PBR metallic-roughness materials, realistic face/body morph mappings.
 - anime: stylized proportions and facial geometry, MToon-capable materials, anime-specific morph mappings.
 
-Both provide the same semantic editor intents (for example eye spacing, jaw width, shoulder width and waist width), but map them to style-specific morph targets and safe ranges. They share canonical body topology, UVs and armature indexing; skin artwork and garment variants may differ.
+Both provide the same semantic editor intents (for example eye spacing, jaw width, shoulder width and waist width), but map them to style-specific morph targets and safe ranges.
 
-A style conversion creates or updates a sibling avatar variant. It is not a material toggle.
+**Preferred conversion path:** realistic and anime variants may reference the exact same canonical body/head mesh, UV profile, vertex order, topology, humanoid rig and skin weights. Anime skin artwork is regenerated in the existing UV space, while the material changes from PBR to MToon and validated topology-preserving morphs create the stylized silhouette. This is the primary same-mesh workflow.
+
+Some anime archetypes require different eye, mouth, eyelid or head-detail components. These may be replaceable components or separately versioned head profiles; they must not be misrepresented as same-mesh conversion. Extreme stylization that requires remeshing is outside the same-mesh path.
+
+A style conversion creates or updates a sibling avatar variant, preserving the realistic source. It is not merely a material toggle. See [Realistic to Anime Style Conversion v1](realistic-to-anime-style-conversion.md) and [style conversion profile schema](../assets/catalog/style-conversion-profile.schema.json).
 
 ## 6. Resource acquisition and license gate
 
