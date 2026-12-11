@@ -13,7 +13,7 @@ from typing import Any
 from PIL import Image
 
 REGIONS = {"face", "neck", "torso", "arms", "hands", "legs", "feet"}
-MAX_PIXELS = 67_108_864
+MAX_PIXELS = 16_777_216  # 4096 x 4096 per mask
 
 
 class UVMaskError(Exception):
@@ -92,7 +92,7 @@ def validate_package(package_root: Path) -> dict[str, Any]:
     if manifest.get("maskValueSemantics") != "0=outside,255=full-influence,intermediate=partial-influence":
         issues.append("maskValueSemantics is invalid")
     overlap_policy = manifest.get("overlapPolicy")
-    if overlap_policy not in {"DISALLOW", "ALLOW"}:
+    if not isinstance(overlap_policy, str) or overlap_policy not in {"DISALLOW", "ALLOW"}:
         issues.append("overlapPolicy must be DISALLOW or ALLOW")
 
     required = manifest.get("requiredRegions")
@@ -189,9 +189,10 @@ def validate_package(package_root: Path) -> dict[str, Any]:
             warnings.append("source modification permission is not confirmed")
         if provenance.get("redistributionAllowed") is not True:
             warnings.append("source redistribution permission is not confirmed")
-    if manifest.get("reviewStatus") not in {"NOT_REVIEWED", "SEMANTICS_REVIEWED"}:
+    review_status = manifest.get("reviewStatus")
+    if not isinstance(review_status, str) or review_status not in {"NOT_REVIEWED", "SEMANTICS_REVIEWED"}:
         issues.append("reviewStatus is invalid")
-    if manifest.get("reviewStatus") != "SEMANTICS_REVIEWED":
+    if review_status != "SEMANTICS_REVIEWED":
         warnings.append("anatomical meaning and UV placement have not been human-reviewed")
     warnings.append("validator checks file integrity and mask structure, not anatomical correctness")
     return {
