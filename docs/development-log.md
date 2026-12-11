@@ -541,3 +541,17 @@ This is the chronological engineering journal. Record factual progress only; dis
 - The browser preview downsamples large source textures to a maximum 2048-pixel longest edge for bounded preview memory while requiring each mask's original dimensions to match the source texture.
 - The UI rejects masks that decode as colored or non-opaque pixels; the asset package validator remains the authoritative 8-bit grayscale PNG check.
 - Web/package CI #221 passed all stages after the package integration and preview downsampling. CI #222 passed all stages, including the final grayscale-input guard.
+
+
+## 2026-12-11 — Non-destructive skin overlay stack foundation
+
+### Implementation
+- Added `assets/catalog/skin-overlay-stack.schema.json` for versioned, independently addressable skin detail layers.
+- Added `packages/skin-system/src/overlay-stack.ts` with validation for body/UV profile binding, resolution, sRGB, stable layer IDs, safe relative paths, SHA-256 declarations, optional mask provenance, opacity, blend mode, unique order, explicit license rights and review status.
+- Added deterministic layer ordering and active-layer selection (enabled with opacity above zero).
+- Added four unit tests for ordering, disabled layers, duplicate IDs/order, path traversal, mask hash requirements, opacity and license-right declarations.
+- Documented that metadata validation does not decode textures, verify file hashes/dimensions, render blend modes or certify anatomical placement.
+
+### Verification status
+- Implementation and tests are committed to the feature branch. GitHub Actions must complete before the new tests are considered passing.
+- No browser layer-stack UI, image compositing engine or real-avatar UV overlay validation is claimed.
