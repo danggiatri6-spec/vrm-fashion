@@ -389,3 +389,21 @@ This is the chronological engineering journal. Record factual progress only; dis
 - The standalone asset-pipeline workflow's push trigger was restricted to `main`, while feature branch commits were only running the web workflow. To make the new MHCLO tests verifiable before merge, added Python 3.12 setup and `unittest discover` to `.github/workflows/web-ci.yml`.
 - Also expanded the standalone asset-pipeline workflow's push branch filter to include `feat/asset-acquisition-pipeline`.
 - The new Web/package CI run is queued/in progress; do not count the MHCLO tests as passing until its test step completes successfully.
+
+
+## 2026-12-11 — Unified body mesh and wardrobe compatibility decision
+
+### Decision
+- Accepted one canonical full-body topology, vertex order, UV profile and armature/weight-index contract for both realistic and anime styles.
+- Style differences are expressed through style-specific morph profiles, skin artwork/materials, face styling, hair, and validated garment variants rather than independent body topology families.
+- Garments must target the canonical body profile and declare supported morph ranges; cross-style sharing requires fit/deformation validation.
+- External VRM/GLB files are import candidates only until topology, UV, rig and morph compatibility are measured.
+
+### Documentation
+- Added `docs/unified-body-mesh-standard.md`.
+- Updated canonical avatar, dual-style, architecture, roadmap and ADR documentation.
+
+### Verification status
+- This is an accepted architecture contract, not a claim that the canonical mesh has already been acquired or selected.
+- No real topology fingerprint, vertex count, UV hash, garment fit test or cross-style deformation result is claimed yet.
+- Next gate is to evaluate candidate meshes and prove realistic/anime silhouettes plus one test garment on the same topology before freezing the profile.
