@@ -240,3 +240,21 @@ This is the chronological engineering journal. Record factual progress only; dis
 2. Expand recipe round-trip preservation to all schema fields, including equipped assets, material variants, expressions, poses, and export settings.
 3. Add explicit recipe schema validation in CI.
 4. Bind style-specific morph profiles to actual redistributable base meshes before enabling live deformation.
+
+
+## 2026-12-11 — Canonical avatar candidate research
+
+### Findings
+- Shortlisted MakeHuman / MPFB2 CC0 asset data as the primary realistic candidate. Its documented asset set includes a stable basemesh, morph targets, rigs, textures, clothes, poses and expressions. MPFB source code is GPLv3 and must remain separately licensed from its CC0 asset data.
+- Identified VRM Avatar Maker as a strong browser/VRM reference: its README describes complete realistic VRM/GLB output, while its generated ASSETS catalog enumerates individual CC0 body, hair, clothing and skin assets.
+- Identified HumanForge as a secondary implementation reference with a documented CC0 MakeHuman/MPFB asset package.
+- Initial anime search did not identify a complete candidate meeting our full geometry/UV/skin/rig/morph/hair/clothing/export gate. AniForge and a CC0 stylized rigged model remain references/components only, not canonical approvals.
+- Excluded VRoid sample models A–Z from built-in canonical assets because the published terms prohibit using their data to develop a character-creation service.
+
+### Artifacts
+- Added docs/CANONICAL_AVATAR_CANDIDATES.md with candidate matrix, evidence links, license boundaries, rejection rationale and required validation steps.
+- Updated roadmap and README.
+
+### Verification status
+- Findings are based on public project documentation and license terms; no candidate binary package has yet been downloaded or inspected in Blender.
+- MPFB2/MakeHuman is a primary candidate, not yet an approved canonical avatar. Anime remains unselected.
