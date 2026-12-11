@@ -38,4 +38,9 @@ describe("Avatar Recipe", () => {
     expect(parsed.variants[0].equippedAssets[0].assetId).toBe("hair-v2");
     expect(parsed.variants[0].expressionPreset).toBe("neutral");
   });
+  it("rejects unsupported equipment slots", () => {
+    const recipe = createAvatarRecipe({ realistic: {}, anime: {} });
+    recipe.variants[0].equippedAssets.push({ assetId: "hat", slot: "unknown-slot" });
+    expect(() => parseAvatarRecipe(recipe)).toThrow("有效的 assetId 或 slot");
+  });
 });
