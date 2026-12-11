@@ -1,0 +1,196 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vrm-fashion.invalid/schemas/style-conversion-profile.schema.json",
+  "title": "VRM Fashion Style Conversion Profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "conversionId",
+    "version",
+    "sourceVariantId",
+    "targetVariantId",
+    "sourceStyle",
+    "targetStyle",
+    "conversionLevel",
+    "canonicalBody",
+    "sourceSkin",
+    "outputSkin",
+    "material",
+    "morphProfile",
+    "provenance",
+    "review"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "conversionId": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "sourceVariantId": { "type": "string", "minLength": 1 },
+    "targetVariantId": { "type": "string", "minLength": 1 },
+    "sourceStyle": { "const": "realistic" },
+    "targetStyle": { "const": "anime" },
+    "conversionLevel": {
+      "enum": [
+        "MATERIAL_ONLY",
+        "SAME_TOPOLOGY_MORPH",
+        "COMPONENT_REPLACEMENT"
+      ]
+    },
+    "canonicalBody": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalAvatarId",
+        "bodyProfileId",
+        "bodyProfileVersion",
+        "uvProfileId",
+        "uvProfileVersion",
+        "meshAssetId",
+        "meshSha256",
+        "topologyFingerprint",
+        "uvCoordinateHash",
+        "armatureProfileId",
+        "skinWeightHash",
+        "sameMeshValidated"
+      ],
+      "properties": {
+        "canonicalAvatarId": { "type": "string" },
+        "bodyProfileId": { "type": "string" },
+        "bodyProfileVersion": { "type": "string" },
+        "uvProfileId": { "type": "string" },
+        "uvProfileVersion": { "type": "string" },
+        "meshAssetId": { "type": "string" },
+        "meshSha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "topologyFingerprint": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "uvCoordinateHash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "armatureProfileId": { "type": "string" },
+        "skinWeightHash": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "sameMeshValidated": { "type": "boolean" }
+      }
+    },
+    "sourceSkin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["assetId", "version", "baseColorFile", "sha256", "colorSpace"],
+      "properties": {
+        "assetId": { "type": "string" },
+        "version": { "type": "string" },
+        "baseColorFile": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "colorSpace": { "const": "sRGB" },
+        "licenseRecordId": { "type": "string" }
+      }
+    },
+    "outputSkin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assetId",
+        "version",
+        "baseColorFile",
+        "sha256",
+        "resolution",
+        "colorSpace",
+        "uvProfileId",
+        "uvProfileVersion"
+      ],
+      "properties": {
+        "assetId": { "type": "string" },
+        "version": { "type": "string" },
+        "baseColorFile": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[a-fA-F0-9]{64}$" },
+        "resolution": {
+          "type": "array",
+          "prefixItems": [
+            { "type": "integer", "minimum": 1 },
+            { "type": "integer", "minimum": 1 }
+          ],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "colorSpace": { "const": "sRGB" },
+        "uvProfileId": { "type": "string" },
+        "uvProfileVersion": { "type": "string" },
+        "semanticMasks": { "type": "array", "items": { "type": "string" } },
+        "overlayFiles": { "type": "array", "items": { "type": "string" } },
+        "algorithmId": { "type": "string" },
+        "algorithmVersion": { "type": "string" }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["workflow", "manifestFile"],
+      "properties": {
+        "workflow": { "const": "VRM_MTOON" },
+        "manifestFile": { "type": "string" },
+        "shadeColor": { "type": "string" },
+        "shadeShift": { "type": "number", "minimum": -1, "maximum": 1 },
+        "shadingToony": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rimLighting": { "type": "boolean" },
+        "outline": { "type": "boolean" },
+        "sourceNormalMapAction": {
+          "enum": ["PRESERVE", "ATTENUATE", "DISABLE", "REPLACE"]
+        }
+      }
+    },
+    "morphProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profileId", "version", "appliedControls"],
+      "properties": {
+        "profileId": { "type": "string" },
+        "version": { "type": "string" },
+        "appliedControls": {
+          "type": "object",
+          "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+        }
+      }
+    },
+    "componentReplacements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["componentType", "assetId", "reason"],
+        "properties": {
+          "componentType": {
+            "enum": ["EYES", "MOUTH", "TEETH", "BROWS", "LASHES", "HEAD", "HAIR", "CLOTHING"]
+          },
+          "assetId": { "type": "string" },
+          "reason": { "type": "string" },
+          "topologyChanged": { "type": "boolean" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceLicenseReviewed", "derivativeRedistributionAllowed"],
+      "properties": {
+        "sourceLicenseReviewed": { "type": "boolean" },
+        "derivativeRedistributionAllowed": { "type": "boolean" },
+        "licenseRecordIds": { "type": "array", "items": { "type": "string" } },
+        "attribution": { "type": "string" }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "warnings"],
+      "properties": {
+        "status": {
+          "enum": [
+            "GENERATED_REQUIRES_REVIEW",
+            "TECHNICAL_REVIEW_PASSED",
+            "LICENSE_REVIEW_HOLD",
+            "APPROVED_FOR_PROJECT_USE"
+          ]
+        },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "reviewedBy": { "type": "string" },
+        "reviewedAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  }
+}
