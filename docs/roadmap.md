@@ -3,57 +3,74 @@
 ## Milestone 0 — Repository and technical validation
 
 - [x] Establish product scope and architecture.
+- [x] Define one application with realistic and anime creation styles.
+- [x] Define shared contracts versus style-specific asset profiles.
 - [ ] Inspect repository baseline and add app/tooling scaffold.
 - [ ] Build a dependency and license matrix for candidate projects.
 - [ ] Confirm VRM 1.0 import/export round-trip in a minimal browser prototype.
 
-## Milestone 1 — Web viewer and avatar project
+## Milestone 1 — Shared web editor and avatar project
 
 - [ ] React + TypeScript application shell.
+- [ ] Shared workspace navigation for Body, Face, Skin, Hair, Clothing, Accessories, Library, and Export.
+- [ ] Style selector for Realistic and Anime; render controls from style capabilities.
 - [ ] Three.js viewport with orbit/pan/zoom and lighting controls.
 - [ ] Load local GLB and VRM files.
-- [ ] Save/load a versioned Avatar Recipe JSON.
+- [ ] Save/load a versioned Avatar Recipe with character identity and independent style variants.
 - [ ] Display skeleton and mesh diagnostics.
 
-## Milestone 2 — Base body and skin
+## Milestone 2 — Realistic and anime base bodies
 
-- [ ] Select or generate a licensed base humanoid body.
-- [ ] Define canonical humanoid skeleton and body-region groups.
+- [ ] Define canonical semantic humanoid skeleton contract.
+- [ ] Select or generate a licensed realistic base humanoid body (MakeHuman / MPFB candidates).
+- [ ] Select or create a dedicated anime base body and face; do not treat material conversion as style conversion.
+- [ ] Define style-specific body profiles, face controls, morph targets, and body-region groups.
 - [ ] Support body proportions through morph targets or validated presets.
 - [ ] Add realistic PBR and anime MToon skin profiles.
-- [ ] Add texture import, preview, and replacement.
+- [ ] Add texture import, preview, and replacement for both styles.
 
-## Milestone 3 — Hair
+## Milestone 3 — Hair and expressions
 
-- [ ] Define hair asset manifest and attachment contract.
-- [ ] Equip/unequip hair independently.
-- [ ] Support color/material variants.
+- [ ] Define style-aware hair asset manifest and attachment contract.
+- [ ] Equip/unequip hair independently in both styles.
+- [ ] Support color/material variants and style-specific geometry.
+- [ ] Define shared expression intent mapped to style-specific morph targets.
 - [ ] Validate VRM spring-bone export.
 
-## Milestone 4 — Clothing
+## Milestone 4 — Clothing and accessories
 
-- [ ] Define garment slots and compatibility metadata.
-- [ ] Import skinned garment GLB assets.
+- [ ] Define shared garment slots and style/body compatibility metadata.
+- [ ] Import realistic and anime garment GLB assets as separate variants where needed.
 - [ ] Equip/unequip without modifying the base body.
 - [ ] Implement body-region occlusion.
-- [ ] Add garment material and texture editing.
+- [ ] Add garment material and texture editing for PBR and MToon workflows.
 - [ ] Add fit diagnostics and corrective morph support.
+- [ ] Support rigid and skinned accessories with attachment metadata.
 
-## Milestone 5 — Export and asset library
+## Milestone 5 — Export and curated asset library
 
-- [ ] Export VRM 1.0 and GLB.
-- [ ] Validate expressions, humanoid mapping, and spring bones.
-- [ ] Curate and package MakeHuman/MPFB CC0 base bodies, morphs, skin assets, and clothes.
-- [ ] Curate and package selected Poly Haven CC0 PBR materials and HDRIs.
+- [ ] Export VRM 1.0 and GLB for both styles.
+- [ ] Validate expressions, humanoid mapping, materials, and spring bones.
+- [ ] Curate and package MakeHuman/MPFB CC0 realistic base bodies, morphs, skin assets, and clothes.
+- [ ] Curate dedicated anime base bodies, faces, hair, skins, and garments from sources whose licenses permit redistribution.
+- [ ] Curate selected Poly Haven CC0 PBR materials and HDRIs for realistic previews.
 - [ ] Build an asset importer for per-item licensed sources such as Sketchfab; preserve attribution.
 - [ ] Review additional CC0 clothing, hair, shoe, and accessory sources per individual asset.
 - [ ] Convert and normalize selected assets into compatible GLB/VRM wardrobe packs.
-- [ ] Build searchable local asset library and reusable presets.
+- [ ] Build searchable local asset library with style/license/type filters and reusable presets.
 - [ ] Add provenance/license report to project and exported asset packs.
+
+## Cross-style variant milestone
+
+- [ ] Allow one character identity to own realistic and anime sibling variants.
+- [ ] Share descriptive metadata and design palette where appropriate.
+- [ ] Keep geometry, UVs, textures, morph targets, and fitted garments independently addressable.
+- [ ] Provide explicit conversion/derivative workflow; never silently convert by swapping materials.
 
 ## Non-goals for the first release
 
 - Full browser-based sculpting or garment pattern CAD.
 - Universal automatic fitting for arbitrary body topology.
 - Real-time high-quality cloth simulation on all devices.
+- Automatic lossless conversion between realistic and anime geometry.
 - A public asset marketplace before licensing, moderation, and provenance are implemented.
