@@ -331,3 +331,17 @@ This is the chronological engineering journal. Record factual progress only; dis
 1. Confirm the latest asset-pipeline CI run and inspect its job logs if it fails.
 2. Run a real Blender smoke test against a lawfully acquired MakeHuman/MPFB2 source package.
 3. Record component-level license evidence before admitting any source asset into the bundled template catalog.
+
+
+## 2026-12-11 — Official MPFB2 asset-pack acquisition plan
+
+### Research findings
+- Confirmed from official MPFB2 documentation that MPFB2 2.0.8+ is installed as a Blender extension and uses separately downloaded asset packs; MPFB2 requires Blender 4.2+.
+- Confirmed the upstream license split: MPFB2 code is GPLv3 while bundled graphical assets are CC0 1.0. The declared asset scope includes base mesh/proxies, targets/modifiers, textures, MHCLO clothing, rigs, poses, expressions and mesh-related JSON.
+- Confirmed the official asset-pack index distinguishes CC0 and CC-BY categories. The initial intake plan prioritizes MakeHuman system assets, CC0 skin packs, CC0 realistic deformation targets, hair, clothing and pose packs; CC-BY packs remain separate and require attribution.
+- Updated `docs/resource-catalog.md` and `docs/CANONICAL_AVATAR_CANDIDATES.md` with exact official references and a prioritized acquisition matrix.
+
+### Verification and acquisition status
+- This is a source/license research result only. No asset archive has been downloaded, hashed, unpacked, or inspected in this turn.
+- MPFB2/MakeHuman remains the primary realistic candidate, not an approved canonical avatar.
+- No anime canonical candidate has yet met the complete-avatar package gate.
