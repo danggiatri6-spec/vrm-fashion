@@ -110,3 +110,19 @@ Safety and interpretation:
 - Parsing does not prove that the garment fits, has valid skin weights, or is compatible with the canonical body's topology. The output remains `TECHNICAL_EVIDENCE_COLLECTED_REQUIRES_REVIEW`.
 
 The format reference used for this implementation is the upstream MPFB MHCLO specification: https://github.com/makehumancommunity/mpfb2/blob/master/docs/fileformats/mhclo.md
+
+
+## MHM complete-character recipe inspection
+
+An MHM file is a text recipe for reconstructing a MakeHuman character. It records body modifier values, body-part/clothing asset names and UUIDs, skeleton choice, skin material, and selected display settings; it does **not** embed the referenced mesh, textures, rigs or clothing.
+
+Parse a recipe with:
+
+```bash
+python tools/asset-pipeline/mhm_parser.py assets/incoming/makehuman/presets/character.mhm \
+  --output build/reports/character-mhm.json
+```
+
+The report inventories modifiers and asset references, preserves unknown directives, rejects unsafe skeleton/material paths and non-finite numeric values, and labels the result `RECIPE_PARSED_NOT_A_SELF_CONTAINED_AVATAR`. Asset names/UUIDs still need to be resolved against the acquired MPFB/MakeHuman asset library. A parsed MHM is useful evidence for a complete-avatar recipe, but it cannot pass the canonical-avatar gate without all referenced source assets and Blender/browser validation.
+
+Format reference: https://github.com/makehumancommunity/mpfb2/blob/master/docs/fileformats/mhm.md
