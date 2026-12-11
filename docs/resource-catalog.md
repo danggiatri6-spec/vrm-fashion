@@ -244,3 +244,14 @@ The official index also lists additional CC0 packs (including shoes, skirts, sui
 The current official index lists a broader CC-BY group than only animal/furry targets and eye materials. It includes, among others: Animal 02/03/04; Bodyparts 02/03/06; Dress 02/03; Equipment 02/03; Glasses 02; Hair 02/03; Hats 03/04; Jewelry02; Masks02; Pants02/03; Shirts02/03; Shoes02/03; Skirts02; Suits03/04; Underwear02/03; and System eye materials03. Verify the exact creator/attribution text on each pack page before redistribution. Keep these in a separate attributed catalog/pack rather than describing them as CC0.
 
 The CC0 index also includes additional packs beyond the first P0/P1 batch, such as Hats01/02, Jewelry01, Masks01, Skirts01, Suits01/02/05, Underwear01/04, Bodyparts01/04/05, and the functional Hair editor / Visemes / Faceunits packs. The official index is the source of truth and can change; refresh it before each release.
+
+
+## Anime procedural/reference source: AniForge
+
+[AniForge](https://github.com/beijixingdeyan/AniForge) is a MIT-licensed Blender 4.2+ procedural anime/NPR character generator. Its documentation describes ten CC0 rigged base characters (five KayKit Adventurers and five Quaternius humanoids), installed into the user's Blender configuration directory rather than bundled inside the plugin archive. Its procedural generator and toon-material workflow are useful references for our anime editor and rendering path.
+
+**Intake boundary:** AniForge's own base-mesh contract currently supports height scaling and material/lighting takeover for imported bases; head/body ratio changes and independently swappable hair/clothing are not supported on that route. Blink/Smile/Mouth_Open keys may be generated heuristically. This is not a complete canonical avatar package for VRM Fashion. The ten base files are not included in our repository and have not been downloaded or inspected. Verify the KayKit/Quaternius source terms and preserve the AniForge installer attribution record before any inclusion.
+
+- AniForge repository and MIT code license: https://github.com/beijixingdeyan/AniForge
+- Base mesh specification: https://github.com/beijixingdeyan/AniForge/blob/main/docs/BASEMESH.md
+- AniForge README documents the ten CC0 base characters and installation path: https://github.com/beijixingdeyan/AniForge#readme
