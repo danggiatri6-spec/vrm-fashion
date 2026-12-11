@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vrm-fashion.example/schemas/morph-profile.schema.json",
+  "title": "VRM Fashion Morph Profile",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "style",
+    "assetProfile",
+    "controls"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "profileId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "style": {
+      "enum": [
+        "realistic",
+        "anime"
+      ]
+    },
+    "assetProfile": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "controls": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "controlId",
+          "group",
+          "labelKey",
+          "min",
+          "max",
+          "default",
+          "mappings"
+        ],
+        "properties": {
+          "controlId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_.-]*$"
+          },
+          "group": {
+            "enum": [
+              "face-overall",
+              "eyes",
+              "brows",
+              "nose",
+              "mouth",
+              "cheeks",
+              "jaw-chin",
+              "ears",
+              "body-overall",
+              "upper-body",
+              "midsection",
+              "lower-body",
+              "hands-feet"
+            ]
+          },
+          "labelKey": {
+            "type": "string"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "default": {
+            "type": "number"
+          },
+          "step": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "symmetric": {
+            "type": "boolean",
+            "default": true
+          },
+          "unit": {
+            "type": "string"
+          },
+          "mappings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "morphTarget",
+                "weightScale"
+              ],
+              "properties": {
+                "morphTarget": {
+                  "type": "string"
+                },
+                "weightScale": {
+                  "type": "number"
+                },
+                "weightOffset": {
+                  "type": "number",
+                  "default": 0
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "supportedBodyProfiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
