@@ -127,6 +127,7 @@ def parse_mhclo(path: Path) -> dict:
         "description": None,
         "author": None,
         "licenseRaw": None,
+        "licenseCommentLines": [],
         "objFile": None,
         "materialFile": None,
         "vertexBoneWeightsFile": None,
@@ -145,6 +146,8 @@ def parse_mhclo(path: Path) -> dict:
             continue
 
         if stripped.startswith("#"):
+            if re.search(r"license|copyright|CC0|CC[- ]?BY|AGPL", raw_line, re.IGNORECASE):
+                metadata["licenseCommentLines"].append(stripped)
             match = LICENSE_LINE.match(raw_line)
             if match:
                 metadata["licenseRaw"] = match.group(1).strip()
@@ -255,9 +258,13 @@ def parse_mhclo(path: Path) -> dict:
         material_reference = _safe_reference(source.parent, metadata["materialFile"], "material")
     weights_reference = None
     if metadata["vertexBoneWeightsFile"]:
-        weights_reference = _safe_reference(
-            source.parent, metadata["vertexBoneWeightsFile"], "vertexboneweights"
-        )
+        # The MHCLO field is informational/inert in MPFB; actual MHW discovery
+        # follows a filename convention. Preserve the declaration without
+        # treating it as the authoritative file path.
+        weights_reference = {
+            "declaredPath": metadata["vertexBoneWeightsFile"],
+            "resolution": "MPFB_DERIVES_FILENAME_BY_CONVENTION",
+        }
 
     license_id, license_status = _license_declaration(metadata["licenseRaw"])
     unique_delete_indices = sorted(set(delete_indices))
