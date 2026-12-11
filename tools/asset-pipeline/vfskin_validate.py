@@ -50,8 +50,8 @@ def _safe_texture_path(package_root: Path, relative_name: str) -> Path:
 
 def _read_png_header(path: Path) -> tuple[int, int, int]:
     with path.open("rb") as stream:
-        header = stream.read(26)
-    if len(header) < 26 or header[:8] != PNG_SIGNATURE:
+        header = stream.read(29)
+    if len(header) < 29 or header[:8] != PNG_SIGNATURE:
         raise ValidationError(f"not a supported PNG (signature/IHDR missing): {path.name}")
     ihdr_length = struct.unpack(">I", header[8:12])[0]
     if ihdr_length != 13 or header[12:16] != b"IHDR":
