@@ -449,3 +449,7 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification status
 - Specification and schema are committed. No skin texture conversion code, browser UI, canonical body asset, real same-mesh validation or AI texture generation is claimed yet.
 - Schema syntax and CI checks must be confirmed by the feature-branch workflows.
+
+### Verification update
+- Asset pipeline CI run #49 passed on commit d59cda3089cc434ed3c3a8e22d8f7a39a020e99f: **48 tests passed**, including five new style-conversion schema contract tests.
+- Web/package CI run #164 has completed the Python asset-test step successfully; dependency installation and TypeScript/build stages are still running at the time of this entry.
