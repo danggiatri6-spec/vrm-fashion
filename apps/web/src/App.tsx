@@ -13,13 +13,23 @@ import {
 } from "../../../packages/avatar-recipe/src/index";
 
 const STORAGE_KEY = "vrm-fashion.avatar-recipe.v1";
-function readStoredRecipe() {\n  try {\n    const raw = localStorage.getItem(STORAGE_KEY);\n    return raw ? parseAvatarRecipe(JSON.parse(raw)) : null;\n  } catch {\n    return null;\n  }\n}\n\nconst workspaceItems: { id: EditorWorkspace | "skin" | "hair" | "clothing" | "library" | "export"; label: string }[] = [
+function readStoredRecipe() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? parseAvatarRecipe(JSON.parse(raw)) : null;
+  } catch {
+    return null;
+  }
+}
+
+const workspaceItems: { id: EditorWorkspace | "skin" | "hair" | "clothing" | "library" | "export"; label: string }[] = [
   { id: "face", label: "捏脸" }, { id: "body", label: "身材" }, { id: "skin", label: "皮肤" },
   { id: "hair", label: "头发" }, { id: "clothing", label: "服装" }, { id: "library", label: "资源库" }, { id: "export", label: "导出" },
 ];
 
 export default function App() {
-  const [initialRecipe] = useState(readStoredRecipe);\n  const [style, setStyle] = useState<AvatarStyle>(initialRecipe?.variants[0]?.style ?? "realistic");
+  const [initialRecipe] = useState(readStoredRecipe);
+  const [style, setStyle] = useState<AvatarStyle>(initialRecipe?.variants[0]?.style ?? "realistic");
   const [workspace, setWorkspace] = useState<(typeof workspaceItems)[number]["id"]>("face");
   const [valuesByStyle, setValuesByStyle] = useState<Record<AvatarStyle, Record<string, number>>>(() => initialRecipe ? valuesFromRecipe(initialRecipe) : { realistic: {}, anime: {} });
   const [modelName, setModelName] = useState("");
