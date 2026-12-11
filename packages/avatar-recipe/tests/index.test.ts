@@ -28,3 +28,14 @@ describe("Avatar Recipe", () => {
     expect(() => parseAvatarRecipe(recipe)).toThrow("无效或重复");
   });
 });
+
+  it("preserves equipped assets and optional variant metadata", () => {
+    const recipe = createAvatarRecipe({ realistic: {}, anime: {} });
+    recipe.variants[0].faceAssetId = "face-v1";
+    recipe.variants[0].equippedAssets.push({ assetId: "hair-v2", slot: "hair", enabled: true });
+    recipe.variants[0].expressionPreset = "neutral";
+    const parsed = parseAvatarRecipe(recipe);
+    expect(parsed.variants[0].faceAssetId).toBe("face-v1");
+    expect(parsed.variants[0].equippedAssets[0].assetId).toBe("hair-v2");
+    expect(parsed.variants[0].expressionPreset).toBe("neutral");
+  });
