@@ -1,10 +1,19 @@
 # VRM Fashion Studio
 
-A browser-based VRM avatar and fashion creation studio.
+A browser-based VRM avatar and fashion creation studio with a curated, redistributable starter asset library.
 
 ## Product goal
 
 Create, customize, dress, and export humanoid avatars in VRM 1.0 / GLB formats. The editor is designed around a replaceable base body and independent skin, hair, clothing, and accessory assets.
+
+## The product includes both software and content
+
+- Web avatar editor and 3D preview.
+- Base human bodies, body proportions, UV templates, and humanoid rig presets.
+- Realistic and stylized/anime skin and face presets.
+- Hair, clothing, shoes, accessories, materials, and complete sample avatars.
+- Import, conversion, validation, and VRM 1.0 / GLB export tools.
+- A searchable asset browser with source and license metadata.
 
 ## Core principles
 
@@ -13,27 +22,21 @@ Create, customize, dress, and export humanoid avatars in VRM 1.0 / GLB formats. 
 - **Two visual styles:** realistic PBR and stylized/anime MToon pipelines share asset contracts where technically appropriate.
 - **Web-first:** browser-based editing and preview; heavier asset authoring and retopology may use a Blender pipeline.
 - **Interoperability:** prioritize VRM 1.0 and GLB export, with explicit validation of skeleton, materials, expressions, and spring bones.
-- **License-aware reuse:** track code, model, texture, and sample-asset licenses independently.
+- **License-aware asset packs:** code, models, textures, and sample assets have separate provenance and license records.
 
-## Planned workspaces
+## Asset library
 
-1. Avatar — body presets, proportions, rig, and identity.
-2. Skin — realistic and stylized skin materials and texture editing.
-3. Face — facial proportions, eyes, brows, mouth, and expressions.
-4. Hair — hair meshes, styles, colors, and spring-bone setup.
-5. Clothing — garments, fitting, material editing, and body occlusion.
-6. Accessories — shoes, jewelry, glasses, hats, and props.
-7. Export — VRM 1.0 / GLB validation and export.
+See [docs/resource-catalog.md](docs/resource-catalog.md) and [assets/catalog/asset-packs.json](assets/catalog/asset-packs.json). The initial approved source candidates are MakeHuman/MPFB graphical assets and Poly Haven CC0 assets. Individual files still require curation, metadata, and compatibility validation before they are shipped.
 
-## Architecture
+## Workspaces
 
-See [docs/architecture.md](docs/architecture.md) and [docs/roadmap.md](docs/roadmap.md).
+Avatar · Skin · Face · Hair · Clothing · Accessories · Asset Library · Export
 
-## Initial implementation strategy
+## Architecture and roadmap
 
-Do not build a full parametric human generator from scratch in the first milestone. Evaluate and integrate suitable open-source components and asset pipelines, while keeping the application core independent of any one generator.
-
-Candidate technologies include React, TypeScript, Three.js, `@pixiv/three-vrm`, Blender, MakeHuman/MPFB, and VRM MToon materials. These are candidates, not yet locked dependencies; verify current compatibility and licenses before adoption.
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
+- [Resource catalog](docs/resource-catalog.md)
 
 ## License
 
