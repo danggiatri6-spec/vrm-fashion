@@ -1,0 +1,385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vrm-fashion.invalid/schemas/canonical-avatar.schema.json",
+  "title": "VRM Fashion Canonical Avatar Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "canonicalAvatarId",
+    "version",
+    "style",
+    "status",
+    "bodyProfileId",
+    "uvProfileId",
+    "geometry",
+    "uv",
+    "rig",
+    "deformation",
+    "skin",
+    "hairContract",
+    "clothingContract",
+    "materials",
+    "provenance"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "canonicalAvatarId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]+$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\\\d+\\\\.\\\\d+\\\\.\\\\d+$"
+    },
+    "style": {
+      "enum": [
+        "realistic",
+        "anime"
+      ]
+    },
+    "status": {
+      "enum": [
+        "SPECIFICATION_ONLY",
+        "INCOMPLETE",
+        "HOLD_FOR_LICENSE_REVIEW",
+        "COMPLETE_FOR_REVIEW",
+        "CANONICAL_READY"
+      ]
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bodyProfileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uvProfileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "meshes",
+        "coordinateSystem",
+        "units",
+        "restPose"
+      ],
+      "properties": {
+        "meshes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "file",
+              "sha256",
+              "topologyFingerprint",
+              "vertexCount",
+              "triangleCount"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "topologyFingerprint": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "vertexCount": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "triangleCount": {
+                "type": "integer",
+                "minimum": 1
+              }
+            }
+          }
+        },
+        "coordinateSystem": {
+          "enum": [
+            "Y_UP_RIGHT_HANDED",
+            "Z_UP_RIGHT_HANDED",
+            "OTHER"
+          ]
+        },
+        "units": {
+          "enum": [
+            "meters",
+            "centimeters",
+            "millimeters"
+          ]
+        },
+        "restPose": {
+          "enum": [
+            "T_POSE",
+            "A_POSE",
+            "CUSTOM"
+          ]
+        }
+      }
+    },
+    "uv": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sets",
+        "atlasLayout",
+        "coverage",
+        "seamPolicy",
+        "overlapPolicy"
+      ],
+      "properties": {
+        "sets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "channelIndex",
+              "resolution"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "channelIndex": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "resolution": {
+                "type": "array",
+                "prefixItems": [
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                ],
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        "atlasLayout": {
+          "type": "string",
+          "minLength": 1
+        },
+        "coverage": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "face",
+              "neck",
+              "torso",
+              "arms",
+              "hands",
+              "legs",
+              "feet"
+            ]
+          }
+        },
+        "seamPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "overlapPolicy": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "rig": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "armatureProfileId",
+        "humanoidMappingFile",
+        "weightValidation"
+      ],
+      "properties": {
+        "armatureProfileId": {
+          "type": "string"
+        },
+        "humanoidMappingFile": {
+          "type": "string"
+        },
+        "weightValidation": {
+          "enum": [
+            "NOT_RUN",
+            "PASS",
+            "FAIL"
+          ]
+        }
+      }
+    },
+    "deformation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "faceMorphInventory",
+        "bodyMorphInventory",
+        "topologyInvariant"
+      ],
+      "properties": {
+        "faceMorphInventory": {
+          "type": "string"
+        },
+        "bodyMorphInventory": {
+          "type": "string"
+        },
+        "topologyInvariant": {
+          "const": true
+        }
+      }
+    },
+    "skin": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifestFile",
+        "requiredMaps"
+      ],
+      "properties": {
+        "manifestFile": {
+          "type": "string"
+        },
+        "requiredMaps": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "face_basecolor",
+              "body_basecolor"
+            ]
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        }
+      }
+    },
+    "hairContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractFile"
+      ],
+      "properties": {
+        "contractFile": {
+          "type": "string"
+        },
+        "validatedAssets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "clothingContract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "contractFile"
+      ],
+      "properties": {
+        "contractFile": {
+          "type": "string"
+        },
+        "validatedAssets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "workflow",
+        "materialManifest"
+      ],
+      "properties": {
+        "workflow": {
+          "enum": [
+            "GLTF_PBR",
+            "VRM_MTOON",
+            "DUAL"
+          ]
+        },
+        "materialManifest": {
+          "type": "string"
+        }
+      }
+    },
+    "provenance": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "component",
+          "sourceUrl",
+          "license",
+          "modificationAllowed",
+          "redistributionAllowed"
+        ],
+        "properties": {
+          "component": {
+            "type": "string"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "format": "uri"
+          },
+          "creator": {
+            "type": "string"
+          },
+          "license": {
+            "type": "string"
+          },
+          "attribution": {
+            "type": "string"
+          },
+          "modificationAllowed": {
+            "type": "boolean"
+          },
+          "redistributionAllowed": {
+            "type": "boolean"
+          },
+          "sourceSha256": {
+            "type": "string",
+            "pattern": "^[a-fA-F0-9]{64}$"
+          }
+        }
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}
