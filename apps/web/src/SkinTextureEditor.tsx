@@ -99,6 +99,12 @@ export default function SkinTextureEditor() {
           if (!maskContext) throw new Error("无法读取遮罩像素。");
           maskContext.drawImage(maskImage, 0, 0, previewWidth, previewHeight);
           maskPixels = maskContext.getImageData(0, 0, previewWidth, previewHeight).data;
+          for (let i = 0; i < maskPixels.length; i += 4) {
+            if (maskPixels[i] !== maskPixels[i + 1] || maskPixels[i + 1] !== maskPixels[i + 2] || maskPixels[i + 3] !== 255) {
+              setMessage("遮罩必须是不透明的 8-bit 灰度 PNG；彩色或带透明通道的遮罩不会应用。");
+              return;
+            }
+          }
         } else if (animePreview) {
           setMessage("动漫风格预览需要先为当前区域导入对应的灰度 PNG 遮罩。");
           return;
