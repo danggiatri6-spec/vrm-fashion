@@ -176,7 +176,7 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Validator and tests are committed to `feat/asset-acquisition-pipeline`.
 - PNG validation currently checks signature and IHDR metadata; it does not fully decode pixel streams or verify CRCs.
 - VFSkin validator v1 accepts PNG only. WebP support remains future work.
-- GitHub Actions result is pending; do not treat tests as passed until a run is visible.
+- GitHub Actions asset-pipeline run #12 passed on commit `b0bc3d96af5d296667fd586022811aaf522c33f2`: all 13 tests passed. The first run exposed a semantic issue where license-held packages still returned `valid: true`; the validator was corrected so license holds fail the automated gate.
 
 ### Next tasks
 1. Verify the complete asset-pipeline test suite in GitHub Actions and fix any failures.
