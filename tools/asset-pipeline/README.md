@@ -60,3 +60,15 @@ The validator never promotes a package to `TECHNICALLY_VALIDATED` or `PUBLISHED`
 ## Current limitation
 
 This is the first curation stage. It records and hashes assets. It does not yet download MakeHuman packs, convert MHCLO/OBJ to GLB, transfer weights, generate previews, or validate VRM spring bones. Those require separate, testable adapters.
+
+
+## Canonical avatar source-package audit
+
+After downloading a complete source package through the provider's permitted method, unpack it into a staging directory and create an evidence inventory:
+
+```bash
+python tools/asset-pipeline/audit_avatar_package.py assets/incoming/makehuman-source \
+  --output build/reports/makehuman-source-audit.json
+```
+
+The report lists every file, size, SHA-256, extension counts, and filename/extension-based evidence hints. It is intentionally **not an approval tool**: it cannot parse mesh topology, UVs, skin weights, morph deltas, or license scope. Its status always remains `INCOMPLETE_REQUIRES_MANUAL_REVIEW` until separate Blender-side technical inspection and component-by-component license review are completed.
