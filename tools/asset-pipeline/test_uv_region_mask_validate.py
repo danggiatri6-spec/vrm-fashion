@@ -142,5 +142,17 @@ class UVRegionMaskValidatorTests(unittest.TestCase):
             self.assertTrue(any("entirely zero" in issue for issue in result["issues"]))
 
 
+    def test_unhashable_manifest_values_are_reported_not_crashed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = base_manifest(root)
+            manifest["overlapPolicy"] = []
+            manifest["regions"][0]["regionId"] = ["face"]
+            manifest["regions"][0]["file"] = ["masks/face.png"]
+            self.write_package(root, manifest)
+            result = validator.validate_package(root)
+            self.assertFalse(result["valid"])
+            self.assertTrue(result["issues"])
+
 if __name__ == "__main__":
     unittest.main()
