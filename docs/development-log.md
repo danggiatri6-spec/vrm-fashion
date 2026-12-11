@@ -1,5 +1,23 @@
 # Development Log
 
+## 2026-12-11 — Initial morph runtime utility
+
+### Implementation
+- Added `packages/morph-runtime/src/index.ts` with a dependency-light morph-target adapter and immutable undo/redo snapshots.
+- The adapter resets only profile-owned morph targets, applies profile defaults, clamps values to per-control ranges, and reports missing target names and unsupported controls.
+- Added `packages/morph-runtime/README.md` describing the integration contract and limitations.
+
+### Verification status
+- Files are present on the development branch.
+- TypeScript compilation, unit tests, Three.js integration, browser interaction, and VRM export have not yet been run.
+- No morph-ready body asset or real profile-to-mesh mapping has been bundled yet.
+
+### Next tasks
+1. Add unit tests for defaults, clamping, missing targets, independent expression morphs, and undo/redo.
+2. Add validated realistic and anime morph profiles tied to actual base-body meshes.
+3. Build the React Face/Body controls and connect them to the runtime adapter.
+
+
 ## 2026-12-11 — Non-destructive face and body editing specification
 
 ### Scope
