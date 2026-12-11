@@ -76,14 +76,15 @@ export function applyMorphValues(
   const unsupportedControls: string[] = [];
   const missingTargets: string[] = [];
 
-  for (const [controlId, rawValue] of Object.entries(values)) {
-    const control = profile.controls.find((item) => item.controlId === controlId);
-    if (!control) {
-      unsupportedControls.push(controlId);
-      continue;
-    }
+  const knownControlIds = new Set(profile.controls.map((control) => control.controlId));
+  for (const controlId of Object.keys(values)) {
+    if (!knownControlIds.has(controlId)) unsupportedControls.push(controlId);
+  }
 
-    const value = clamp(rawValue ?? control.default, control.min, control.max);
+  for (const control of profile.controls) {
+    const controlId = control.controlId;
+    const rawValue = values[controlId] ?? control.default;
+    const value = clamp(rawValue, control.min, control.max);
     let mappedAny = false;
     for (const mapping of control.mappings) {
       const index = dictionary[mapping.morphTarget];
