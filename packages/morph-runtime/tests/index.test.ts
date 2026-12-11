@@ -132,3 +132,18 @@ describe("validateMorphProfile", () => {
     expect(result.errors).toContain("controls[0] default must be within min/max");
   });
 });
+
+it("does not mutate a mesh when the supplied profile is invalid", () => {
+  const invalid: MorphProfile = {
+    ...profile,
+    controls: [{ ...profile.controls[0], min: 1, max: 0 }]
+  };
+  const host = {
+    morphTargetDictionary: { JawWide: 0, WaistWide: 1, Happy: 2 },
+    morphTargetInfluences: [0.2, 0.3, 0.7]
+  };
+  const before = [...host.morphTargetInfluences];
+  const report = applyMorphValues(host, invalid, { "face.jaw.width": 0.8 });
+  expect(host.morphTargetInfluences).toEqual(before);
+  expect(report.profileErrors).toContain("controls[0] min must be less than max");
+});
