@@ -45,6 +45,18 @@ python tools/asset-pipeline/asset_pipeline.py extract-zip source-pack.zip --to a
 
 The ZIP extractor rejects traversal paths, symlinks, excessive file counts, expansion above 8 GiB, and suspicious compression ratios. It does not make untrusted model files safe; scan them and only open files from trusted sources.
 
+## VFSkin package validation
+
+Validate a package directory containing `skin.json`:
+
+```bash
+python tools/asset-pipeline/vfskin_validate.py examples/skins/vfskin-anime-female.example --json
+```
+
+The first validator release accepts PNG texture files only. It checks the PNG signature and IHDR metadata (dimensions and channel count), safe relative paths, required face/body base-color roles, full-body coverage metadata, and the provenance license gate. It does not fully decode pixel data or verify PNG CRCs. WebP is described by the format roadmap but is not accepted by this validator yet.
+
+The validator never promotes a package to `TECHNICALLY_VALIDATED` or `PUBLISHED`; passing means only `READY_FOR_TECHNICAL_REVIEW`. A package with placeholder provenance or a license hold remains on hold.
+
 ## Current limitation
 
 This is the first curation stage. It records and hashes assets. It does not yet download MakeHuman packs, convert MHCLO/OBJ to GLB, transfer weights, generate previews, or validate VRM spring bones. Those require separate, testable adapters.
