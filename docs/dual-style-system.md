@@ -139,3 +139,12 @@ Both styles target VRM 1.0 / GLB, but export validation must report unsupported 
 6. A character can have realistic and anime sibling variants without assuming shared geometry.
 7. Export validation checks humanoid mapping, materials, expressions, spring bones, and asset provenance for either style.
 8. No asset is bundled unless its individual license and redistribution permission are recorded.
+
+
+## 9. Character project data model
+
+A character identity may contain one or more independent style variants. The shared identity stores descriptive information and design intent; each variant stores its own body, face, skin, skeleton/body profile, morph values, equipped asset references, expression/pose presets, and export settings.
+
+The initial JSON Schema is `assets/catalog/avatar-recipe.schema.json`. A two-variant example is available at `examples/avatar-recipes/two-style-character.example.json`. The example uses explicit placeholder asset IDs and is documentation only; it is not a ready-to-load avatar until those IDs are replaced with curated assets.
+
+This separation allows the same character concept to have realistic and anime implementations without incorrectly sharing topology, UVs, morph targets, skinning weights, or fitted garments.
