@@ -17,9 +17,11 @@
 - [ ] Three.js viewport with orbit/pan/zoom and lighting controls.
 - [ ] Load local GLB and VRM files.
 - [ ] Save/load a versioned Avatar Recipe with character identity and independent style variants.
-- [ ] Display skeleton and mesh diagnostics.
+- [x] Define stable semantic Face and Body control IDs shared by both styles.
+- [x] Add normalized value validation and control grouping for editor panels.
+- [ ] Add style-specific morph profile mappings validated against real meshes.
 - [ ] Add Face and Body workspaces with grouped sliders, numeric entry, and symmetry lock.
-- [ ] Add non-destructive morph application, reset, undo/redo, and before/after comparison.
+- [ ] Connect non-destructive morph application, reset, undo/redo, and before/after comparison to UI.
 - [ ] Persist morph profile ID/version and per-control values in each avatar variant.
 
 ## Milestone 2 — Realistic and anime base bodies
@@ -79,8 +81,9 @@
 - [x] Establish continuous documentation workflow.
 - [x] Create architecture decision record log.
 - [x] Start chronological development journal.
-- [ ] Update the journal after every substantial implementation or validation session.
 - [x] Specify non-destructive face/body morph architecture and schema.
+- [x] Define semantic editor control catalog and value normalization package.
+- [ ] Update the journal after every substantial implementation or validation session.
 - [ ] Keep roadmap status synchronized with verified implementation.
 
 ## Non-goals for the first release
@@ -91,7 +94,6 @@
 - Automatic lossless conversion between realistic and anime geometry.
 - A public asset marketplace before licensing, moderation, and provenance are implemented.
 
-
 ## Face and body editing specification
 
-See [Non-Destructive Face and Body Morph System](face-body-morph-system.md). The schema and design are specified; browser runtime controls and bundled morph-ready body assets are not yet implemented.
+See [Non-Destructive Face and Body Morph System](face-body-morph-system.md) and [editor-model package](../packages/editor-model/README.md). Semantic controls and normalization are implemented as a standalone TypeScript package; browser controls and real mesh mappings remain unimplemented.
