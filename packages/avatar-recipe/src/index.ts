@@ -71,8 +71,14 @@ export function parseAvatarRecipe(input: unknown): AvatarRecipe {
       morphValues[key] = raw;
     }
     if (!Array.isArray(item.equippedAssets)) throw new Error("equippedAssets 必须是数组。");
+    for (const equipped of item.equippedAssets) {
+      if (!equipped || typeof equipped !== "object" || Array.isArray(equipped)) throw new Error("equippedAssets 项格式无效。");
+      const asset = equipped as Record<string, unknown>;
+      if (typeof asset.assetId !== "string" || typeof asset.slot !== "string") throw new Error("equippedAssets 项缺少 assetId 或 slot。");
+      if (asset.enabled !== undefined && typeof asset.enabled !== "boolean") throw new Error("equippedAssets.enabled 必须是布尔值。");
+    }
     const materialWorkflow = item.materialWorkflow ?? (item.style === "realistic" ? "pbr-metallic-roughness" : "mtoon");
-    if (materialWorkflow !== "pbr-metallic-roughness" && materialWorkflow !== "mtoon") {
+    if (materialWorkflow !== "pbr-metallic-roughness" && materialWorkflow !== "mtoon" && materialWorkflow !== "custom") {
       throw new Error("materialWorkflow 无效。");
     }
     return {
