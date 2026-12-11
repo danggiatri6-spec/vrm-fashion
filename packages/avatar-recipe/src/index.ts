@@ -76,21 +76,27 @@ export function parseAvatarRecipe(input: unknown): AvatarRecipe {
       throw new Error("materialWorkflow 无效。");
     }
     return {
+      ...item,
       variantId: item.variantId,
       style: item.style,
       bodyAssetId: item.bodyAssetId,
       morphValues,
       equippedAssets: item.equippedAssets as AvatarVariantRecipe["equippedAssets"],
       materialWorkflow,
-    };
+    } as AvatarVariantRecipe;
   });
+  if (value.sharedDesign !== undefined && (!value.sharedDesign || typeof value.sharedDesign !== "object" || Array.isArray(value.sharedDesign))) {
+    throw new Error("sharedDesign 必须是对象。");
+  }
   return {
+    ...value,
     schemaVersion: "1.0.0",
     characterId: value.characterId,
     displayName: value.displayName,
     description: typeof value.description === "string" ? value.description : "",
+    sharedDesign: value.sharedDesign as Record<string, unknown> | undefined,
     variants,
-  };
+  } as AvatarRecipe;
 }
 
 export function valuesFromRecipe(recipe: AvatarRecipe): Record<AvatarStyle, Record<string, number>> {
