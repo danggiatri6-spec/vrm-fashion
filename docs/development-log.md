@@ -427,3 +427,25 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Asset pipeline workflow run #47 passed on commit `4a7d0c2519ad2d5aaa3f9e589e10f71c1bc4b515`: **43 tests passed**, including the new MHCLO and MHM parser suites.
 - Web/package CI run #144 also completed successfully for that commit.
 - The latest development-log-only commit is newer than those code-tested commits; no code changes were made after the tested parser versions.
+
+
+## 2026-12-11 — Same-mesh realistic-to-anime conversion
+
+### Product and architecture decision
+- Added a first-class conversion path that preserves the exact canonical body/head mesh, UV coordinates, vertex order, topology, humanoid rig and skin weights when the target anime style fits the validated morph range.
+- Defined three conversion levels: material-only stylization, same-topology morph conversion (primary target), and component replacement for designs that exceed same-mesh limits.
+- Realistic and anime variants remain siblings under one character identity; the realistic source mesh and texture are never destructively overwritten.
+
+### Skin conversion specification
+- Defined UV-preserving conversion from realistic BaseColor to anime BaseColor, with color-space normalization, baked-light/detail reduction, semantic region masks, palette simplification, blush/detail overlays, seam correction and human review.
+- Explicitly keeps normal/roughness/AO maps out of BaseColor color quantization; MToon shadow/rim/outline controls remain material parameters.
+- Documents limitations: arbitrary baked illumination cannot be perfectly removed, UV layouts are avatar-specific, and derivative redistribution depends on the source license.
+
+### Artifacts
+- Added docs/realistic-to-anime-style-conversion.md.
+- Added assets/catalog/style-conversion-profile.schema.json.
+- Updated Canonical Avatar Standard, architecture, dual-style system, roadmap and README.
+
+### Verification status
+- Specification and schema are committed. No skin texture conversion code, browser UI, canonical body asset, real same-mesh validation or AI texture generation is claimed yet.
+- Schema syntax and CI checks must be confirmed by the feature-branch workflows.
