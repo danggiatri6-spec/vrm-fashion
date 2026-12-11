@@ -273,3 +273,13 @@ This is the chronological engineering journal. Record factual progress only; dis
 - The new files were committed to `feat/asset-acquisition-pipeline`.
 - No MPFB2/MakeHuman binary source pack has been downloaded or inspected in this session. No mesh counts, UV validation, morph inventory, rig validation, or asset redistribution approval is claimed.
 - The next technical step is to acquire the source package from its official provider, run this inventory, then build a Blender inspection adapter for actual mesh/UV/armature/morph evidence.
+
+
+## 2026-12-11 — CI diagnosis and source corrections
+
+- Inspected the failed Web and package CI job logs rather than treating a queued run as successful.
+- Fixed literal escaped newline sequences in the web editor's local recipe restoration helper. Verified the affected source range now contains normal TypeScript lines.
+- Fixed the Avatar Recipe test import to use the explicit `.js` extension required by the repository's NodeNext TypeScript configuration.
+- The preceding CI run confirmed the web app, editor-model, and morph-runtime typechecks passed; it then failed on the Avatar Recipe test import path.
+- Asset Pipeline unit-test workflow run #38 completed successfully.
+- Web and package CI run #87 is the current validation for these corrections; its final result has not yet been confirmed. Do not treat the build as green until all steps complete.
