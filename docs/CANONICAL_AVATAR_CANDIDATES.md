@@ -75,7 +75,7 @@ The official asset-pack index provides a more precise acquisition plan than a bl
 - CC0 system packs and target packs can be considered for the first base-body/morph batch.
 - CC0 material packs include female, male and non-natural skin collections.
 - CC0 mesh packs include hair, dresses, pants, shirts, shoes, gloves and accessories.
-- Some packs are explicitly CC-BY (including selected animal/furry target packs and eye materials); these must be separately attributed and cannot be silently merged into a CC0-only bundle.
+- A substantial group is explicitly CC-BY, not only animal/furry targets and eye materials. The current index also places several clothing, hair, footwear, accessories and body-part packs in CC-BY categories (for example Hair 02/03, Dress 02/03, Shoes 02/03, Pants 02/03, Shirts 02/03, and selected hats/jewelry/masks). These must be separately attributed and cannot be silently merged into a CC0-only bundle.
 
 **Current decision remains unchanged:** MPFB2/MakeHuman is the primary realistic canonical candidate, but it is not yet approved. The repository still contains no acquired MPFB2 asset archive, no Blender-generated report from a real model, and no verified VRM export from this candidate.
 
