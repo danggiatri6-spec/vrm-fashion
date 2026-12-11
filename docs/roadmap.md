@@ -11,11 +11,11 @@
 
 ## Milestone 1 — Shared web editor and avatar project
 
-- [ ] React + TypeScript application shell.
+- [x] React + TypeScript + Vite application shell.
 - [ ] Shared workspace navigation for Body, Face, Skin, Hair, Clothing, Accessories, Library, and Export.
 - [ ] Style selector for Realistic and Anime; render controls from style capabilities.
-- [ ] Three.js viewport with orbit/pan/zoom and lighting controls.
-- [ ] Load local GLB and VRM files.
+- [x] Three.js viewport with orbit rotation/zoom and basic lighting controls.
+- [x] Load local VRM and GLB files into the Three.js viewport.
 - [ ] Save/load a versioned Avatar Recipe with character identity and independent style variants.
 - [x] Define stable semantic Face and Body control IDs shared by both styles.
 - [x] Add normalized value validation and control grouping for editor panels.
