@@ -40,7 +40,8 @@
 - [ ] Implement same-mesh compatibility checks for topology, UV coordinates, vertex order, rig and skin weights.
 - [x] Implement deterministic non-destructive PNG skin stylization MVP with source/output hashes, optional mask, alpha preservation and provenance sidecar.
 - [x] Add local 2D BaseColor + per-region grayscale UV mask overlay preview with dimension checks and preview export.
-- [ ] Add UV-aware 3D projection, mesh-verified semantic masks, seam inspection/repair and improved albedo handling; the current 2D viewer and image-only stylizer are not a complete skin conversion pipeline.
+- [x] Add browser-side mask-weighted anime skin stylization preview with non-destructive pixel core and unit tests.
+- [ ] Add UV-aware 3D projection, mesh-verified semantic masks, seam inspection/repair and improved albedo handling; the current 2D viewer and image stylizer are not a complete skin conversion pipeline.
 - [ ] Validate anime morph ranges on an acquired canonical body; keep extreme topology-changing archetypes on a separate component/profile path.
 - [ ] Compute real mesh topology fingerprints and record exact vertex/triangle counts from acquired assets.
 - [ ] Define canonical semantic humanoid skeleton contract.
