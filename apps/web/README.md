@@ -23,8 +23,8 @@ Open the Vite URL printed in the terminal (normally `http://localhost:5173`).
 
 - The current controls edit semantic parameter state only. No real mesh morph profile is bundled or connected, so the imported model's appearance does not yet change when a slider moves.
 - Hair, Clothing, Library, and Export remain navigation placeholders.
-- Skin workspace includes a local 2D BaseColor viewer with per-region grayscale PNG mask overlays (face, neck, torso, arms, hands, legs, feet), opacity control, dimension matching and overlay-preview PNG export. This is not a 3D UV-to-mesh projection and does not edit the source texture.
-- 3D UV projection, mesh-aware anatomical validation, seam inspection/repair, non-destructive skin layer authoring, VRM export and mobile performance tuning remain future work.
+- Skin workspace includes local 2D BaseColor preview, seven per-region grayscale PNG masks, opacity controls and mask-weighted anime stylization preview (smoothing, saturation, contrast and tonal levels). The original texture file is never overwritten; preview PNG export is diagnostic and may include the purple mask overlay.
+- 3D UV-to-mesh projection, mesh-aware anatomical validation, seam inspection/repair, albedo recovery, editable skin layers, production MToon material authoring, VRM export and mobile performance tuning remain future work.
 - The browser loads local files into memory; no server upload is performed by this prototype.
 
 This is an implementation scaffold, not a production-ready editor.
