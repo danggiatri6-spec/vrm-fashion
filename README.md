@@ -36,3 +36,6 @@ The current web app is an early development scaffold. See [web prototype notes](
 - [VFSkin v1 skin asset format](docs/VFSKIN_FORMAT_V1.md)
 - [VFSkin manifest schema](assets/catalog/vfskin.schema.json)
 - [Asset pipeline](tools/asset-pipeline/README.md)
+
+- [UV Region Mask Set v1](docs/UV_REGION_MASKS_V1.md)
+- [UV region mask schema](assets/catalog/uv-region-mask.schema.json)
