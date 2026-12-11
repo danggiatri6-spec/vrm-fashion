@@ -407,3 +407,17 @@ This is the chronological engineering journal. Record factual progress only; dis
 - This is an accepted architecture contract, not a claim that the canonical mesh has already been acquired or selected.
 - No real topology fingerprint, vertex count, UV hash, garment fit test or cross-style deformation result is claimed yet.
 - Next gate is to evaluate candidate meshes and prove realistic/anime silhouettes plus one test garment on the same topology before freezing the profile.
+
+
+## 2026-12-11 — MHM character recipe parser
+
+### Implementation
+- Added `tools/asset-pipeline/mhm_parser.py` for MakeHuman character recipe files.
+- Parses version/name, body modifiers, body-part and clothing references with UUIDs, skeleton, skin material, clothes-hide-faces/subdivision flags, and camera values.
+- Preserves unknown directives for forward compatibility and rejects symlinked source files, unsafe skeleton/material paths, malformed booleans, malformed modifiers, and non-finite numeric values.
+- Explicitly distinguishes an MHM recipe from a self-contained avatar: external asset references must be resolved and audited separately.
+- Added nine focused parser tests and documented the CLI in the asset-pipeline README.
+
+### Verification status
+- The Python test suite is now included in Web/package CI on feature-branch pushes. The current CI run is being checked; no MHM parser test result is claimed until that run completes.
+- No real upstream MHM preset has yet been parsed against a downloaded MPFB asset library.
