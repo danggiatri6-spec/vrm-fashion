@@ -217,3 +217,26 @@ This is the chronological engineering journal. Record factual progress only; dis
 2. Acquire and license-review the strongest realistic and anime candidates.
 3. Implement a manifest validator and Blender-side mesh/UV/rig/morph inspection report.
 4. Only then register concrete canonical body/UV profiles and connect face/body controls to real morph targets.
+
+
+## 2026-12-11 — Avatar Recipe project persistence and interchange
+
+### Implementation
+- Added `@vrm-fashion/avatar-recipe` with a typed v1.0.0 recipe model, defensive parser, and style-separated morph-value extraction.
+- Added tests for realistic/anime value isolation, unsupported schema versions, non-finite morph values, and duplicate variant IDs.
+- Added editor controls for project naming, browser-local save, startup restoration, JSON import, and JSON export.
+- Realistic and anime morph values now live in independent editor state maps and are serialized into sibling variants.
+- Imported recipe metadata and morph values are retained; model binaries are not embedded or automatically fetched.
+
+### Explicit limitations
+- Browser storage is local to the current browser profile and device; JSON export is the portable backup.
+- Recipe parser validates the fields consumed by the current editor, not every optional field in the full JSON Schema.
+- Model asset references are preserved as identifiers, but this milestone does not resolve/download those assets.
+- The sliders still do not deform the loaded mesh until compatible per-asset Morph Profiles are available.
+- Tests have been authored but have not been run in this session; no typecheck, production build, or browser smoke test is claimed.
+
+### Next tasks
+1. Run CI and fix any actual TypeScript or test failures.
+2. Expand recipe round-trip preservation to all schema fields, including equipped assets, material variants, expressions, poses, and export settings.
+3. Add explicit recipe schema validation in CI.
+4. Bind style-specific morph profiles to actual redistributable base meshes before enabling live deformation.
