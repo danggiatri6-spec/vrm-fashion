@@ -67,6 +67,14 @@
 - [ ] Keep geometry, UVs, textures, morph targets, and fitted garments independently addressable.
 - [ ] Provide explicit conversion/derivative workflow; never silently convert by swapping materials.
 
+## Documentation maintenance
+
+- [x] Establish continuous documentation workflow.
+- [x] Create architecture decision record log.
+- [x] Start chronological development journal.
+- [ ] Update the journal after every substantial implementation or validation session.
+- [ ] Keep roadmap status synchronized with verified implementation.
+
 ## Non-goals for the first release
 
 - Full browser-based sculpting or garment pattern CAD.
