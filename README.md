@@ -28,4 +28,6 @@ The current web app is an early development scaffold. See [web prototype notes](
 - [Dual-style system](docs/dual-style-system.md)
 - [Roadmap](docs/roadmap.md)
 - [Resource catalog](docs/resource-catalog.md)
+- [VFSkin v1 skin asset format](docs/VFSKIN_FORMAT_V1.md)
+- [VFSkin manifest schema](assets/catalog/vfskin.schema.json)
 - [Asset pipeline](tools/asset-pipeline/README.md)
