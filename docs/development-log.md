@@ -311,3 +311,23 @@ This is the chronological engineering journal. Record factual progress only; dis
 
 ### Verification status
 - Tests are authored but not yet executed in a local checkout. CI is the verification source of truth.
+
+
+## 2026-12-11 — Blender inspector reliability and rig evidence
+
+### Implementation
+- Repaired malformed literal newline sequences in the Blender inspector source that prevented Python parsing.
+- Added a streaming SHA-256 helper for the exact inspected source file.
+- Expanded mesh evidence with zero-area geometry-face counts, UV layer counts, shared mesh datablock user counts, Armature modifier targets, and non-armature modifier inventory.
+- Added explicit errors when the required glTF, FBX, or OBJ importer operator is unavailable in the installed Blender build.
+- Kept the report status at `TECHNICAL_EVIDENCE_COLLECTED_REQUIRES_REVIEW`; the inspector still cannot approve canonical avatars or infer licensing.
+
+### Verification status
+- Added a unit test for source-file SHA-256 alongside the topology and bounds helper tests.
+- GitHub Actions status for this new commit has not yet been confirmed.
+- Blender itself is not installed in the CI job; no real DCC import smoke test or MakeHuman asset inspection is claimed.
+
+### Next tasks
+1. Confirm the latest asset-pipeline CI run and inspect its job logs if it fails.
+2. Run a real Blender smoke test against a lawfully acquired MakeHuman/MPFB2 source package.
+3. Record component-level license evidence before admitting any source asset into the bundled template catalog.
