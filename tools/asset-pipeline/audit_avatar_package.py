@@ -101,7 +101,7 @@ def main() -> int:
     args = parser.parse_args()
     report = inspect_package(args.package)
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Inventoried {report['fileCount']} files ({report['totalBytes']} bytes).")
     print(f"Status: {report['validationStatus']} — manual technical and license review is mandatory.")
     print(f"Report: {args.output}")
