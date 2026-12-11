@@ -60,7 +60,7 @@ class UVMaskComposerTests(unittest.TestCase):
             output = Path(tmp) / "composite.png"
             result = composer.compose_masks(root, output, ["face", "torso"])
             with Image.open(output) as image:
-                self.assertEqual(list(image.getdata())[:2], [255, 128])
+                self.assertEqual(list(image.tobytes()[:2]), [255, 128])
             self.assertEqual(result["reviewStatus"], "GENERATED_REQUIRES_REVIEW")
             self.assertFalse(result["semanticReviewGranted"])
             self.assertEqual(len(result["selectedRegions"]), 2)
