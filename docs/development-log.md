@@ -130,3 +130,26 @@ See [Architecture Decision Records](decisions/README.md) and [Dual-Style System]
 5. Curate one legally redistributable body asset for each style and validate the end-to-end workflow.
 
 This is the chronological engineering journal. Record factual progress only; distinguish documentation, implementation, and verified behavior.
+
+
+## 2026-12-11 — VFSkin v1 asset contract
+
+### Implementation
+- Added `docs/VFSKIN_FORMAT_V1.md` defining the style-aware skin package, texture conventions, UV/body profile compatibility, material behavior, license gates, and validation checklist.
+- Added `assets/catalog/vfskin.schema.json` for machine-readable VFSkin manifests.
+- Added `examples/skins/vfskin-anime-female.example/skin.json` as a deliberately non-publishable template with placeholder provenance and `HOLD_FOR_LICENSE_REVIEW`.
+
+### Decisions
+- A skin texture is not considered portable solely because its image dimensions match; exact UV/body profile compatibility or a validated surface-transfer map is required.
+- Realistic PBR and anime MToon are separate material workflows. Style-specific skin variants remain separate unless cross-style behavior is tested.
+- Non-commercial project intent does not waive NoDerivatives, no-redistribution, or provider-specific restrictions. Only exact, verified grants may pass the asset gate.
+
+### Verification status
+- Documentation and JSON schema/example added to the development branch.
+- No binary skin pack has been downloaded or bundled in this change.
+- Schema validation and mesh/UV rendering tests remain to be run in CI.
+
+### Next tasks
+1. Implement schema validation and VFSkin package scanner in the asset pipeline.
+2. Add a canonical female base-body/UV profile and a neutral test texture with project-owned rights.
+3. Build a Blender surface-transfer prototype and render seam-check test images.
