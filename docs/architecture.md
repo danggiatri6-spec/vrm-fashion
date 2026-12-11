@@ -47,7 +47,9 @@ A style change on an existing avatar is not a material toggle. It creates or upd
 
 Each supported style is built around a complete, validated canonical avatar resource set, not an abstract UV layout. The canonical package includes body/head geometry, UV sets, skin maps, humanoid rig and weights, face/body morph inventory, material definitions, hair and clothing compatibility contracts, export evidence, and per-component provenance. See [Canonical Avatar Standard v1](CANONICAL_AVATAR_STANDARD_V1.md), [Unified Body Mesh Standard v1](unified-body-mesh-standard.md), and [canonical avatar manifest schema](../assets/catalog/canonical-avatar.schema.json).
 
-Realistic and anime share canonical body topology, UVs and armature indexing. They use separate style-specific morph profiles, skin artwork/material settings, and may use garment variants where necessary. Both must implement the same editor-level contracts. A VRM import is only a candidate until it passes the complete-package gate. No profile may claim real topology counts, hashes, morph targets, or license permissions before the actual asset is inspected.
+The preferred cross-style path shares the exact canonical body/head mesh, UV coordinates, vertex order, topology, armature indexing and skin weights. Each style variant can reference that same body asset while using its own validated morph profile, skin artwork and material settings. The anime skin converter creates derivative textures in the source UV space; PBR and MToon remain independent material instances. Some anime designs may use replaceable eye/mouth/hair components or a separately versioned head profile, but those are explicitly marked as component replacement rather than same-mesh conversion. See [Realistic ↔ Anime Style Conversion v1](realistic-to-anime-style-conversion.md).
+
+Both styles must implement the same editor-level contracts. A VRM import is only a candidate until it passes the complete-package gate. No profile may claim real topology counts, hashes, morph targets, or license permissions before the actual asset is inspected.
 
 ## 4. Avatar composition
 
