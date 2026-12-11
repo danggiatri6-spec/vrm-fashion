@@ -56,7 +56,7 @@ def _mesh_report(obj):
             "outsideUnitSquareCount": sum(
                 1 for u, v in coords if u < -1e-6 or u > 1.000001 or v < -1e-6 or v > 1.000001
             ),
-            "zeroAreaFaceCount": sum(1 for poly in mesh.polygons if poly.area <= 1e-12),
+            "zeroGeometryAreaFaceCount": sum(1 for poly in mesh.polygons if poly.area <= 1e-12),
         })
     groups = {group.index: group.name for group in obj.vertex_groups}
     weighted_vertices = 0
@@ -112,7 +112,7 @@ def _mesh_report(obj):
     }
 
 
-def inspect_scene(source_path):
+def file_sha256(path):\n    hasher = hashlib.sha256()\n    with Path(path).open("rb") as stream:\n        for block in iter(lambda: stream.read(1024 * 1024), b""):\n            hasher.update(block)\n    return hasher.hexdigest()\n\n\ndef inspect_scene(source_path):
     try:
         import bpy
     except ImportError as exc:
@@ -155,7 +155,7 @@ def inspect_scene(source_path):
     lights = [obj.name for obj in scene.objects if obj.type == "LIGHT"]
     return {
         "reportSchemaVersion": "1.0.0",
-        "sourceFile": source.name,
+        "sourceFile": source.name,\n        "sourceSha256": file_sha256(source),
         "blenderVersion": bpy.app.version_string,
         "sceneName": scene.name,
         "meshObjectCount": len(meshes),
