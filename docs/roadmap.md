@@ -38,7 +38,8 @@
 - [x] Specify same-mesh realistic-to-anime conversion levels and non-destructive variant behavior.
 - [x] Specify UV-preserving anime skin texture conversion, color-space rules, seam review and derivative-license gates.
 - [ ] Implement same-mesh compatibility checks for topology, UV coordinates, vertex order, rig and skin weights.
-- [ ] Implement non-destructive anime skin texture preview/conversion pipeline.
+- [x] Implement deterministic non-destructive PNG skin stylization MVP with source/output hashes, optional mask, alpha preservation and provenance sidecar.
+- [ ] Add UV-aware 3D preview, semantic face/body masks, seam inspection/repair and improved albedo handling; current image-only stylizer is not a complete skin conversion pipeline.
 - [ ] Validate anime morph ranges on an acquired canonical body; keep extreme topology-changing archetypes on a separate component/profile path.
 - [ ] Compute real mesh topology fingerprints and record exact vertex/triangle counts from acquired assets.
 - [ ] Define canonical semantic humanoid skeleton contract.
