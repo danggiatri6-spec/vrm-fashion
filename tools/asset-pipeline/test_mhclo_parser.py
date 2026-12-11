@@ -95,6 +95,25 @@ class MhcloParserTests(unittest.TestCase):
             with self.assertRaises(module.MhcloError):
                 module.parse_mhclo(source)
 
+    def test_extra_weighted_mapping_fields_are_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source = self.make_asset(
+                Path(tmp),
+                "obj_file shirt.obj\nverts 0\n1 2 3 0.2 0.3 0.5 0 0 0 ignored-extra\n",
+            )
+            result = module.parse_mhclo(source)
+            self.assertEqual(result["vertexMappingCount"], 1)
+            self.assertEqual(result["vertexMappings"][0]["baseVertices"], [1, 2, 3])
+
+    def test_source_symlink_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = self.make_asset(root, "obj_file shirt.obj\n")
+            link = root / "linked.mhclo"
+            link.symlink_to(source)
+            with self.assertRaises(module.MhcloError):
+                module.parse_mhclo(link)
+
     def test_obj_file_is_required(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
