@@ -119,8 +119,11 @@ def validate_package(package_root: Path) -> dict[str, Any]:
         region_id = entry.get("regionId")
         filename = entry.get("file")
         expected_hash = entry.get("sha256")
-        if region_id not in REGIONS:
+        if not isinstance(region_id, str) or region_id not in REGIONS:
             issues.append(f"{prefix} has unsupported regionId")
+            continue
+        if not isinstance(filename, str) or not filename.strip():
+            issues.append(f"{prefix} file must be a non-empty string")
             continue
         if region_id in seen_ids:
             issues.append(f"duplicate regionId: {region_id}")
