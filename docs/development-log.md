@@ -358,3 +358,9 @@ This is the chronological engineering journal. Record factual progress only; dis
 - The existing imported-base route is limited to height and material/lighting changes; it does not currently provide body-ratio editing or independently swappable hair/clothing. Blink/Smile/Mouth_Open keys are heuristic additions, not a complete morph library.
 - Added AniForge as a technical reference and possible source of CC0 anime starting assets, but explicitly rejected it as an already-complete canonical avatar package.
 - No AniForge/KayKit/Quaternius binary assets were downloaded or inspected. Any chosen base still requires file-level license verification, Blender audit, morph authoring, wearable separation, and VRM export validation.
+
+
+### Direct archive source recorded
+- Located the official MakeHuman system asset ZIP URL; the upstream page reports approximately 267 MB and itemizes the CC0 contents.
+- Added the exact archive URL and a hash-before-extract requirement to the resource catalog.
+- Download attempt from this environment failed because the external asset host could not be resolved. No binary, SHA-256, or Blender audit is claimed; the source URL is ready for a local acquisition step.
