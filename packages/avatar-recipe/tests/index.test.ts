@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createAvatarRecipe, parseAvatarRecipe, valuesFromRecipe } from "../src/index";
+import { createAvatarRecipe, parseAvatarRecipe, valuesFromRecipe } from "../src/index.js";
 
 describe("Avatar Recipe", () => {
   it("keeps realistic and anime morph values isolated", () => {
