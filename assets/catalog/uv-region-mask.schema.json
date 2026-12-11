@@ -1,0 +1,161 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vrm-fashion.example/schemas/uv-region-mask.schema.json",
+  "title": "VRM Fashion UV Region Mask Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "maskSetId",
+    "bodyProfileId",
+    "bodyProfileVersion",
+    "uvProfileId",
+    "uvProfileVersion",
+    "resolution",
+    "channel",
+    "maskValueSemantics",
+    "overlapPolicy",
+    "requiredRegions",
+    "regions",
+    "provenance",
+    "reviewStatus"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "maskSetId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*$"
+    },
+    "bodyProfileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "bodyProfileVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uvProfileId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "uvProfileVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "resolution": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "integer",
+          "minimum": 1
+        }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "channel": {
+      "const": "8-bit-grayscale"
+    },
+    "maskValueSemantics": {
+      "const": "0=outside,255=full-influence,intermediate=partial-influence"
+    },
+    "overlapPolicy": {
+      "enum": [
+        "DISALLOW",
+        "ALLOW"
+      ]
+    },
+    "requiredRegions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "face",
+          "neck",
+          "torso",
+          "arms",
+          "hands",
+          "legs",
+          "feet"
+        ]
+      },
+      "minItems": 1
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "regionId",
+          "file",
+          "sha256"
+        ],
+        "properties": {
+          "regionId": {
+            "enum": [
+              "face",
+              "neck",
+              "torso",
+              "arms",
+              "hands",
+              "legs",
+              "feet"
+            ]
+          },
+          "file": {
+            "type": "string",
+            "minLength": 1
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceDescription",
+        "licenseId",
+        "modificationAllowed",
+        "redistributionAllowed"
+      ],
+      "properties": {
+        "sourceDescription": {
+          "type": "string",
+          "minLength": 1
+        },
+        "sourceUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "licenseId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "modificationAllowed": {
+          "type": "boolean"
+        },
+        "redistributionAllowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "reviewStatus": {
+      "enum": [
+        "NOT_REVIEWED",
+        "SEMANTICS_REVIEWED"
+      ]
+    }
+  }
+}
