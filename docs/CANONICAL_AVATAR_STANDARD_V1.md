@@ -4,7 +4,7 @@
 
 VRM Fashion selects a **complete, redistributable avatar resource set** as the foundation of each supported style. The project does not define a UV layout in isolation and then attempt to force unrelated avatars into it.
 
-A canonical avatar is a versioned, validated asset package that supplies the body, face, UVs, skin materials, humanoid rig, deformation data, and the attachment contracts needed by the editor. The realistic and anime styles may use different canonical avatars, but they implement the same application-level interfaces.
+A canonical avatar is a versioned, validated asset package that supplies the body, face, UVs, skin materials, humanoid rig, deformation data, and the attachment contracts needed by the editor. Both styles must use the same canonical body topology, vertex order, UV profile, and armature/weight-index contract. Style-specific morphs, skin artwork, face styling, hair, and validated garment variants sit above that shared foundation.
 
 A VRM file alone is not automatically a complete canonical avatar. It may be accepted as an import source or preview model while failing the canonical requirements below.
 
@@ -17,7 +17,7 @@ A VRM file alone is not automatically a complete canonical avatar. It may be acc
 | Skin | Face and body base-color maps; neck continuity; material definitions; optional normal, roughness, AO, opacity and detail maps |
 | Rig | Humanoid skeleton, bone hierarchy, bind/rest pose, skin weights, bone-name mapping and validated weight ranges |
 | Face deformation | Semantic facial controls mapped to actual morph targets, supported ranges, neutral values and symmetry metadata |
-| Body deformation | Shape keys/morph targets for proportions and body archetypes; variants must preserve vertex count, face indices and UV layout |
+| Body deformation | Shape keys/morph targets for proportions and body archetypes; variants must preserve vertex count, vertex order, face indices, canonical UV coordinates, armature indexing and skin-weight indexing |
 | Hair | At least one compatible hair asset or a documented hair attachment/rigging contract; spring-bone metadata where applicable |
 | Clothing | At least one compatible garment or a documented garment fitting contract, body compatibility range, skinning and occlusion metadata |
 | Materials | Realistic PBR material mapping or anime MToon mapping, with source textures and documented conversions |
