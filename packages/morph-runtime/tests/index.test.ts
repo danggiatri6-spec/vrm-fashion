@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyMorphValues, MorphHistory, type MorphProfile } from "../src/index.js";
+import { applyMorphValues, MorphHistory, validateMorphProfile, type MorphProfile } from "../src/index.js";
 
 const profile: MorphProfile = {
   profileId: "test-realistic",
@@ -98,4 +98,37 @@ describe("MorphHistory", () => {
     expect(history.canUndo).toBe(false);
   });
 
+});
+describe("validateMorphProfile", () => {
+  it("accepts a well-formed profile", () => {
+    expect(validateMorphProfile(profile)).toEqual({ valid: true, errors: [] });
+  });
+
+  it("rejects duplicate controls and targets", () => {
+    const invalid: MorphProfile = {
+      ...profile,
+      controls: [
+        profile.controls[0],
+        { ...profile.controls[0], mappings: [{ morphTarget: "JawWide", weightScale: Number.NaN }] }
+      ]
+    };
+    const result = validateMorphProfile(invalid);
+    expect(result.valid).toBe(false);
+    expect(result.errors).toContain("duplicate controlId: face.jaw.width");
+    expect(result.errors).toContain("duplicate morphTarget mapping: JawWide");
+    expect(result.errors).toContain("controls[1].mappings[0].weightScale must be finite");
+  });
+
+  it("rejects invalid ranges, defaults, and unsupported versions", () => {
+    const invalid: MorphProfile = {
+      ...profile,
+      schemaVersion: "2.0.0",
+      controls: [{ ...profile.controls[0], min: 1, max: 1, default: 2 }]
+    };
+    const result = validateMorphProfile(invalid);
+    expect(result.valid).toBe(false);
+    expect(result.errors).toContain("unsupported schemaVersion");
+    expect(result.errors).toContain("controls[0] min must be less than max");
+    expect(result.errors).toContain("controls[0] default must be within min/max");
+  });
 });
