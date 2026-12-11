@@ -13,7 +13,7 @@ This log records durable product and technical decisions. New decisions are appe
 ## ADR-0002 — Shared contracts, independent style-bound geometry
 
 - **Date:** 2026-12-11
-- **Status:** Accepted
+- **Status:** Superseded for canonical body topology and wardrobe by ADR-0006
 - **Decision:** Share semantic humanoid, wearable-slot, occlusion, expression-intent, provenance, and export contracts; do not force sharing of meshes, UVs, textures, morph targets, weights, faces, or fitted garments.
 - **Rationale:** Realistic and anime bodies have different proportions, topology, facial design, and garment fit requirements.
 - **Consequences:** A cross-style asset must pass validation for both styles before it can be catalogued as `shared`.
