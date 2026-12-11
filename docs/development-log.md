@@ -1,5 +1,24 @@
 # Development Log
 
+## 2026-12-11 — Morph runtime package and interaction tests
+
+### Implementation
+- Added a standalone `@vrm-fashion/morph-runtime` package manifest and strict TypeScript configuration.
+- Added Vitest coverage for defaults, range clamping, missing/unknown targets, non-accumulating updates, expression morph isolation, reset, undo/redo, and cancelled gestures.
+- Added gesture-based history: begin once, preview during drag, commit once on release; cancel restores the pre-drag snapshot.
+
+### Verification status
+- Test and typecheck scripts are configured.
+- Tests have not been executed because this session has not installed dependencies or run a repository checkout.
+- Browser/Three.js integration remains unverified; no face/body controls are connected to a UI yet.
+
+### Next tasks
+1. Run `npm install`, `npm test`, and `npm run typecheck` in a checkout.
+2. Add a minimal React + Three.js app shell and avatar viewport.
+3. Connect Face/Body sliders to the morph runtime and add keyboard/touch support.
+4. Import test meshes with known morph targets and author separate realistic/anime profiles.
+
+
 ## 2026-12-11 — Initial morph runtime utility
 
 ### Implementation
