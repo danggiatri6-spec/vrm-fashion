@@ -28,3 +28,8 @@ Open the Vite URL printed in the terminal (normally `http://localhost:5173`).
 - The browser loads local files into memory; no server upload is performed by this prototype.
 
 This is an implementation scaffold, not a production-ready editor.
+
+
+## Avatar Recipe workflow
+
+The editor can save the current character parameters in browser local storage, restore the last saved recipe at startup, and import/export a versioned JSON project. Realistic and anime parameter values are stored in separate variants. Model binaries are not included in the recipe file, and imported asset IDs are not yet resolved automatically.
