@@ -84,7 +84,7 @@ blender --background --python tools/asset-pipeline/inspect_avatar_blender.py -- 
   build/reports/makehuman-base-avatar-blender.json
 ```
 
-The first adapter supports `.blend`, `.glb`, `.gltf`, `.fbx`, and `.obj`. It inventories mesh counts, an index-connectivity topology fingerprint, UV layer names/counts/bounds, shape-key names/ranges, vertex groups and weight coverage counts, material image-node references, and armature bones.
+The first adapter supports `.blend`, `.glb`, `.gltf`, `.fbx`, and `.obj`. It inventories mesh counts, an index-connectivity topology fingerprint, UV layer names/counts/bounds, zero-area geometry faces, shape-key names/ranges, vertex groups and weight coverage counts, armature modifier targets, other modifiers, shared mesh-data user counts, material image-node references, armature bones, and the source file SHA-256. Missing Blender import operators now produce an explicit importer-availability error.
 
 This is **technical evidence, not an approval**. It cannot infer whether morphs are useful facial/body controls, whether weights deform correctly, whether UV islands map to the intended body regions, whether materials look correct, or whether each component may legally be redistributed. Those require visual/DCC review and per-component license evidence. Topology fingerprints are index-sensitive and must not be treated as a cross-remesh identity key.
 
