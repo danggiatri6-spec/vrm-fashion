@@ -488,3 +488,8 @@ This is the chronological engineering journal. Record factual progress only; dis
 - No canonical avatar or real UV layout has been approved, so no production mask images are bundled or claimed as anatomically correct.
 - The validator does not generate masks, extract UV islands, inspect mesh anatomy, repair seams or test morph extremes.
 - License metadata is recorded as evidence, not treated as legal approval.
+
+### UV mask validator hardening
+- Added defensive type checks for malformed enum/region/path values so untrusted JSON produces validation errors instead of uncaught type errors.
+- Capped each decoded mask at 16,777,216 pixels (4096 × 4096) to bound image and overlap-check memory use.
+- Added a regression test for unhashable JSON values; the full suite is being re-run by GitHub Actions.
