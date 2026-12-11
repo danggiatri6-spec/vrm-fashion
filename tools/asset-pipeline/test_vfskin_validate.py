@@ -128,5 +128,25 @@ class VFSkinValidatorTests(unittest.TestCase):
         self.assertTrue(any("placeholder" in warning for warning in result["warnings"]))
 
 
+    def test_required_material_workflow_is_enforced(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = base_manifest()
+            del manifest["materialWorkflow"]
+            self.make_package(root, manifest)
+            result = validator.validate_package(root)
+            self.assertFalse(result["valid"])
+            self.assertTrue(any("materialWorkflow" in issue for issue in result["issues"]))
+
+    def test_invalid_provenance_hash_is_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = base_manifest()
+            manifest["provenance"][0]["sha256"] = "not-a-hash"
+            self.make_package(root, manifest)
+            result = validator.validate_package(root)
+            self.assertFalse(result["valid"])
+            self.assertTrue(any("sha256" in issue for issue in result["issues"]))
+
 if __name__ == "__main__":
     unittest.main()
