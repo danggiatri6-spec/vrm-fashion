@@ -1,0 +1,168 @@
+/**
+ * Dependency-light morph adapter contract for the browser runtime.
+ * A Three.js adapter can pass mesh.morphTargetDictionary and
+ * mesh.morphTargetInfluences directly.
+ */
+
+export type MorphMapping = {
+  morphTarget: string;
+  weightScale: number;
+  weightOffset?: number;
+};
+
+export type MorphControl = {
+  controlId: string;
+  min: number;
+  max: number;
+  default: number;
+  mappings: MorphMapping[];
+};
+
+export type MorphProfile = {
+  profileId: string;
+  schemaVersion: string;
+  style: "realistic" | "anime";
+  controls: MorphControl[];
+};
+
+export type MorphTargetHost = {
+  morphTargetDictionary?: Record<string, number>;
+  morphTargetInfluences?: number[];
+};
+
+export type MorphApplyReport = {
+  appliedControls: string[];
+  unsupportedControls: string[];
+  missingTargets: string[];
+};
+
+export type MorphValues = Record<string, number>;
+
+const clamp = (value: number, min: number, max: number): number =>
+  Math.min(max, Math.max(min, value));
+
+/**
+ * Applies a complete semantic value snapshot. Controlled morph targets are
+ * reset to zero first, so repeated slider updates never accumulate offsets.
+ * Unrelated expression morph targets are not touched.
+ */
+export function applyMorphValues(
+  host: MorphTargetHost,
+  profile: MorphProfile,
+  values: MorphValues,
+): MorphApplyReport {
+  const dictionary = host.morphTargetDictionary ?? {};
+  const influences = host.morphTargetInfluences;
+  if (!influences) {
+    return {
+      appliedControls: [],
+      unsupportedControls: Object.keys(values),
+      missingTargets: [],
+    };
+  }
+
+  const controlledIndices = new Set<number>();
+  for (const control of profile.controls) {
+    for (const mapping of control.mappings) {
+      const index = dictionary[mapping.morphTarget];
+      if (Number.isInteger(index) && index >= 0 && index < influences.length) {
+        controlledIndices.add(index);
+      }
+    }
+  }
+  for (const index of controlledIndices) influences[index] = 0;
+
+  const appliedControls: string[] = [];
+  const unsupportedControls: string[] = [];
+  const missingTargets: string[] = [];
+
+  for (const [controlId, rawValue] of Object.entries(values)) {
+    const control = profile.controls.find((item) => item.controlId === controlId);
+    if (!control) {
+      unsupportedControls.push(controlId);
+      continue;
+    }
+
+    const value = clamp(rawValue, control.min, control.max);
+    let mappedAny = false;
+    for (const mapping of control.mappings) {
+      const index = dictionary[mapping.morphTarget];
+      if (!Number.isInteger(index) || index < 0 || index >= influences.length) {
+        missingTargets.push(mapping.morphTarget);
+        continue;
+      }
+      const weight = (mapping.weightOffset ?? 0) + value * mapping.weightScale;
+      influences[index] = clamp(influences[index] + weight, -1, 1);
+      mappedAny = true;
+    }
+    if (mappedAny) appliedControls.push(controlId);
+    else unsupportedControls.push(controlId);
+  }
+
+  return {
+    appliedControls,
+    unsupportedControls: [...new Set(unsupportedControls)],
+    missingTargets: [...new Set(missingTargets)],
+  };
+}
+
+export class MorphHistory {
+  private past: MorphValues[] = [];
+  private future: MorphValues[] = [];
+  private current: MorphValues;
+
+  constructor(initial: MorphValues = {}) {
+    this.current = { ...initial };
+  }
+
+  get values(): MorphValues {
+    return { ...this.current };
+  }
+
+  get canUndo(): boolean {
+    return this.past.length > 0;
+  }
+
+  get canRedo(): boolean {
+    return this.future.length > 0;
+  }
+
+  set(controlId: string, value: number): MorphValues {
+    if (this.current[controlId] === value) return this.values;
+    this.past.push(this.values);
+    this.future = [];
+    this.current = { ...this.current, [controlId]: value };
+    return this.values;
+  }
+
+  reset(controlIds?: string[]): MorphValues {
+    const next = { ...this.current };
+    if (controlIds) {
+      for (const id of controlIds) delete next[id];
+    } else {
+      for (const id of Object.keys(next)) delete next[id];
+    }
+    if (JSON.stringify(next) !== JSON.stringify(this.current)) {
+      this.past.push(this.values);
+      this.future = [];
+      this.current = next;
+    }
+    return this.values;
+  }
+
+  undo(): MorphValues {
+    const previous = this.past.pop();
+    if (!previous) return this.values;
+    this.future.push(this.values);
+    this.current = previous;
+    return this.values;
+  }
+
+  redo(): MorphValues {
+    const next = this.future.pop();
+    if (!next) return this.values;
+    this.past.push(this.values);
+    this.current = next;
+    return this.values;
+  }
+}
