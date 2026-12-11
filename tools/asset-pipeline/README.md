@@ -126,3 +126,30 @@ python tools/asset-pipeline/mhm_parser.py assets/incoming/makehuman/presets/char
 The report inventories modifiers and asset references, preserves unknown directives, rejects unsafe skeleton/material paths and non-finite numeric values, and labels the result `RECIPE_PARSED_NOT_A_SELF_CONTAINED_AVATAR`. Asset names/UUIDs still need to be resolved against the acquired MPFB/MakeHuman asset library. A parsed MHM is useful evidence for a complete-avatar recipe, but it cannot pass the canonical-avatar gate without all referenced source assets and Blender/browser validation.
 
 Format reference: https://github.com/makehumancommunity/mpfb2/blob/master/docs/fileformats/mhm.md
+
+
+## Realistic-to-anime skin texture prototype
+
+The first deterministic, non-destructive PNG stylizer is available:
+
+```bash
+python -m pip install Pillow
+python tools/asset-pipeline/skin_style_converter.py \
+  assets/incoming/skin/body_basecolor.png \
+  build/previews/body_anime_basecolor.png \
+  --source-map-type ALBEDO \
+  --levels 6 \
+  --smoothing 1.2 \
+  --license-id CC-BY-4.0 \
+  --json
+```
+
+Optional UV-region mask (white = stylize, black = preserve):
+
+```bash
+python tools/asset-pipeline/skin_style_converter.py source.png anime.png --mask face-region-mask.png
+```
+
+The tool writes a new PNG and a sibling `.style-conversion.json` sidecar containing source/output SHA-256, resolution, parameters, algorithm version, source map classification, license identifier and warnings. It refuses to overwrite source/output files, preserves alpha, requires exact mask dimensions, and marks every result `GENERATED_REQUIRES_REVIEW`. Derivative redistribution is always false until a separate human license review.
+
+**Known MVP limits:** this is Gaussian smoothing plus RGB posterization and modest color/contrast adjustment. It does not recover physically correct albedo, understand skin semantics, repair UV seams, generate missing details, or create MToon material files. A `BAKED_LIGHTING` source requires an explicit opt-in and produces a warning; `UNKNOWN` is also warned. The default classification is UNKNOWN. Do not use the output as a finished skin without a 3D preview and manual review.
