@@ -163,3 +163,11 @@ Validate a package containing uv-regions.json:
     python tools/asset-pipeline/uv_region_mask_validate.py assets/incoming/uv-mask-set --json
 
 The validator checks safe paths, symlinks, PNG decoding, 8-bit grayscale mode, dimensions, SHA-256, non-empty masks, required region IDs and optional non-zero pixel overlap. It never certifies anatomical semantics: a valid package is only READY_FOR_HUMAN_REVIEW, and the semanticReviewGranted field is always false. No real mask set is included until a canonical body/UV profile is acquired and manually reviewed.
+
+## Compose UV region masks for targeted skin styling
+
+After validating a UV region package, combine one or more regions into a single grayscale mask using per-pixel maximum blending:
+
+    python tools/asset-pipeline/uv_mask_compose.py assets/incoming/uv-mask-set build/masks/face-neck.png --regions face,neck --json
+
+The compositor validates the source package first, records each selected source mask hash and the body/UV profile identity, and writes a sidecar. The result is always GENERATED_REQUIRES_REVIEW and derivative redistribution is false. Pass the generated PNG to skin_style_converter.py with --mask to restrict stylization to the selected UV regions.
