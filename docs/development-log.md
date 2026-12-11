@@ -1,5 +1,27 @@
 # Development Log
 
+## 2026-12-11 — Semantic editor control catalog
+
+### Implementation
+- Added standalone `@vrm-fashion/editor-model` package.
+- Defined 49 stable semantic control IDs spanning face proportions, eyes, brows, nose, mouth, cheeks, jaw, ears, body proportions, upper body, torso, lower body, limbs, and details.
+- Added shared control descriptors with normalized ranges, grouping, default values, and advanced-control metadata.
+- Added style capability descriptors for realistic/PBR and anime/MToon while retaining the same semantic intent IDs.
+- Added normalization helpers that reject non-finite direct values, clamp supported values, and drop unknown IDs from imported recipe snapshots.
+- Added Vitest tests for control catalog size, unique IDs, cross-style semantic parity, clamping, invalid input, and unknown recipe keys.
+
+### Important boundary
+- The IDs are editor intent identifiers, not mesh morph-target names.
+- Actual realistic and anime meshes must provide independent, validated morph mappings and supported ranges.
+- This package does not claim that any control currently deforms a loaded model.
+- The tests are authored but have not been executed; no dependency install or typecheck has been performed.
+
+### Next tasks
+1. Create the React + TypeScript application scaffold.
+2. Build the Three.js viewport and local VRM/GLB loading path.
+3. Render Face/Body controls from this catalog and connect them to the morph runtime.
+4. Author and validate separate realistic/anime morph profiles against actual assets.
+
 ## 2026-12-11 — Morph runtime package and interaction tests
 
 ### Implementation
@@ -18,7 +40,6 @@
 3. Connect Face/Body sliders to the morph runtime and add keyboard/touch support.
 4. Import test meshes with known morph targets and author separate realistic/anime profiles.
 
-
 ## 2026-12-11 — Initial morph runtime utility
 
 ### Implementation
@@ -35,7 +56,6 @@
 1. Add unit tests for defaults, clamping, missing targets, independent expression morphs, and undo/redo.
 2. Add validated realistic and anime morph profiles tied to actual base-body meshes.
 3. Build the React Face/Body controls and connect them to the runtime adapter.
-
 
 ## 2026-12-11 — Non-destructive face and body editing specification
 
@@ -69,9 +89,6 @@ Add low-friction face sculpting and body-shape editing for both realistic and an
 3. Implement a Three.js morph-target adapter with undo/redo and reset.
 4. Build shared Face and Body panels with style-specific control profiles.
 5. Add morph-ready realistic and anime test fixtures and garment fit-range checks.
-
-
-This is the chronological engineering journal. Record factual progress only; distinguish documentation, implementation, and verified behavior.
 
 ## 2026-12-11 — Dual-style architecture and asset curation foundation
 
@@ -111,3 +128,5 @@ See [Architecture Decision Records](decisions/README.md) and [Dual-Style System]
 3. Implement project load/save and realistic/anime variant selection.
 4. Add GLB/VRM import and viewport diagnostics.
 5. Curate one legally redistributable body asset for each style and validate the end-to-end workflow.
+
+This is the chronological engineering journal. Record factual progress only; distinguish documentation, implementation, and verified behavior.
