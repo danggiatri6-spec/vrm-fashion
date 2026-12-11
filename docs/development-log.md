@@ -499,3 +499,8 @@ This is the chronological engineering journal. Record factual progress only; dis
 - The compositor records selected region IDs and source hashes, body/UV profile identity, output hash and conservative review/license state in a sidecar.
 - Added synthetic tests for composition, missing regions, overwrite protection and invalid source packages.
 - Its output can be passed to skin_style_converter.py as the existing grayscale --mask input for region-targeted stylization.
+
+### UV mask and compositor CI verification
+- Asset pipeline CI run #64 passed.
+- Web/package CI run #191 passed all stages: Python asset tests, dependency installation, TypeScript typecheck, application unit tests and production build.
+- The Python suite reported 71 tests passed. Its log exposed a Pillow deprecation warning in one test assertion; the assertion was updated to use raw image bytes, and a fresh CI run is pending.
