@@ -18,6 +18,9 @@
 - [ ] Load local GLB and VRM files.
 - [ ] Save/load a versioned Avatar Recipe with character identity and independent style variants.
 - [ ] Display skeleton and mesh diagnostics.
+- [ ] Add Face and Body workspaces with grouped sliders, numeric entry, and symmetry lock.
+- [ ] Add non-destructive morph application, reset, undo/redo, and before/after comparison.
+- [ ] Persist morph profile ID/version and per-control values in each avatar variant.
 
 ## Milestone 2 — Realistic and anime base bodies
 
@@ -26,6 +29,9 @@
 - [ ] Select or create a dedicated anime base body and face; do not treat material conversion as style conversion.
 - [ ] Define style-specific body profiles, face controls, morph targets, and body-region groups.
 - [ ] Support body proportions through morph targets or validated presets.
+- [ ] Define semantic face-control catalog with separate realistic/anime mappings.
+- [ ] Validate morph profile compatibility against mesh topology and body profile.
+- [ ] Add named face/body presets and user-saveable presets.
 - [ ] Add realistic PBR and anime MToon skin profiles.
 - [ ] Add texture import, preview, and replacement for both styles.
 
@@ -45,6 +51,7 @@
 - [ ] Implement body-region occlusion.
 - [ ] Add garment material and texture editing for PBR and MToon workflows.
 - [ ] Add fit diagnostics and corrective morph support.
+- [ ] Warn when edited body proportions exceed garment compatibility ranges.
 - [ ] Support rigid and skinned accessories with attachment metadata.
 
 ## Milestone 5 — Export and curated asset library
@@ -73,6 +80,7 @@
 - [x] Create architecture decision record log.
 - [x] Start chronological development journal.
 - [ ] Update the journal after every substantial implementation or validation session.
+- [x] Specify non-destructive face/body morph architecture and schema.
 - [ ] Keep roadmap status synchronized with verified implementation.
 
 ## Non-goals for the first release
@@ -82,3 +90,8 @@
 - Real-time high-quality cloth simulation on all devices.
 - Automatic lossless conversion between realistic and anime geometry.
 - A public asset marketplace before licensing, moderation, and provenance are implemented.
+
+
+## Face and body editing specification
+
+See [Non-Destructive Face and Body Morph System](face-body-morph-system.md). The schema and design are specified; browser runtime controls and bundled morph-ready body assets are not yet implemented.
