@@ -180,7 +180,19 @@ Implemented:
 Not implemented:
 - Physically correct albedo extraction or baked-light removal.
 - Semantic face/body segmentation, UV island/seam detection or seam repair.
-- AI inpainting, texture synthesis, MToon material generation or browser preview.
+- AI inpainting, texture synthesis, production MToon material generation or 3D preview.
 - Actual VRM mesh/UV/rig compatibility verification.
 
 The prototype is intentionally an image stylizer only. It must not be described as a complete realistic-skin-to-anime-skin conversion until it has been tested on real UV atlases and reviewed on the corresponding 3D avatar.
+
+
+## 12. Browser masked stylization preview (2026-12-11)
+
+The Skin workspace now provides a browser-side, non-destructive preview for the currently selected UV region:
+- Local BaseColor and per-region grayscale PNG mask inputs.
+- Optional blur-based smoothing, saturation/contrast adjustment and tonal-level quantization.
+- Mask values are used as blend weights, so unmasked pixels remain unchanged and partial mask values blend proportionally.
+- Original alpha is preserved and source files are never overwritten.
+- The pure pixel operation lives in `packages/skin-system` and is covered by unit tests.
+
+This remains a deterministic stylization preview, not AI skin reconstruction or physically correct albedo extraction. The exported browser PNG is diagnostic (and can include the purple mask overlay), not a production skin texture. No mesh UV projection, seam repair, anatomical validation or MToon material authoring is included.
