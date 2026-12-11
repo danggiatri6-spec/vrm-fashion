@@ -70,15 +70,18 @@ export default function SkinTextureEditor() {
         const width = baseImage.naturalWidth;
         const height = baseImage.naturalHeight;
         if (!width || !height || width * height > 16_777_216) {
-          setMessage("贴图尺寸无效或超过 4096 × 4096 的预览限制。");
+          setMessage("贴图尺寸无效或超过 4096 × 4096 的源图限制。");
           return;
         }
-        canvas.width = width;
-        canvas.height = height;
+        const previewScale = Math.min(1, 2048 / Math.max(width, height));
+        const previewWidth = Math.max(1, Math.round(width * previewScale));
+        const previewHeight = Math.max(1, Math.round(height * previewScale));
+        canvas.width = previewWidth;
+        canvas.height = previewHeight;
         const context = canvas.getContext("2d", { willReadFrequently: true });
         if (!context) throw new Error("浏览器无法创建 2D Canvas。");
-        context.drawImage(baseImage, 0, 0);
-        setDimensions(`${width} × ${height}`);
+        context.drawImage(baseImage, 0, 0, previewWidth, previewHeight);
+        setDimensions(`${width} × ${height}${previewScale < 1 ? ` · 预览缩至 ${previewWidth} × ${previewHeight}` : ""}`);
 
         const needsMask = animePreview || (showMask && Boolean(activeMask));
         let maskPixels: Uint8ClampedArray | null = null;
@@ -90,40 +93,40 @@ export default function SkinTextureEditor() {
             return;
           }
           const maskCanvas = document.createElement("canvas");
-          maskCanvas.width = width;
-          maskCanvas.height = height;
+          maskCanvas.width = previewWidth;
+          maskCanvas.height = previewHeight;
           const maskContext = maskCanvas.getContext("2d", { willReadFrequently: true });
           if (!maskContext) throw new Error("无法读取遮罩像素。");
-          maskContext.drawImage(maskImage, 0, 0);
-          maskPixels = maskContext.getImageData(0, 0, width, height).data;
+          maskContext.drawImage(maskImage, 0, 0, previewWidth, previewHeight);
+          maskPixels = maskContext.getImageData(0, 0, previewWidth, previewHeight).data;
         } else if (animePreview) {
           setMessage("动漫风格预览需要先为当前区域导入对应的灰度 PNG 遮罩。");
           return;
         }
 
         if (animePreview && maskPixels) {
-          const original = context.getImageData(0, 0, width, height);
+          const original = context.getImageData(0, 0, previewWidth, previewHeight);
           const sourceCanvas = document.createElement("canvas");
-          sourceCanvas.width = width;
-          sourceCanvas.height = height;
+          sourceCanvas.width = previewWidth;
+          sourceCanvas.height = previewHeight;
           const sourceContext = sourceCanvas.getContext("2d", { willReadFrequently: true });
           if (!sourceContext) throw new Error("无法创建风格转换缓冲区。");
           sourceContext.filter = smoothing > 0 ? `blur(${smoothing}px)` : "none";
-          sourceContext.drawImage(baseImage, 0, 0);
+          sourceContext.drawImage(baseImage, 0, 0, previewWidth, previewHeight);
           sourceContext.filter = "none";
-          const styledSource = sourceContext.getImageData(0, 0, width, height);
+          const styledSource = sourceContext.getImageData(0, 0, previewWidth, previewHeight);
           const output = stylizeMaskedPixels(original.data, styledSource.data, maskPixels, {
             levels,
             saturation: saturation / 100,
             contrast: contrast / 100,
           });
-          const outputImage = context.createImageData(width, height);
+          const outputImage = context.createImageData(previewWidth, previewHeight);
           outputImage.data.set(output);
           context.putImageData(outputImage, 0, 0);
         }
 
         if (showMask && maskPixels) {
-          const preview = context.getImageData(0, 0, width, height);
+          const preview = context.getImageData(0, 0, previewWidth, previewHeight);
           const alphaScale = opacity / 100;
           for (let i = 0; i < maskPixels.length; i += 4) {
             const alpha = luminance(maskPixels[i], maskPixels[i + 1], maskPixels[i + 2]) * alphaScale;
