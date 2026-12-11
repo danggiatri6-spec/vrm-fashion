@@ -514,9 +514,23 @@ This is the chronological engineering journal. Record factual progress only; dis
 - The Skin workspace now uses the central editor area; the left panel explains the workflow.
 
 ### Explicit limitations
-- This is a 2D image-space overlay only. It does not project UV masks onto the imported VRM mesh, verify anatomical meaning, inspect UV islands/seams, modify BaseColor, create editable skin layers or perform anime stylization.
+- This is a 2D image-space overlay and masked stylization preview only. It does not project UV masks onto the imported VRM mesh, verify anatomical meaning, inspect UV islands/seams, or create editable skin layers.
 - The exported PNG contains the colored diagnostic overlay and must not be used as a production skin texture.
 - No canonical Avatar or production UV mask package is bundled yet.
 
 ### Verification
 - Web/package CI #200 passed after the UI change: Python asset tests, dependency installation, TypeScript typecheck, application unit tests and production build all succeeded.
+
+
+## 2026-12-11 — Browser masked anime skin stylization
+
+### Implementation
+- Added `packages/skin-system`, a dependency-free TypeScript pixel-processing core with unit tests for mask weighting, partial influence, alpha preservation, immutable inputs and invalid buffer/options.
+- Added local browser controls for tonal levels, saturation, contrast and optional smoothing. Stylization is applied only within the active region mask; mask grayscale values blend proportionally.
+- The original BaseColor file remains unchanged. Purple mask visualization is a separate optional diagnostic overlay.
+- Root `npm run typecheck` and `npm test` now include the new skin-system workspace.
+
+### Limits
+- This is a deterministic posterization/stylization effect, not AI reconstruction, albedo extraction, seam repair, anatomy detection or production MToon authoring.
+- Exported preview PNG may include the purple overlay and is not a production skin texture.
+- Web CI is required to confirm the new workspace scripts and browser integration.
