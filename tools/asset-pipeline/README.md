@@ -89,3 +89,24 @@ The first adapter supports `.blend`, `.glb`, `.gltf`, `.fbx`, and `.obj`. It inv
 This is **technical evidence, not an approval**. It cannot infer whether morphs are useful facial/body controls, whether weights deform correctly, whether UV islands map to the intended body regions, whether materials look correct, or whether each component may legally be redistributed. Those require visual/DCC review and per-component license evidence. Topology fingerprints are index-sensitive and must not be treated as a cross-remesh identity key.
 
 The pure helper tests run in normal Python CI; Blender itself is not installed in the GitHub Actions job and the DCC integration still requires a real Blender smoke test.
+
+
+## MHCLO clothing/proxy metadata and fitting-map inspection
+
+MHCLO files describe a child mesh (clothing, hair, eyes, proxies and other attached parts) and how its vertices map to the MakeHuman base mesh. The parser below reads the metadata, exact/barycentric vertex mappings, delete-vertex ranges, and linked OBJ/MHMAT/MHW file references:
+
+```bash
+python tools/asset-pipeline/mhclo_parser.py assets/incoming/makehuman/clothes/shirt/shirt.mhclo \
+  --output build/reports/shirt-mhclo.json
+```
+
+Safety and interpretation:
+- Referenced files must be relative, remain inside the MHCLO directory, exist, and not traverse symlinks.
+- Exact mappings contain one base vertex index. Barycentric mappings contain three base vertex indices, three weights, and three offsets.
+- MakeHuman stores fitting offsets in Y-up/Z-depth coordinates; the report converts them to Blender Z-up as `(x, -z, y)`.
+- `delete_verts` ranges are expanded with a safety cap.
+- License declarations are extracted only from an anchored license comment. The parser deliberately does not reproduce MPFB's documented loose substring license heuristic.
+- An in-file CC0/CC-BY label remains `DECLARED_UNVERIFIED`; missing, custom, NC, SA, or otherwise unknown declarations remain on hold until compared with the official pack/item license and the sidecar provenance.
+- Parsing does not prove that the garment fits, has valid skin weights, or is compatible with the canonical body's topology. The output remains `TECHNICAL_EVIDENCE_COLLECTED_REQUIRES_REVIEW`.
+
+The format reference used for this implementation is the upstream MPFB MHCLO specification: https://github.com/makehumancommunity/mpfb2/blob/master/docs/fileformats/mhclo.md
