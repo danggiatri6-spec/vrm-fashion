@@ -24,6 +24,7 @@ This pipeline processes files already obtained lawfully from their providers. It
   "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
   "attribution": "",
   "redistributionAllowed": true,
+  "modificationAllowed": true,
   "retrievedAt": "2026-12-11",
   "sourcePack": "Dress 01",
   "skeletonProfile": "makehuman-default",
