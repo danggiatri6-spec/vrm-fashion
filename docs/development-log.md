@@ -468,3 +468,9 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification boundaries
 - This is a deterministic image stylizer, not albedo reconstruction, semantic skin segmentation, seam repair, AI inpainting, MToon generation or a 3D preview.
 - No real avatar texture has been converted in this session; tests use synthetic PNG fixtures. A real UV atlas and its corresponding mesh are still required for visual validation.
+
+### CI and refinement update
+- Asset pipeline CI run #55 passed on commit 48820b7a78a05fae1d447de2f912a43e3ab68feb: **58 tests passed**.
+- Added an exact tonal-level quantizer and moved quantization after saturation/contrast adjustments so the requested palette size is retained.
+- Web/package CI run #176 passed its Python asset tests, dependency installation, TypeScript typecheck, application unit tests and production build; the workflow was completing its cleanup steps at the time of this entry.
+- The preceding run exposed a test assertion that correctly caught post-quantization contrast altering palette values; processing order was corrected before the passing run.
