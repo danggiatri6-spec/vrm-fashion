@@ -1,5 +1,39 @@
 # Development Log
 
+## 2026-12-11 — Non-destructive face and body editing specification
+
+### Scope
+Add low-friction face sculpting and body-shape editing for both realistic and anime workflows.
+
+### Decisions
+- Face and Body editing are first-class workspaces in the same application.
+- Use authored morph targets first; allow procedural deformation only through validated asset-specific adapters.
+- Persist stable semantic control values and morph-profile versions per avatar variant.
+- Keep source geometry unchanged; support live preview, reset, undo/redo, symmetry, and named presets.
+- Realistic and anime variants share semantic control concepts but have separate mappings and safe ranges.
+- Garment compatibility must be checked after body edits.
+
+### Artifacts added or updated
+- `docs/face-body-morph-system.md`
+- `assets/catalog/morph-profile.schema.json`
+- `assets/catalog/avatar-recipe.schema.json`
+- `assets/catalog/asset-manifest.schema.json`
+- `docs/architecture.md`
+- `docs/roadmap.md`
+
+### Verification status
+- GitHub Contents API confirms the documentation and schema commits were written to `feat/asset-acquisition-pipeline`.
+- No browser runtime, slider UI, morph-ready bundled body asset, or VRM export validation has been implemented or tested in this session.
+- JSON schema syntax/validation tests have not yet been run.
+
+### Next tasks
+1. Establish the React + TypeScript + Three.js application scaffold.
+2. Implement typed morph profile loading and validation.
+3. Implement a Three.js morph-target adapter with undo/redo and reset.
+4. Build shared Face and Body panels with style-specific control profiles.
+5. Add morph-ready realistic and anime test fixtures and garment fit-range checks.
+
+
 This is the chronological engineering journal. Record factual progress only; distinguish documentation, implementation, and verified behavior.
 
 ## 2026-12-11 — Dual-style architecture and asset curation foundation
