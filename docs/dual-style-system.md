@@ -47,7 +47,7 @@ The canonical bone map is semantic. Source rigs may have different names, propor
 ### Realistic profile
 
 - Body sources: MakeHuman / MPFB and other individually licensed realistic base meshes.
-- Geometry: human-like proportions, realistic topology and deformation needs.
+- Geometry: realistic proportions expressed on the shared canonical topology through validated realistic morph profiles.
 - Face: realistic facial proportions and expression shapes.
 - Skin: PBR metallic-roughness material with base color and optional normal, roughness, AO, and other supported maps.
 - Hair: realistic hair cards, strand meshes, scalp caps, and physically plausible material response.
@@ -59,7 +59,7 @@ MakeHuman/MPFB are import sources and authoring aids, not runtime dependencies a
 ### Anime profile
 
 - Body sources: dedicated stylized/anime base meshes; do not assume MakeHuman geometry can become production-quality anime geometry through material changes.
-- Geometry: stylized body and head proportions, topology, and deformation shapes.
+- Geometry: stylized body and head proportions expressed on the shared canonical topology through validated anime morph profiles.
 - Face: anime eye, nose, mouth, and facial proportion systems with dedicated expression shapes.
 - Skin: stylized color and shading profile; MToon-compatible material configuration where supported.
 - Hair: stylized clumps/cards/meshes with intentional silhouette and spring-bone setup.
@@ -147,4 +147,4 @@ A character identity may contain one or more independent style variants. The sha
 
 The initial JSON Schema is `assets/catalog/avatar-recipe.schema.json`. A two-variant example is available at `examples/avatar-recipes/two-style-character.example.json`. The example uses explicit placeholder asset IDs and is documentation only; it is not a ready-to-load avatar until those IDs are replaced with curated assets.
 
-This separation allows the same character concept to have realistic and anime implementations without incorrectly sharing topology, UVs, morph targets, skinning weights, or fitted garments.
+This separation allows the same character concept to have realistic and anime implementations while retaining the same canonical body topology, UV and rig contract. Style-specific morph mappings, skin artwork, and garment fit variants remain independently versioned.
