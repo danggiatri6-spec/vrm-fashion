@@ -107,7 +107,10 @@ def _parse_delete_indices(tokens: list[str]) -> list[int]:
 
 
 def parse_mhclo(path: Path) -> dict:
-    source = Path(path).resolve(strict=True)
+    input_path = Path(path)
+    if input_path.is_symlink():
+        raise MhcloError("MHCLO source file must not be a symlink")
+    source = input_path.resolve(strict=True)
     if source.suffix.lower() != ".mhclo":
         raise MhcloError("input file must have a .mhclo extension")
     if source.stat().st_size > MAX_FILE_BYTES:
@@ -171,6 +174,8 @@ def parse_mhclo(path: Path) -> dict:
                 # MHCLO section terminators are discarded, not reinterpreted.
                 continue
             if len(numeric) == 1:
+                if not math.isfinite(numeric[0]):
+                    raise MhcloError(f"line {line_number}: exact vertex index must be finite")
                 base_index = int(numeric[0])
                 if numeric[0] != base_index or base_index < 0:
                     raise MhcloError(f"line {line_number}: exact vertex index must be a non-negative integer")
@@ -182,6 +187,8 @@ def parse_mhclo(path: Path) -> dict:
                     "matchType": "exact",
                 }
             elif len(numeric) >= 9:
+                if any(not math.isfinite(value) for value in numeric[:9]):
+                    raise MhcloError(f"line {line_number}: vertex mapping contains non-finite values")
                 base_vertices = [int(value) for value in numeric[:3]]
                 if any(value < 0 or numeric[i] != base_vertices[i] for i, value in enumerate(numeric[:3])):
                     raise MhcloError(f"line {line_number}: base vertex indices must be non-negative integers")
