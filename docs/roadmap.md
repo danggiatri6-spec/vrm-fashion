@@ -16,13 +16,13 @@
 - [ ] Style selector for Realistic and Anime; render controls from style capabilities.
 - [x] Three.js viewport with orbit rotation/zoom and basic lighting controls.
 - [x] Load local VRM and GLB files into the Three.js viewport.
-- [ ] Save/load a versioned Avatar Recipe with character identity and independent style variants.
+- [x] Save/load a versioned Avatar Recipe with character identity and independent style variants (local save/restore and JSON import/export; asset resolution remains pending).
 - [x] Define stable semantic Face and Body control IDs shared by both styles.
 - [x] Add normalized value validation and control grouping for editor panels.
 - [ ] Add style-specific morph profile mappings validated against real meshes.
 - [ ] Add Face and Body workspaces with grouped sliders, numeric entry, and symmetry lock.
 - [ ] Connect non-destructive morph application, reset, undo/redo, and before/after comparison to UI.
-- [ ] Persist morph profile ID/version and per-control values in each avatar variant.
+- [x] Persist per-control values in each avatar variant; morph profile ID/version binding remains pending.
 
 ## Milestone 2 — Complete canonical avatar foundations
 
