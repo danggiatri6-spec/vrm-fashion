@@ -85,12 +85,22 @@ export function parseAvatarRecipe(input: unknown): AvatarRecipe {
     for (const equipped of item.equippedAssets) {
       if (!equipped || typeof equipped !== "object" || Array.isArray(equipped)) throw new Error("equippedAssets 项格式无效。");
       const asset = equipped as Record<string, unknown>;
-      if (typeof asset.assetId !== "string" || typeof asset.slot !== "string") throw new Error("equippedAssets 项缺少 assetId 或 slot。");
+      const allowedSlots = ["hair", "headwear", "face-accessory", "neck", "upper-body", "lower-body", "dress", "underwear", "shoes", "socks", "gloves", "back", "other"];
+      if (typeof asset.assetId !== "string" || typeof asset.slot !== "string" || !allowedSlots.includes(asset.slot)) throw new Error("equippedAssets 项缺少有效的 assetId 或 slot。");
       if (asset.enabled !== undefined && typeof asset.enabled !== "boolean") throw new Error("equippedAssets.enabled 必须是布尔值。");
+      if (asset.materialVariant !== undefined && typeof asset.materialVariant !== "string") throw new Error("equippedAssets.materialVariant 必须是字符串。");
     }
     const materialWorkflow = item.materialWorkflow ?? (item.style === "realistic" ? "pbr-metallic-roughness" : "mtoon");
     if (materialWorkflow !== "pbr-metallic-roughness" && materialWorkflow !== "mtoon" && materialWorkflow !== "custom") {
       throw new Error("materialWorkflow 无效。");
+    }
+    if (item.exportSettings !== undefined) {
+      if (!item.exportSettings || typeof item.exportSettings !== "object" || Array.isArray(item.exportSettings)) throw new Error("exportSettings 格式无效。");
+      const settings = item.exportSettings as Record<string, unknown>;
+      if (settings.format !== undefined && settings.format !== "vrm-1.0" && settings.format !== "glb") throw new Error("exportSettings.format 无效。");
+      for (const key of ["includeExpressions", "includeSpringBones"]) {
+        if (settings[key] !== undefined && typeof settings[key] !== "boolean") throw new Error(`exportSettings.${key} 必须是布尔值。`);
+      }
     }
     return {
       ...item,
