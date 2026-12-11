@@ -300,3 +300,14 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Blender is not installed in the GitHub Actions job; no real Blender import/smoke test has yet been run.
 - The inspector reports technical evidence only. It cannot certify semantic UV coverage, deformation quality, PBR correctness, licensing, or redistribution rights.
 - No MakeHuman/MPFB2 binary source package has been downloaded or inspected; no canonical avatar is approved.
+
+## 2026-12-11 — Morph profile contract validation
+
+### Implementation
+- Added `validateMorphProfile` to reject malformed or unsafe-to-apply morph profile definitions before runtime use.
+- Checks supported schema version/style, non-empty profile identity, unique semantic control IDs, finite ordered ranges, in-range defaults, non-empty mappings, unique target ownership, and finite weight transforms.
+- Added positive and negative unit tests for valid profiles, duplicate controls/targets, invalid ranges/defaults, and unsupported schema versions.
+- Clarified that schema validation does not replace asset-to-mesh topology and skeleton compatibility checks.
+
+### Verification status
+- Tests are authored but not yet executed in a local checkout. CI is the verification source of truth.
