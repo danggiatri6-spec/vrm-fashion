@@ -16,7 +16,9 @@ packages
   ├── avatar-core          avatar recipe, variants, slots, lifecycle
   ├── scene-runtime        Three.js scene and camera
   ├── vrm-runtime          VRM load, rig and expression adapters
-  ├── body-system          body presets, morphs and rig metadata
+  ├── body-system          body presets, morph profiles, morph runtime and rig metadata
+  ├── face-system          semantic face controls and style-specific morph mappings
+  ├── morph-runtime        non-destructive morph application, history and preset handling
   ├── skin-system          skin materials and texture sets
   ├── hair-system          hair assets and spring-bone metadata
   ├── clothing-system      garment fitting, slots and occlusion
@@ -95,6 +97,12 @@ Clipping mitigation is layered:
 3. corrective morphs / garment morph targets;
 4. optional runtime cloth simulation only where performance permits.
 
+## 7. Non-destructive face and body editing
+
+Face and Body workspaces use a shared semantic control vocabulary with separate realistic/anime morph profiles. Authored morph targets are preferred; procedural deformation is restricted to asset-specific adapters with validated safe ranges. React owns parameter state and undo/redo history; Three.js applies morph influences without reloading the model. Source geometry remains unchanged. Morph profile schema: `assets/catalog/morph-profile.schema.json`; full specification: [Face and Body Morph System](face-body-morph-system.md).
+
+Face-shape controls are distinct from VRM expression states. Garments declare supported body-shape ranges and may provide corrective morphs; otherwise the editor warns about fit compatibility.
+
 ## 7. Web runtime
 
 The browser runtime should keep rendering independent from UI state. React owns editor state and commands; a Three.js adapter applies changes to the scene. Expensive geometry operations should be isolated from routine UI updates.
@@ -104,7 +112,7 @@ Initial target:
 - mobile viewing and lightweight edits later;
 - graceful capability checks for WebGL/WebGPU and memory constraints.
 
-## 8. Versioned asset manifest
+## 9. Versioned asset manifest
 
 Every body, face, skin, hair, garment, and accessory has a versioned manifest. Style-bound assets declare `realistic` or `anime`; only independently validated cross-style assets may declare `shared`.
 
@@ -121,7 +129,7 @@ Manifests record:
 
 Never distribute an asset unless its license and provenance are recorded.
 
-## 9. VRM export
+## 10. VRM export
 
 Export assembles the selected avatar variant and equipped assets, normalizes humanoid bone mappings, validates style-specific material support and expressions, and emits VRM 1.0 or GLB. The exporter must report unsupported or lossy features rather than silently dropping them.
 
@@ -134,7 +142,7 @@ Validation checklist:
 - texture dimensions and encoding;
 - asset license/provenance report.
 
-## 10. Candidate open-source foundations
+## 11. Candidate open-source foundations
 
 These are candidates for evaluation, not approved dependencies:
 
