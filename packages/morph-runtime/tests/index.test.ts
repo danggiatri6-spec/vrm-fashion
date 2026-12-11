@@ -77,4 +77,25 @@ describe("MorphHistory", () => {
     history.set("a", 0.5);
     expect(history.canRedo).toBe(false);
   });
+
+  it("groups many slider previews into one undo step", () => {
+    const history = new MorphHistory({ "face.eye.size": 0 });
+    history.beginEdit();
+    history.preview("face.eye.size", 0.2);
+    history.preview("face.eye.size", 0.5);
+    history.preview("face.eye.size", 0.8);
+    expect(history.values["face.eye.size"]).toBe(0.8);
+    history.commitEdit();
+    expect(history.undo()).toEqual({ "face.eye.size": 0 });
+    expect(history.redo()).toEqual({ "face.eye.size": 0.8 });
+  });
+
+  it("can cancel a slider gesture without adding history", () => {
+    const history = new MorphHistory({ "body.waist.width": 0.3 });
+    history.beginEdit();
+    history.preview("body.waist.width", 0.9);
+    expect(history.cancelEdit()).toEqual({ "body.waist.width": 0.3 });
+    expect(history.canUndo).toBe(false);
+  });
+
 });
