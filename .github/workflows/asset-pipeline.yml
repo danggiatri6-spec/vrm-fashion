@@ -1,0 +1,27 @@
+name: Asset pipeline tests
+
+on:
+  pull_request:
+    paths:
+      - "tools/asset-pipeline/**"
+      - "assets/catalog/**"
+      - ".github/workflows/asset-pipeline.yml"
+  push:
+    branches: [main]
+    paths:
+      - "tools/asset-pipeline/**"
+      - "assets/catalog/**"
+
+permissions:
+  contents: read
+
+jobs:
+  asset-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run asset pipeline unit tests
+        run: python -m unittest discover -s tools/asset-pipeline -p "test_*.py" -v
