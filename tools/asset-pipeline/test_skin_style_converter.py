@@ -44,6 +44,21 @@ class SkinStyleConverterTests(unittest.TestCase):
         self.assertFalse(result["provenance"]["derivativeRedistributionAllowed"])
         self.assertEqual(json.loads(sidecar.read_text())["algorithm"]["version"], "0.1.0")
 
+    def test_palette_uses_requested_number_of_tonal_levels(self):
+        output = self.root / "anime.png"
+        convert_skin_texture(
+            self.source, output, source_map_type="ALBEDO", levels=4, smoothing=0
+        )
+        with Image.open(output) as result:
+            colors = result.convert("RGB")
+            allowed = {
+                round(round(value * 3 / 255) * 255 / 3)
+                for value in range(256)
+            }
+            for channel in range(3):
+                observed = {pixel[channel] for pixel in colors.getdata()}
+                self.assertLessEqual(observed, allowed)
+
     def test_alpha_channel_is_preserved(self):
         output = self.root / "anime.png"
         convert_skin_texture(self.source, output, source_map_type="ALBEDO")
