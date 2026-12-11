@@ -142,7 +142,11 @@ export default function App() {
                 </section>
               ))}
             </>
-          ) : workspace === "skin" ? <SkinTextureEditor /> : <div className="empty-workspace">
+          ) : workspace === "skin" ? <div className="empty-workspace skin-workspace-help">
+            <span className="empty-icon">◈</span>
+            <h3>UV 皮肤贴图检查</h3>
+            <p>在中间工作区导入 BaseColor 和对应 UV Profile 的区域遮罩。可以逐区检查遮罩边界，并导出带叠加色的检查预览。</p>
+          </div> : <div className="empty-workspace">
             <span className="empty-icon">{workspace === "hair" ? "⌁" : workspace === "clothing" ? "◇" : workspace === "library" ? "▦" : "⇧"}</span>
             <h3>{workspaceItems.find((item) => item.id === workspace)?.label}模块</h3>
             <p>此工作区已纳入产品结构，具体资产编辑、资源导入和导出功能将在后续阶段实现。</p>
@@ -150,8 +154,10 @@ export default function App() {
         </aside>
 
         <section className="center-panel">
-          <AvatarViewport onModelLoaded={setModelName} />
-          <div className="model-footer"><span>{modelName || "未载入角色模型"}</span><span>{style === "realistic" ? "PBR · 写实风格" : "MToon · 动漫风格"}</span></div>
+          {workspace === "skin" ? <SkinTextureEditor /> : <>
+            <AvatarViewport onModelLoaded={setModelName} />
+            <div className="model-footer"><span>{modelName || "未载入角色模型"}</span><span>{style === "realistic" ? "PBR · 写实风格" : "MToon · 动漫风格"}</span></div>
+          </>}
         </section>
 
         <aside className="inspector-panel">
