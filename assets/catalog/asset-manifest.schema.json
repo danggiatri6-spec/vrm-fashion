@@ -118,6 +118,13 @@
         "type": "string"
       }
     },
+    "morphProfileId": {
+      "type": "string",
+      "description": "Compatible semantic morph profile for this exact mesh/topology."
+    },
+    "morphProfileVersion": {
+      "type": "string"
+    },
     "morphTargets": {
       "type": "array",
       "items": {
