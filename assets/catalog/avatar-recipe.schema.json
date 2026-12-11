@@ -97,6 +97,16 @@
               "custom"
             ]
           },
+          "morphProfileId": {
+            "type": "string",
+            "description": "Style- and body-profile-specific semantic morph mapping profile."
+          },
+          "morphProfileVersion": {
+            "type": "string"
+          },
+          "morphPresetId": {
+            "type": "string"
+          },
           "morphValues": {
             "type": "object",
             "additionalProperties": {
