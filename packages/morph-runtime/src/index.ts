@@ -111,6 +111,7 @@ export class MorphHistory {
   private past: MorphValues[] = [];
   private future: MorphValues[] = [];
   private current: MorphValues;
+  private pendingBefore: MorphValues | null = null;
 
   constructor(initial: MorphValues = {}) {
     this.current = { ...initial };
@@ -128,7 +129,38 @@ export class MorphHistory {
     return this.future.length > 0;
   }
 
+  /** Start one gesture so many pointer updates become one undo step. */
+  beginEdit(): void {
+    if (this.pendingBefore === null) this.pendingBefore = this.values;
+  }
+
+  /** Update live preview during a drag without adding history entries. */
+  preview(controlId: string, value: number): MorphValues {
+    if (this.pendingBefore === null) this.beginEdit();
+    this.current = { ...this.current, [controlId]: value };
+    return this.values;
+  }
+
+  /** Commit the current gesture as one undoable edit. */
+  commitEdit(): MorphValues {
+    if (this.pendingBefore !== null && JSON.stringify(this.pendingBefore) !== JSON.stringify(this.current)) {
+      this.past.push(this.pendingBefore);
+      this.future = [];
+    }
+    this.pendingBefore = null;
+    return this.values;
+  }
+
+  /** Cancel a gesture and restore the state from before it began. */
+  cancelEdit(): MorphValues {
+    if (this.pendingBefore !== null) this.current = this.pendingBefore;
+    this.pendingBefore = null;
+    return this.values;
+  }
+
+  /** Apply a single atomic edit outside a pointer gesture. */
   set(controlId: string, value: number): MorphValues {
+    if (this.pendingBefore !== null) this.commitEdit();
     if (this.current[controlId] === value) return this.values;
     this.past.push(this.values);
     this.future = [];
@@ -137,6 +169,7 @@ export class MorphHistory {
   }
 
   reset(controlIds?: string[]): MorphValues {
+    if (this.pendingBefore !== null) this.commitEdit();
     const next = { ...this.current };
     if (controlIds) {
       for (const id of controlIds) delete next[id];
@@ -152,6 +185,7 @@ export class MorphHistory {
   }
 
   undo(): MorphValues {
+    if (this.pendingBefore !== null) this.commitEdit();
     const previous = this.past.pop();
     if (!previous) return this.values;
     this.future.push(this.values);
@@ -160,6 +194,7 @@ export class MorphHistory {
   }
 
   redo(): MorphValues {
+    if (this.pendingBefore !== null) this.commitEdit();
     const next = this.future.pop();
     if (!next) return this.values;
     this.past.push(this.values);
