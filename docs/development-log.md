@@ -258,3 +258,18 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification status
 - Findings are based on public project documentation and license terms; no candidate binary package has yet been downloaded or inspected in Blender.
 - MPFB2/MakeHuman is a primary candidate, not yet an approved canonical avatar. Anime remains unselected.
+
+
+## 2026-12-11 — Canonical avatar source-package audit tooling
+
+### Implementation
+- Added `tools/asset-pipeline/audit_avatar_package.py` to inventory a lawfully acquired avatar source directory.
+- The report records per-file SHA-256, byte size, extension/category counts, and limited evidence hints for geometry, textures, MakeHuman target/rig files, wearable descriptors, and license-document names.
+- Added package file-count/size limits and symlink rejection.
+- Added three tests covering inventory/hash output, symlink rejection, and empty-package handling. The audit status is deliberately fixed to `INCOMPLETE_REQUIRES_MANUAL_REVIEW`; filenames and extensions cannot prove topology, UVs, rigging, morph compatibility, or license scope.
+- The existing asset-pipeline GitHub Actions test discovery automatically includes the new `test_audit_avatar_package.py` suite.
+
+### Verification and limitations
+- The new files were committed to `feat/asset-acquisition-pipeline`.
+- No MPFB2/MakeHuman binary source pack has been downloaded or inspected in this session. No mesh counts, UV validation, morph inventory, rig validation, or asset redistribution approval is claimed.
+- The next technical step is to acquire the source package from its official provider, run this inventory, then build a Blender inspection adapter for actual mesh/UV/armature/morph evidence.
