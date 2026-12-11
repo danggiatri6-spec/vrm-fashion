@@ -53,7 +53,7 @@ Validate a package directory containing `skin.json`:
 python tools/asset-pipeline/vfskin_validate.py examples/skins/vfskin-anime-female.example --json
 ```
 
-The first validator release accepts PNG texture files only. It checks the PNG signature and IHDR metadata (dimensions and channel count), safe relative paths, required face/body base-color roles, full-body coverage metadata, and the provenance license gate. It does not fully decode pixel data or verify PNG CRCs. WebP is described by the format roadmap but is not accepted by this validator yet.
+The first validator release accepts PNG texture files only. It checks the PNG signature and IHDR metadata (dimensions and channel count), safe relative paths, required face/body base-color roles, full-body coverage metadata, strict manifest enums/fields, provenance URLs and SHA-256 format, and the provenance license gate. It does not fully decode pixel data or verify PNG CRCs. WebP is described by the format roadmap but is not accepted by this validator yet.
 
 The validator never promotes a package to `TECHNICALLY_VALIDATED` or `PUBLISHED`; passing means only `READY_FOR_TECHNICAL_REVIEW`. A package with placeholder provenance or a license hold remains on hold.
 
