@@ -24,11 +24,15 @@
 - [ ] Connect non-destructive morph application, reset, undo/redo, and before/after comparison to UI.
 - [ ] Persist morph profile ID/version and per-control values in each avatar variant.
 
-## Milestone 2 — Realistic and anime base bodies
+## Milestone 2 — Complete canonical avatar foundations
 
+- [x] Establish the complete-resource-set-first decision and canonical avatar package contract.
+- [x] Add canonical avatar manifest schema and validation-state vocabulary.
+- [ ] Evaluate complete licensed realistic avatar candidates (MakeHuman / MPFB are candidates, not assumed complete).
+- [ ] Evaluate complete licensed anime avatar candidates or assemble a dedicated anime package.
+- [ ] Select one canonical avatar per style only after geometry, UV, skin, rig, morphs, hair/clothing compatibility, export and redistribution checks.
+- [ ] Compute real mesh topology fingerprints and record exact vertex/triangle counts from acquired assets.
 - [ ] Define canonical semantic humanoid skeleton contract.
-- [ ] Select or generate a licensed realistic base humanoid body (MakeHuman / MPFB candidates).
-- [ ] Select or create a dedicated anime base body and face; do not treat material conversion as style conversion.
 - [ ] Define style-specific body profiles, face controls, morph targets, and body-region groups.
 - [ ] Support body proportions through morph targets or validated presets.
 - [ ] Define semantic face-control catalog with separate realistic/anime mappings.
