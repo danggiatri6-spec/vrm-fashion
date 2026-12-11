@@ -504,3 +504,19 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Asset pipeline CI run #64 passed.
 - Web/package CI run #191 passed all stages: Python asset tests, dependency installation, TypeScript typecheck, application unit tests and production build.
 - The Python suite reported 71 tests passed. Its log exposed a Pillow deprecation warning in one test assertion; the assertion was updated to use raw image bytes, and a fresh CI run is pending.
+
+## 2026-12-11 — Browser UV skin texture preview
+
+### Implementation
+- Added `apps/web/src/SkinTextureEditor.tsx` and connected it to the Skin workspace.
+- Users can load a local BaseColor image and one grayscale PNG mask for each of seven semantic regions (face, neck, torso, arms, hands, legs, feet), switch regions, toggle the overlay, adjust overlay opacity and export a diagnostic PNG preview.
+- The preview checks mask dimensions against the BaseColor dimensions and refuses to overlay mismatched images. Browser processing stays local; no texture is uploaded.
+- The Skin workspace now uses the central editor area; the left panel explains the workflow.
+
+### Explicit limitations
+- This is a 2D image-space overlay only. It does not project UV masks onto the imported VRM mesh, verify anatomical meaning, inspect UV islands/seams, modify BaseColor, create editable skin layers or perform anime stylization.
+- The exported PNG contains the colored diagnostic overlay and must not be used as a production skin texture.
+- No canonical Avatar or production UV mask package is bundled yet.
+
+### Verification
+- The previous Web/package CI #194 passed all stages before this UI change. A fresh CI run is required to verify the new React component and build.
