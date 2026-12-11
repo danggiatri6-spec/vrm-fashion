@@ -133,9 +133,9 @@ def convert_skin_texture(
 
     rgb = original.convert("RGB")
     smoothed = rgb.filter(ImageFilter.GaussianBlur(radius=smoothing)) if smoothing else rgb
-    stylized = _quantize_rgb(smoothed, levels)
-    stylized = ImageEnhance.Color(stylized).enhance(saturation)
-    stylized = ImageEnhance.Contrast(stylized).enhance(contrast)
+    color_adjusted = ImageEnhance.Color(smoothed).enhance(saturation)
+    contrast_adjusted = ImageEnhance.Contrast(color_adjusted).enhance(contrast)
+    stylized = _quantize_rgb(contrast_adjusted, levels)
     stylized = _blend_with_mask(rgb, stylized, mask).convert("RGBA")
     stylized.putalpha(original.getchannel("A"))
 
