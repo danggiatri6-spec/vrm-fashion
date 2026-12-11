@@ -534,3 +534,10 @@ This is the chronological engineering journal. Record factual progress only; dis
 - This is a deterministic posterization/stylization effect, not AI reconstruction, albedo extraction, seam repair, anatomy detection or production MToon authoring.
 - Exported preview PNG may include the purple overlay and is not a production skin texture.
 - Web CI is required to confirm the new workspace scripts and browser integration.
+
+### Skin-system package and browser preview refinement
+- Extracted the mask-weighted pixel stylizer into `packages/skin-system`; it validates inputs, preserves source alpha, does not mutate input buffers and is covered by four Vitest cases.
+- Root `npm run typecheck` and `npm test` now include the skin-system workspace.
+- The browser preview downsamples large source textures to a maximum 2048-pixel longest edge for bounded preview memory while requiring each mask's original dimensions to match the source texture.
+- The UI rejects masks that decode as colored or non-opaque pixels; the asset package validator remains the authoritative 8-bit grayscale PNG check.
+- Web/package CI #221 passed all stages after the package integration and preview downsampling. CI #222 is running against the final grayscale-input guard.
