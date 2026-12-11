@@ -36,6 +36,8 @@ Avatar · Skin · Face · Hair · Clothing · Accessories · Asset Library · Ex
 
 - [Architecture](docs/architecture.md)
 - [Dual-style system specification](docs/dual-style-system.md)
+- [Avatar Recipe schema](assets/catalog/avatar-recipe.schema.json)
+- [Two-style character example](examples/avatar-recipes/two-style-character.example.json)
 - [Roadmap](docs/roadmap.md)
 - [Resource catalog](docs/resource-catalog.md)
 
