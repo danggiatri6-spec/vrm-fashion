@@ -150,3 +150,46 @@ The repository now contains:
 - `assets/incoming/README.md`: staging-area rules.
 
 The pipeline deliberately does not infer licenses or claim that an OBJ/FBX is wearable. The next technical stages are MHCLO/OBJ ingestion, canonical skeleton mapping, weight transfer, GLB conversion, preview generation, and VRM validation.
+
+
+## Dual-style asset organization
+
+VRM Fashion is one application with two style-specific asset families and a shared compatibility layer. Organize curated assets using this logical taxonomy:
+
+```text
+assets/library/
+  shared/
+    rigs/
+    expressions/
+    poses/
+    accessories/
+    materials/
+  realistic/
+    bodies/
+    faces/
+    skins/
+    hair/
+    clothing/
+    shoes/
+  anime/
+    bodies/
+    faces/
+    skins/
+    hair/
+    clothing/
+    shoes/
+  incoming/
+  generated/
+```
+
+- `realistic`: assets authored and validated for realistic body proportions, face design, and PBR workflow.
+- `anime`: assets authored and validated for stylized body proportions, anime facial design, and MToon or declared stylized workflow.
+- `shared`: only assets independently validated for both styles. A common file format or humanoid bone naming alone does not establish cross-style compatibility.
+- `incoming`: uncurated source files with mandatory provenance sidecars.
+- `generated`: derived and normalized outputs, each linked to its source asset records.
+
+Every style-bound manifest should set `style` to `realistic` or `anime`; cross-style assets may use `shared` only after technical validation. Set `materialWorkflow` explicitly (for example `pbr-metallic-roughness` or `mtoon`). Record compatible body profiles for garments. Keep original source files and derived files linked by provenance; do not overwrite originals during conversion.
+
+The character/project model may keep realistic and anime variants under one character identity. Variants may share descriptive metadata and design intent, but mesh topology, UVs, textures, morph targets, weights, and fitted garments remain independently addressable unless compatibility is demonstrated.
+
+See [Dual-Style System Specification](dual-style-system.md) for the editor, runtime, and export contracts.
