@@ -25,25 +25,6 @@ def license_status(meta: dict) -> str:
     license_id = str(meta.get("licenseId", "UNKNOWN")).upper()
     if license_id not in LICENSES:
         raise ValueError(f"licenseId must be one of {sorted(LICENSES)}")
-    if license_id in {"UNKNOWN", "CUSTOM"}:
-        return "HOLD_FOR_LICENSE_REVIEW"
-    if license_id.endswith("-ND-4.0") or "-ND-" in license_id:
-        return "HOLD_FOR_LICENSE_REVIEW"
-    if meta.get("redistributionAllowed") is not True:
-        return "HOLD_FOR_LICENSE_REVIEW"
-    if meta.get("modificationAllowed") is not True:
-        return "HOLD_FOR_LICENSE_REVIEW"
-    if "-NC-" in license_id and meta.get("projectUse") != "non-commercial":
-        return "HOLD_FOR_LICENSE_REVIEW"
-    if license_id.startswith("CC-BY") and not str(meta.get("attribution", "")).strip():
-        return "HOLD_FOR_LICENSE_REVIEW"
-    return "READY_FOR_TECHNICAL_REVIEW"
-
-def license_status(meta: dict) -> str:
-    """Conservative distribution gate; never infer permissions from a free-download label."""
-    license_id = str(meta.get("licenseId", "UNKNOWN")).upper()
-    if license_id not in LICENSES:
-        raise ValueError(f"licenseId must be one of {sorted(LICENSES)}")
     if license_id in {"UNKNOWN", "CUSTOM"} or "-ND-" in license_id:
         return "HOLD_FOR_LICENSE_REVIEW"
     if meta.get("redistributionAllowed") is not True or meta.get("modificationAllowed") is not True:
