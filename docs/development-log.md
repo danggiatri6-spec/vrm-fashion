@@ -474,3 +474,17 @@ This is the chronological engineering journal. Record factual progress only; dis
 - Added an exact tonal-level quantizer and moved quantization after saturation/contrast adjustments so the requested palette size is retained.
 - Web/package CI run #176 passed its Python asset tests, dependency installation, TypeScript typecheck, application unit tests and production build; the workflow was completing its cleanup steps at the time of this entry.
 - The preceding run exposed a test assertion that correctly caught post-quantization contrast altering palette values; processing order was corrected before the passing run.
+
+## 2026-12-11 — UV semantic region mask foundation
+
+### Implementation
+- Added UV Region Mask Set v1 schema, documentation and a Pillow-based package validator.
+- Each mask set is bound to a specific body profile/version, UV profile/version and exact texture resolution; v1 defines face, neck, torso, arms, hands, legs and feet regions.
+- Validator checks safe relative paths and symlinks, PNG decoding, 8-bit grayscale mode, dimensions, non-empty masks, SHA-256, required region coverage and configurable non-zero pixel overlap.
+- Structural success is only READY_FOR_HUMAN_REVIEW. The validator never grants semantic approval; anatomical mask placement still requires review against the matching mesh and UV layout.
+- Added synthetic tests for valid packages, hash/dimension/channel mismatch, overlap, missing regions, traversal and empty masks.
+
+### Verification boundaries
+- No canonical avatar or real UV layout has been approved, so no production mask images are bundled or claimed as anatomically correct.
+- The validator does not generate masks, extract UV islands, inspect mesh anatomy, repair seams or test morph extremes.
+- License metadata is recorded as evidence, not treated as legal approval.
