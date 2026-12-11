@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "1.0.0",
+  "assetId": "example-anime-female-skin",
+  "displayName": "Example Anime Female Skin",
+  "style": "anime",
+  "bodyProfileId": "vf-female-base",
+  "bodyProfileVersion": "0.1.0",
+  "uvProfileId": "vf-female-uv",
+  "uvProfileVersion": "0.1.0",
+  "coverage": [
+    "face",
+    "neck",
+    "torso",
+    "arms",
+    "hands",
+    "legs",
+    "feet"
+  ],
+  "materialWorkflow": "mtoon",
+  "normalConvention": "opengl-y-plus",
+  "atlasLayout": "separate-face-body",
+  "textures": [
+    {
+      "role": "face-basecolor",
+      "file": "textures/face_basecolor.png",
+      "width": 2048,
+      "height": 2048,
+      "channels": "RGBA",
+      "colorSpace": "sRGB"
+    },
+    {
+      "role": "body-basecolor",
+      "file": "textures/body_basecolor.png",
+      "width": 2048,
+      "height": 2048,
+      "channels": "RGBA",
+      "colorSpace": "sRGB"
+    }
+  ],
+  "provenance": [
+    {
+      "creator": "REPLACE_WITH_CREATOR",
+      "sourceUrl": "https://example.org/source",
+      "licenseId": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "",
+      "retrievedAt": "YYYY-MM-DD",
+      "originalFilename": "REPLACE_ME.png",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "modificationAllowed": true,
+      "redistributionAllowed": true
+    }
+  ],
+  "curationStatus": "HOLD_FOR_LICENSE_REVIEW"
+}
