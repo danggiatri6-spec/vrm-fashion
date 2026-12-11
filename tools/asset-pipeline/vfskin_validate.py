@@ -121,7 +121,9 @@ def validate_package(package_root: Path) -> dict[str, Any]:
             issues.append(f"missing or invalid required field: {field}")
 
     coverage = manifest.get("coverage")
-    if not isinstance(coverage, list) or not REQUIRED_COVERAGE.issubset(set(coverage)):
+    if (not isinstance(coverage, list)
+            or not all(isinstance(item, str) for item in coverage)
+            or not REQUIRED_COVERAGE.issubset(set(coverage))):
         issues.append("coverage must include face, neck, torso, arms, hands, legs and feet")
 
     textures = manifest.get("textures")
@@ -153,6 +155,9 @@ def validate_package(package_root: Path) -> dict[str, Any]:
             issues.append(f"{prefix} has unsupported role: {role}")
         if texture.get("colorSpace") not in {"sRGB", "linear"}:
             issues.append(f"{prefix} has invalid colorSpace")
+        for dimension in ("width", "height"):
+            if type(texture.get(dimension)) is not int or texture[dimension] < 1:
+                issues.append(f"{prefix} {dimension} must be a positive integer")
         if role in seen_roles:
             issues.append(f"duplicate texture role: {role}")
         seen_roles.add(role)
