@@ -1,5 +1,6 @@
 import { useMemo, useRef, useState } from "react";
 import AvatarViewport from "./AvatarViewport";
+import SkinTextureEditor from "./SkinTextureEditor";
 import {
   controlsForStyle,
   groupControls,
@@ -141,8 +142,8 @@ export default function App() {
                 </section>
               ))}
             </>
-          ) : <div className="empty-workspace">
-            <span className="empty-icon">{workspace === "skin" ? "◈" : workspace === "hair" ? "⌁" : workspace === "clothing" ? "◇" : workspace === "library" ? "▦" : "⇧"}</span>
+          ) : workspace === "skin" ? <SkinTextureEditor /> : <div className="empty-workspace">
+            <span className="empty-icon">{workspace === "hair" ? "⌁" : workspace === "clothing" ? "◇" : workspace === "library" ? "▦" : "⇧"}</span>
             <h3>{workspaceItems.find((item) => item.id === workspace)?.label}模块</h3>
             <p>此工作区已纳入产品结构，具体资产编辑、资源导入和导出功能将在后续阶段实现。</p>
           </div>}
