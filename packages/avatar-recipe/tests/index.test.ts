@@ -27,7 +27,6 @@ describe("Avatar Recipe", () => {
     recipe.variants[1].variantId = recipe.variants[0].variantId;
     expect(() => parseAvatarRecipe(recipe)).toThrow("无效或重复");
   });
-});
 
   it("preserves equipped assets and optional variant metadata", () => {
     const recipe = createAvatarRecipe({ realistic: {}, anime: {} });
@@ -39,3 +38,4 @@ describe("Avatar Recipe", () => {
     expect(parsed.variants[0].equippedAssets[0].assetId).toBe("hair-v2");
     expect(parsed.variants[0].expressionPreset).toBe("neutral");
   });
+});
