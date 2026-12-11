@@ -43,7 +43,13 @@ Style-specific adapters provide body and face controls, supported material workf
 
 A style change on an existing avatar is not a material toggle. It creates or updates a sibling style variant through an explicit conversion workflow. Geometry, UVs, textures, morph targets, hair, and garment meshes may need replacement.
 
-## 3. Avatar composition
+## 3. Canonical avatar foundation
+
+Each supported style is built around a complete, validated canonical avatar resource set, not an abstract UV layout. The canonical package includes body/head geometry, UV sets, skin maps, humanoid rig and weights, face/body morph inventory, material definitions, hair and clothing compatibility contracts, export evidence, and per-component provenance. See [Canonical Avatar Standard v1](CANONICAL_AVATAR_STANDARD_V1.md) and [canonical avatar manifest schema](../assets/catalog/canonical-avatar.schema.json).
+
+Realistic and anime may use separate canonical meshes, UVs, morph targets, and wearable geometry. Both must implement the same editor-level contracts. A VRM import is only a candidate until it passes the complete-package gate. No profile may claim real topology counts, hashes, morph targets, or license permissions before the actual asset is inspected.
+
+## 4. Avatar composition
 
 An avatar variant is assembled from independently addressable components:
 
@@ -57,7 +63,7 @@ An avatar variant is assembled from independently addressable components:
 
 The base body remains the canonical skeleton owner for an avatar variant. Wearables declare compatible skeleton and body profiles and may use a retargeting/normalization step during import.
 
-## 4. Shared contracts and style-specific profiles
+## 5. Shared contracts and style-specific profiles
 
 Shared contracts include Avatar Recipe, project/variant identity, semantic humanoid bone mapping, wearable slots, body-region occlusion vocabulary, expression binding layer, spring-bone metadata, provenance, and export validation.
 
@@ -79,13 +85,13 @@ MakeHuman/MPFB are optional import and authoring sources, not runtime dependenci
 
 Changing a realistic material to MToon does not create an anime character. The anime profile requires suitable geometry, face design, and assets.
 
-## 5. Character identity and variants
+## 6. Character identity and variants
 
 A project may contain multiple avatar variants under one character identity, such as a realistic variant and an anime variant. Variants may share descriptive metadata, palette intent, hair/eye color choices, outfit concepts, and pose labels.
 
 Do not assume variants can share mesh topology, UVs, skin textures, morph targets, clothing geometry, or skinning weights. Each variant retains independent geometry and asset references.
 
-## 6. Clothing and body occlusion
+## 7. Clothing and body occlusion
 
 Clothing must not destructively edit the source body. Each garment declares body regions that can be hidden while equipped (for example torso, upper arms, or legs). The runtime combines active garment occlusion masks and restores regions when garments are removed.
 
@@ -97,13 +103,13 @@ Clipping mitigation is layered:
 3. corrective morphs / garment morph targets;
 4. optional runtime cloth simulation only where performance permits.
 
-## 7. Non-destructive face and body editing
+## 8. Non-destructive face and body editing
 
 Face and Body workspaces use a shared semantic control vocabulary with separate realistic/anime morph profiles. Authored morph targets are preferred; procedural deformation is restricted to asset-specific adapters with validated safe ranges. React owns parameter state and undo/redo history; Three.js applies morph influences without reloading the model. Source geometry remains unchanged. Morph profile schema: `assets/catalog/morph-profile.schema.json`; full specification: [Face and Body Morph System](face-body-morph-system.md).
 
 Face-shape controls are distinct from VRM expression states. Garments declare supported body-shape ranges and may provide corrective morphs; otherwise the editor warns about fit compatibility.
 
-## 7. Web runtime
+## 9. Web runtime
 
 The browser runtime should keep rendering independent from UI state. React owns editor state and commands; a Three.js adapter applies changes to the scene. Expensive geometry operations should be isolated from routine UI updates.
 
@@ -112,7 +118,7 @@ Initial target:
 - mobile viewing and lightweight edits later;
 - graceful capability checks for WebGL/WebGPU and memory constraints.
 
-## 9. Versioned asset manifest
+## 10. Versioned asset manifest
 
 Every body, face, skin, hair, garment, and accessory has a versioned manifest. Style-bound assets declare `realistic` or `anime`; only independently validated cross-style assets may declare `shared`.
 
@@ -129,7 +135,7 @@ Manifests record:
 
 Never distribute an asset unless its license and provenance are recorded.
 
-## 10. VRM export
+## 11. VRM export
 
 Export assembles the selected avatar variant and equipped assets, normalizes humanoid bone mappings, validates style-specific material support and expressions, and emits VRM 1.0 or GLB. The exporter must report unsupported or lossy features rather than silently dropping them.
 
@@ -142,7 +148,7 @@ Validation checklist:
 - texture dimensions and encoding;
 - asset license/provenance report.
 
-## 11. Candidate open-source foundations
+## 12. Candidate open-source foundations
 
 These are candidates for evaluation, not approved dependencies:
 
