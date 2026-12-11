@@ -13,18 +13,18 @@ import {
 } from "../../../packages/avatar-recipe/src/index";
 
 const STORAGE_KEY = "vrm-fashion.avatar-recipe.v1";
-const workspaceItems: { id: EditorWorkspace | "skin" | "hair" | "clothing" | "library" | "export"; label: string }[] = [
+function readStoredRecipe() {\n  try {\n    const raw = localStorage.getItem(STORAGE_KEY);\n    return raw ? parseAvatarRecipe(JSON.parse(raw)) : null;\n  } catch {\n    return null;\n  }\n}\n\nconst workspaceItems: { id: EditorWorkspace | "skin" | "hair" | "clothing" | "library" | "export"; label: string }[] = [
   { id: "face", label: "捏脸" }, { id: "body", label: "身材" }, { id: "skin", label: "皮肤" },
   { id: "hair", label: "头发" }, { id: "clothing", label: "服装" }, { id: "library", label: "资源库" }, { id: "export", label: "导出" },
 ];
 
 export default function App() {
-  const [style, setStyle] = useState<AvatarStyle>("realistic");
+  const [initialRecipe] = useState(readStoredRecipe);\n  const [style, setStyle] = useState<AvatarStyle>(initialRecipe?.variants[0]?.style ?? "realistic");
   const [workspace, setWorkspace] = useState<(typeof workspaceItems)[number]["id"]>("face");
-  const [valuesByStyle, setValuesByStyle] = useState<Record<AvatarStyle, Record<string, number>>>({ realistic: {}, anime: {} });
+  const [valuesByStyle, setValuesByStyle] = useState<Record<AvatarStyle, Record<string, number>>>(() => initialRecipe ? valuesFromRecipe(initialRecipe) : { realistic: {}, anime: {} });
   const [modelName, setModelName] = useState("");
-  const [displayName, setDisplayName] = useState("新角色");
-  const [notice, setNotice] = useState("参数会分别保存在写实和动漫变体中。模型变形仍需等待经过验证的 Morph Profile。");
+  const [displayName, setDisplayName] = useState(initialRecipe?.displayName ?? "新角色");
+  const [notice, setNotice] = useState(initialRecipe ? "已从本地浏览器恢复上次保存的 Avatar Recipe。" : "参数会分别保存在写实和动漫变体中。模型变形仍需等待经过验证的 Morph Profile。");
   const fileInput = useRef<HTMLInputElement>(null);
   const values = valuesByStyle[style];
 
