@@ -89,3 +89,7 @@ h2{font-size:16px;margin:5px 0 0;font-weight:600}
 .skin-editor-message{font-size:11px;color:#cfc3ef;line-height:1.5}
 .skin-editor-warning{font-size:10px;line-height:1.65;color:#d8c69c;background:#302b21;border:1px solid #4d432f;border-radius:7px;padding:10px}
 @media(max-width:700px){.skin-editor{padding:12px}.skin-region-list{grid-template-columns:repeat(4,minmax(0,1fr))}.skin-canvas-wrap{min-height:180px}}
+
+.skin-editor{flex:1;overflow:auto}
+.skin-canvas-wrap{flex:1;max-height:none}
+.skin-workspace-help{padding:24px 12px}
