@@ -7,6 +7,7 @@ an MHCLO file is an unverified declaration and never grants publication status.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import re
@@ -14,6 +15,7 @@ from pathlib import Path, PureWindowsPath
 
 MAX_FILE_BYTES = 64 * 1024 * 1024
 MAX_VERTEX_MAPPINGS = 2_000_000
+MAX_DELETE_VERTICES = 2_000_000
 LICENSE_LINE = re.compile(r"^\s*#\s*license\s*[:=]?\s*(.*?)\s*$", re.IGNORECASE)
 AUTHOR_LINE = re.compile(r"^\s*#\s*author\s*[:=]?\s*(.*?)\s*$", re.IGNORECASE)
 DESCRIPTION_LINE = re.compile(r"^\s*#\s*description\s*[:=]?\s*(.*?)\s*$", re.IGNORECASE)
@@ -92,10 +94,14 @@ def _parse_delete_indices(tokens: list[str]) -> list[int]:
                 raise MhcloError("delete_verts range end must be an integer") from exc
             if end < start:
                 raise MhcloError("delete_verts range end precedes its start")
+            if end - start + 1 > MAX_DELETE_VERTICES or len(result) + end - start + 1 > MAX_DELETE_VERTICES:
+                raise MhcloError("delete_verts exceeds the safety limit")
             result.extend(range(start, end + 1))
             index += 3
         else:
             result.append(start)
+            if len(result) > MAX_DELETE_VERTICES:
+                raise MhcloError("delete_verts exceeds the safety limit")
             index += 1
     return result
 
@@ -253,7 +259,7 @@ def parse_mhclo(path: Path) -> dict:
     return {
         "schemaVersion": "1.0.0",
         "sourceFile": source.name,
-        "sourceSha256": __import__("hashlib").sha256(source.read_bytes()).hexdigest(),
+        "sourceSha256": hashlib.sha256(source.read_bytes()).hexdigest(),
         "metadata": metadata,
         "references": {
             "obj": obj_reference,
@@ -286,10 +292,11 @@ def main(argv=None):
         args.output.write_text(rendered, encoding="utf-8")
     else:
         print(rendered, end="")
+    import sys
     print(
         f"Parsed {report['vertexMappingCount']} vertex mappings; "
         f"{report['deleteVertexCount']} deleted base vertices.",
-        file=__import__("sys").stderr,
+        file=sys.stderr,
     )
     return 0
 
