@@ -283,3 +283,20 @@ This is the chronological engineering journal. Record factual progress only; dis
 - The preceding CI run confirmed the web app, editor-model, and morph-runtime typechecks passed; it then failed on the Avatar Recipe test import path.
 - Asset Pipeline unit-test workflow run #38 completed successfully.
 - Web and package CI run #87 is the current validation for these corrections; its final result has not yet been confirmed. Do not treat the build as green until all steps complete.
+
+
+## 2026-12-11 — Blender avatar technical evidence inspector
+
+### Implementation
+- Added `tools/asset-pipeline/inspect_avatar_blender.py`, designed to run inside Blender's bundled Python.
+- Supports source scene loading for `.blend`, `.glb`, `.gltf`, `.fbx`, and `.obj`.
+- Inventories mesh/edge/polygon/triangle counts, index-connectivity topology fingerprints, UV layer names and coordinate bounds, shape-key names/ranges, vertex groups and weight coverage counts, material image-node references, and armature bone hierarchies.
+- Added pure-Python tests for topology fingerprint stability under polygon rotation/winding and sensitivity to connectivity changes.
+- Documented the command and evidence limitations in the asset-pipeline README.
+- Fixed JSON report newline output in the source-package inventory tool.
+
+### Verification and limitations
+- Pure helper tests are included in the existing asset-pipeline unittest discovery.
+- Blender is not installed in the GitHub Actions job; no real Blender import/smoke test has yet been run.
+- The inspector reports technical evidence only. It cannot certify semantic UV coverage, deformation quality, PBR correctness, licensing, or redistribution rights.
+- No MakeHuman/MPFB2 binary source package has been downloaded or inspected; no canonical avatar is approved.
