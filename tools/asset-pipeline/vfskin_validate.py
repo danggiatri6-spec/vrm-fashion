@@ -183,8 +183,9 @@ def validate_package(package_root: Path) -> dict[str, Any]:
     if issues:
         effective_status = "HOLD_FOR_LICENSE_REVIEW"
 
+    passed_gate = not issues and effective_status == "READY_FOR_TECHNICAL_REVIEW"
     return {
-        "valid": not issues,
+        "valid": passed_gate,
         "assetId": manifest.get("assetId"),
         "issues": issues,
         "warnings": warnings,
