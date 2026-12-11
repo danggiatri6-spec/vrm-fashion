@@ -34,6 +34,7 @@ export type MorphApplyReport = {
   appliedControls: string[];
   unsupportedControls: string[];
   missingTargets: string[];
+  profileErrors: string[];
 };
 
 export type MorphValues = Record<string, number>;
@@ -102,6 +103,15 @@ export function applyMorphValues(
   profile: MorphProfile,
   values: MorphValues,
 ): MorphApplyReport {
+  const validation = validateMorphProfile(profile);
+  if (!validation.valid) {
+    return {
+      appliedControls: [],
+      unsupportedControls: Object.keys(values),
+      missingTargets: [],
+      profileErrors: validation.errors,
+    };
+  }
   const dictionary = host.morphTargetDictionary ?? {};
   const influences = host.morphTargetInfluences;
   if (!influences) {
@@ -109,6 +119,7 @@ export function applyMorphValues(
       appliedControls: [],
       unsupportedControls: Object.keys(values),
       missingTargets: [],
+      profileErrors: [],
     };
   }
 
@@ -155,6 +166,7 @@ export function applyMorphValues(
     appliedControls,
     unsupportedControls: [...new Set(unsupportedControls)],
     missingTargets: [...new Set(missingTargets)],
+    profileErrors: [],
   };
 }
 
