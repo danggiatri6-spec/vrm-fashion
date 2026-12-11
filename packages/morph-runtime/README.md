@@ -13,7 +13,7 @@ Pass those fields as a `MorphTargetHost`, together with the selected style/body-
 
 `applyMorphValues` resets only the targets owned by the selected profile before applying the new snapshot. This prevents cumulative drift while leaving unrelated VRM expression targets untouched.
 
-`MorphHistory` provides immutable snapshots for slider changes, reset, undo, and redo. The UI should coalesce high-frequency pointer updates before committing history entries; do not create one undo item per rendered frame.
+`MorphHistory` provides immutable snapshots for slider changes, reset, undo, and redo. For a slider drag, call `beginEdit()` once, call `preview()` for pointer updates, then call `commitEdit()` on release. Call `cancelEdit()` to revert a cancelled gesture. This makes a full drag one undo step rather than one entry per rendered frame.
 
 ## Important limitations
 
