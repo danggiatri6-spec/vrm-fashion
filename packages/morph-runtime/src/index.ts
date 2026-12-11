@@ -12,6 +12,12 @@ export type MorphMapping = {
 
 export type MorphControl = {
   controlId: string;
+  group: string;
+  labelKey: string;
+  step?: number;
+  symmetric?: boolean;
+  unit?: string;
+  supportedBodyProfiles?: string[];
   min: number;
   max: number;
   default: number;
@@ -22,6 +28,7 @@ export type MorphProfile = {
   profileId: string;
   schemaVersion: string;
   style: "realistic" | "anime";
+  assetProfile: string;
   controls: MorphControl[];
 };
 
@@ -55,6 +62,7 @@ export type MorphProfileValidation = {
 export function validateMorphProfile(profile: MorphProfile): MorphProfileValidation {
   const errors: string[] = [];
   if (!profile.profileId.trim()) errors.push("profileId must not be empty");
+  if (!profile.assetProfile.trim()) errors.push("assetProfile must not be empty");
   if (profile.schemaVersion !== "1.0.0") errors.push("unsupported schemaVersion");
   if (profile.style !== "realistic" && profile.style !== "anime") errors.push("style must be realistic or anime");
   if (!Array.isArray(profile.controls)) errors.push("controls must be an array");
@@ -64,6 +72,11 @@ export function validateMorphProfile(profile: MorphProfile): MorphProfileValidat
   for (const [index, control] of (Array.isArray(profile.controls) ? profile.controls : []).entries()) {
     const prefix = `controls[${index}]`;
     if (!control.controlId.trim()) errors.push(`${prefix}.controlId must not be empty`);
+    if (!control.group.trim()) errors.push(`${prefix}.group must not be empty`);
+    if (!control.labelKey.trim()) errors.push(`${prefix}.labelKey must not be empty`);
+    if (control.step !== undefined && (!Number.isFinite(control.step) || control.step <= 0)) {
+      errors.push(`${prefix}.step must be a positive finite number`);
+    }
     if (controlIds.has(control.controlId)) errors.push(`duplicate controlId: ${control.controlId}`);
     controlIds.add(control.controlId);
     if (![control.min, control.max, control.default].every(Number.isFinite)) {
