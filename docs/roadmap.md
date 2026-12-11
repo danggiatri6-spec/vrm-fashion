@@ -28,8 +28,11 @@
 
 - [x] Establish the complete-resource-set-first decision and canonical avatar package contract.
 - [x] Add canonical avatar manifest schema and validation-state vocabulary.
-- [ ] Evaluate complete licensed realistic avatar candidates (MakeHuman / MPFB are candidates, not assumed complete).
-- [ ] Evaluate complete licensed anime avatar candidates or assemble a dedicated anime package.
+- [x] Research and shortlist complete realistic avatar foundations; MPFB2/MakeHuman CC0 asset system is the primary candidate pending binary validation.
+- [ ] Acquire and validate the MPFB2/MakeHuman CC0 asset set and test VRM/GLB export.
+- [ ] Audit the VRM Avatar Maker and HumanForge asset pipelines as implementation references.
+- [x] Initial anime candidate search: no complete package yet meets the canonical gate; VRoid sample models are excluded because their terms prohibit use in a character-creation service.
+- [ ] Continue searching for a complete, redistributable anime avatar package or author a project-owned full package from individually cleared components.
 - [ ] Select one canonical avatar per style only after geometry, UV, skin, rig, morphs, hair/clothing compatibility, export and redistribution checks.
 - [ ] Compute real mesh topology fingerprints and record exact vertex/triangle counts from acquired assets.
 - [ ] Define canonical semantic humanoid skeleton contract.
