@@ -379,3 +379,6 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification status
 - The new Python tests are committed but a fresh Asset pipeline CI result has not yet been confirmed.
 - No actual upstream MHCLO/OBJ package has been downloaded or used for a real-world compatibility smoke test.
+
+- Follow-up hardening preserves legacy free-form license/copyright comments for human review without auto-classifying them, rejects a symlinked MHCLO source, ignores fields beyond the documented nine-value weighted mapping, caps delete-range expansion, and treats the MHW filename field as an informational hint per MPFB's format reference.
+- Added regression tests for legacy license comments, MHW hint semantics, ignored extra mapping fields, and symlinked source files.
