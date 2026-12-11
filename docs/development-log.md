@@ -519,4 +519,4 @@ This is the chronological engineering journal. Record factual progress only; dis
 - No canonical Avatar or production UV mask package is bundled yet.
 
 ### Verification
-- The previous Web/package CI #194 passed all stages before this UI change. A fresh CI run is required to verify the new React component and build.
+- Web/package CI #200 passed after the UI change: Python asset tests, dependency installation, TypeScript typecheck, application unit tests and production build all succeeded.
