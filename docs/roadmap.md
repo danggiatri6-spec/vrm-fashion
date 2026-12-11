@@ -35,6 +35,11 @@
 - [ ] Continue searching for a complete, redistributable anime avatar package or author a project-owned full package from individually cleared components.
 - [ ] Select one canonical body topology/UV/rig foundation shared by both styles after geometry, skin, morph, garment-fit, export and redistribution checks.
 - [ ] Prove realistic and anime silhouettes can both be achieved on the same canonical topology before freezing the body profile.
+- [x] Specify same-mesh realistic-to-anime conversion levels and non-destructive variant behavior.
+- [x] Specify UV-preserving anime skin texture conversion, color-space rules, seam review and derivative-license gates.
+- [ ] Implement same-mesh compatibility checks for topology, UV coordinates, vertex order, rig and skin weights.
+- [ ] Implement non-destructive anime skin texture preview/conversion pipeline.
+- [ ] Validate anime morph ranges on an acquired canonical body; keep extreme topology-changing archetypes on a separate component/profile path.
 - [ ] Compute real mesh topology fingerprints and record exact vertex/triangle counts from acquired assets.
 - [ ] Define canonical semantic humanoid skeleton contract.
 - [ ] Define style-specific body profiles, face controls, morph targets, and body-region groups.
