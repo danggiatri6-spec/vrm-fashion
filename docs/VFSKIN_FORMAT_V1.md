@@ -101,6 +101,10 @@ Only `PUBLISHED` assets may appear in the bundled template library. Keep code li
 - [ ] VRM preview tested in both the editor and an independent VRM viewer.
 - [ ] SHA-256 hashes and attribution notices generated.
 
-## 9. Non-goals for v1
+## 9. Validator implementation status
+
+The current command-line validator is an initial safety/metadata gate, not a complete image decoder or a replacement for JSON Schema validation. It currently accepts PNG only and checks the file signature, IHDR dimensions, and channel count. It does not yet verify compressed pixel data, CRCs, color profiles, UV alignment, seams, or rendered material behavior. WebP support remains specified as a format capability but is not accepted by the current validator.
+
+## 10. Non-goals for v1
 
 VFSkin v1 does not promise automatic conversion between unrelated topologies, automatic anatomical reconstruction from a single image, or compatibility with every third-party VRM. Such conversion requires a separately validated mesh/UV adapter.
