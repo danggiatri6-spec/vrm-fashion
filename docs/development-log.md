@@ -345,3 +345,8 @@ This is the chronological engineering journal. Record factual progress only; dis
 - This is a source/license research result only. No asset archive has been downloaded, hashed, unpacked, or inspected in this turn.
 - MPFB2/MakeHuman remains the primary realistic candidate, not an approved canonical avatar.
 - No anime canonical candidate has yet met the complete-avatar package gate.
+
+
+### License inventory correction
+- A second pass through the official asset-pack index showed that CC-BY is broader than animal/furry targets and eye materials: it also includes several clothing, hair, footwear and accessory packs (for example Hair 02/03, Dress 02/03, Pants 02/03, Shirts 02/03, Shoes 02/03, and selected hats/jewelry/masks).
+- Corrected the resource catalog and canonical-candidate notes so the CC0-only pack does not accidentally absorb those CC-BY items.
