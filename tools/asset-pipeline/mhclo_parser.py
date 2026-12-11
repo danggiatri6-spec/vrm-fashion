@@ -168,7 +168,7 @@ def parse_mhclo(path: Path) -> dict:
 
         if section == "verts":
             try:
-                numeric = [float(value) for value in parts]
+                numeric = [float(value) for value in parts[:9]]
             except ValueError:
                 section = None
                 # MHCLO section terminators are discarded, not reinterpreted.
@@ -194,8 +194,6 @@ def parse_mhclo(path: Path) -> dict:
                     raise MhcloError(f"line {line_number}: base vertex indices must be non-negative integers")
                 weights = numeric[3:6]
                 offset_raw = numeric[6:9]
-                if any(not math.isfinite(value) for value in numeric[:9]):
-                    raise MhcloError(f"line {line_number}: vertex mapping contains non-finite values")
                 if any(weight < 0 for weight in weights) or not math.isclose(sum(weights), 1.0, abs_tol=1e-4):
                     raise MhcloError(f"line {line_number}: barycentric weights must be non-negative and sum to 1")
                 # MakeHuman stores offsets in Y-up/Z-depth; convert to Blender Z-up.
