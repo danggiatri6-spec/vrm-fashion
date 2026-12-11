@@ -83,3 +83,42 @@ Each packaged asset must have a sidecar JSON manifest with:
 - `optional`: large source libraries and high-resolution textures; opt-in download with clear size and license display.
 
 The goal is a rich out-of-box library without making the initial web application download unnecessarily huge.
+
+
+## Additional source candidates (per-item review required)
+
+| Source | Useful categories | Redistribution notes | Status |
+|---|---|---|---|
+| Sketchfab downloadable CC assets | Hair, clothing, shoes, accessories, rigged characters | Do not mirror the whole platform. Download API requires user authentication; model attribution and license must travel with downstream use. Each model's exact CC license must be checked. | Connector/importer candidate only |
+| Mint free 3D model collections | Standalone clothing, shoes, accessories, some human and stylized models | The collection pages currently describe listed models as CC0, but verify the exact model page, source provenance, and download terms before adding any file to a shipped pack. Standalone props are not automatically wearable/rigged garments. | Candidate; not yet approved for bundled pack |
+
+Links:
+- Sketchfab license agreement: https://sketchfab.com/licenses
+- Sketchfab Download API guidelines: https://sketchfab.com/developers/download-api/guidelines
+- Sketchfab Download API flow: https://sketchfab.com/developers/download-api/downloading-models
+- Mint clothing and wearable collection: https://mint.gg/free-3d-models/collection/clothing-shoes-and-wearables
+- Mint human collection: https://mint.gg/free-3d-models/collection/realistic-humans
+
+## Important distinction: a model is not necessarily wearable clothing
+
+A large public model library may contain millions of props, static fashion displays, or clothed people, but that does not make them avatar-ready garments. For the VRM wardrobe, prioritize assets that have:
+- a garment-only mesh (not a full-body posed character);
+- a usable UV/material layout;
+- skinning weights compatible with the canonical humanoid rig, or enough source geometry to rig and weight-transfer it;
+- a documented body-size range or fitting reference;
+- body-region occlusion metadata;
+- a license that permits redistribution as a reusable asset.
+
+Static shoes, glasses, bags, hats, and jewelry can be packaged as rigid accessories after validation. Garments that are not rigged must go through the Blender fitting/weight-transfer pipeline before being marked as wearable.
+
+## Download and curation workflow
+
+1. Fetch source metadata and the exact license record.
+2. Download only items that permit redistribution.
+3. Scan archive paths and file types; reject unsafe archives and unexpected executables.
+4. Convert source formats to GLB where appropriate, retaining original source files in the source archive when allowed.
+5. Normalize scale, axes, skeleton names, materials, and texture sizes.
+6. Generate previews and calculate SHA-256 hashes.
+7. Validate in the browser viewer and test equip/unequip.
+8. Write the per-asset manifest and license notice.
+9. Publish the curated pack as a versioned release or Git LFS pack.
