@@ -350,3 +350,11 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### License inventory correction
 - A second pass through the official asset-pack index showed that CC-BY is broader than animal/furry targets and eye materials: it also includes several clothing, hair, footwear and accessory packs (for example Hair 02/03, Dress 02/03, Pants 02/03, Shirts 02/03, Shoes 02/03, and selected hats/jewelry/masks).
 - Corrected the resource catalog and canonical-candidate notes so the CC0-only pack does not accidentally absorb those CC-BY items.
+
+
+## 2026-12-11 — Anime base-mesh candidate review
+
+- Reviewed AniForge's public README and base-mesh specification. It documents ten CC0 rigged starter characters (five KayKit Adventurers and five Quaternius humanoids) and a useful Blender 4.2+ NPR/procedural workflow.
+- The existing imported-base route is limited to height and material/lighting changes; it does not currently provide body-ratio editing or independently swappable hair/clothing. Blink/Smile/Mouth_Open keys are heuristic additions, not a complete morph library.
+- Added AniForge as a technical reference and possible source of CC0 anime starting assets, but explicitly rejected it as an already-complete canonical avatar package.
+- No AniForge/KayKit/Quaternius binary assets were downloaded or inspected. Any chosen base still requires file-level license verification, Blender audit, morph authoring, wearable separation, and VRM export validation.
