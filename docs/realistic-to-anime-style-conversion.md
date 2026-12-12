@@ -205,3 +205,10 @@ Added a versioned overlay-stack contract in `assets/catalog/skin-overlay-stack.s
 A stack is bound to an exact body profile/version, UV profile/version, resolution and sRGB color space. Each layer has a stable ID, kind (makeup, freckles, tattoo, scar, detail or custom), texture and optional mask paths/hashes, enabled state, opacity, blend mode, explicit ordering, source license/rights and review status. The runtime helper sorts by layer order and derives the active layer list without changing the original BaseColor.
 
 The current implementation validates metadata only. It does not decode layer images, render blend modes, validate mask dimensions/hashes against bytes, project layers to the mesh or verify anatomical placement. The stack and every imported layer remain subject to human and license review; stack approval cannot override an unapproved layer.
+
+
+### RGBA overlay compositing implementation (2026-12-12)
+
+The skin-system package now includes a non-destructive straight-alpha RGBA compositor. It supports normal, multiply, screen and add blending, per-layer opacity, source alpha and optional opaque grayscale masks. Layers are applied in the supplied order; callers can sort manifest layers by their explicit order. Input BaseColor and overlay buffers are never mutated.
+
+The current implementation composites 8-bit sRGB channel values directly; it is not linear-light color-managed compositing. It expects decoded buffers at the exact same dimensions and does not decode files, verify declared SHA-256 values, create UV masks, or validate placement on a 3D avatar. Browser controls and real-avatar validation are still pending.
