@@ -36,6 +36,13 @@ export function compositeRgbaOverlay(
   if (base.length % 4 !== 0) throw new Error("Base texture must contain RGBA pixels.");
   assertRgba("Overlay", overlay.pixels, base.length);
   if (overlay.mask) assertRgba("Mask", overlay.mask, base.length);
+  if (overlay.mask) {
+    for (let i = 0; i < overlay.mask.length; i += 4) {
+      if (overlay.mask[i] !== overlay.mask[i + 1] || overlay.mask[i + 1] !== overlay.mask[i + 2] || overlay.mask[i + 3] !== 255) {
+        throw new Error("Overlay mask must be opaque grayscale RGBA.");
+      }
+    }
+  }
   if (!Number.isFinite(overlay.opacity) || overlay.opacity < 0 || overlay.opacity > 1) {
     throw new Error("Overlay opacity must be between 0 and 1.");
   }
