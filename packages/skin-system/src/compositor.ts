@@ -84,6 +84,6 @@ export function compositeSkinOverlayStack(
 }
 
 /** Convert validated manifest entries to render order; pixel buffers must be supplied by the caller. */
-export function orderOverlayLayers<T extends Pick<SkinOverlayLayer, "order" | "enabled" | "opacity">>(layers: readonly T[]): T[] {
+export function orderOverlayLayers<T extends Pick<SkinOverlayLayer, "order">>(layers: readonly T[]): T[] {
   return [...layers].sort((a, b) => a.order - b.order);
 }
