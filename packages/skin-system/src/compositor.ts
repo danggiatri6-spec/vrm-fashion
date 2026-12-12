@@ -78,7 +78,7 @@ export function compositeSkinOverlayStack(
   layers: readonly RgbaOverlayPixels[],
 ): Uint8ClampedArray {
   if (base.length % 4 !== 0) throw new Error("Base texture must contain RGBA pixels.");
-  let output = new Uint8ClampedArray(base);
+  let output: Uint8ClampedArray<ArrayBufferLike> = new Uint8ClampedArray(base);
   for (const layer of layers) output = compositeRgbaOverlay(output, layer);
   return output;
 }
