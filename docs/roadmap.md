@@ -114,3 +114,13 @@
 ## Face and body editing specification
 
 See [Non-Destructive Face and Body Morph System](face-body-morph-system.md) and [editor-model package](../packages/editor-model/README.md). Semantic controls and normalization are implemented as a standalone TypeScript package; browser controls and real mesh mappings remain unimplemented.
+
+## Skin overlay implementation status
+
+- [x] Define versioned non-destructive skin overlay stack manifest.
+- [x] Validate layer metadata, file paths, hash declarations, blend modes, ordering, rights and review state.
+- [x] Implement RGBA compositor core with normal, multiply, screen and add blend modes, layer opacity and grayscale masks.
+- [ ] Build browser UI to add/remove/reorder layers and edit opacity, visibility and blend mode.
+- [ ] Decode and dimension-check imported overlay and mask images against the exact BaseColor resolution.
+- [ ] Persist and reload overlay stacks in Avatar Recipe/project files.
+- [ ] Validate overlay appearance on a real canonical Avatar UV and inspect seams in 3D.
