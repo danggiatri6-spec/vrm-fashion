@@ -12,6 +12,8 @@
     "vitest": "^2.1.8"
   },
   "exports": {
-    "./src/index.ts": "./src/index.ts"
+    "./src/index.ts": "./src/index.ts",
+    "./src/compositor.ts": "./src/compositor.ts",
+    "./src/overlay-stack.ts": "./src/overlay-stack.ts"
   }
 }
