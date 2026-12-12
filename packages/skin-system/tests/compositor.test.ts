@@ -22,6 +22,15 @@ describe("skin overlay compositor", () => {
     expect([...disabled]).toEqual([...base]);
   });
 
+  it("rejects colored or transparent masks", () => {
+    const base = new Uint8ClampedArray([100, 100, 100, 255]);
+    const overlay = new Uint8ClampedArray([200, 0, 0, 255]);
+    const colored = new Uint8ClampedArray([255, 0, 0, 255]);
+    const transparent = new Uint8ClampedArray([128, 128, 128, 128]);
+    expect(() => compositeRgbaOverlay(base, { layerId: "bad-mask", pixels: overlay, mask: colored, opacity: 1, blendMode: "normal" })).toThrow("opaque grayscale");
+    expect(() => compositeRgbaOverlay(base, { layerId: "bad-alpha", pixels: overlay, mask: transparent, opacity: 1, blendMode: "normal" })).toThrow("opaque grayscale");
+  });
+
   it("supports multiply, screen and add blend modes", () => {
     const base = new Uint8ClampedArray([100, 100, 100, 255]);
     const overlay = new Uint8ClampedArray([200, 200, 200, 255]);
