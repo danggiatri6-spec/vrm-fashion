@@ -555,3 +555,16 @@ This is the chronological engineering journal. Record factual progress only; dis
 ### Verification status
 - Implementation and tests are committed to the feature branch. GitHub Actions must complete before the new tests are considered passing.
 - No browser layer-stack UI, image compositing engine or real-avatar UV overlay validation is claimed.
+
+## 2026-12-12 — RGBA skin overlay compositor foundation
+
+### Implementation
+- Added `packages/skin-system/src/compositor.ts` for non-destructive straight-alpha RGBA compositing.
+- Supports normal, multiply, screen and add blend modes, per-layer opacity, source alpha and optional opaque grayscale masks.
+- Applies overlays in supplied order and returns new buffers; BaseColor and layer inputs are not mutated.
+- Added six compositor test cases covering blend modes, partial/zero masks, disabled layers, transparent destinations, ordering, invalid buffers/opacity and mask format.
+- Explicitly documented that current blend math operates on 8-bit sRGB values, not linear-light color space.
+
+### Verification status
+- GitHub Actions was triggered for the compositor and mask-validation changes; the newest run is queued/in progress at the time of this entry.
+- This is a pixel-processing core only. Browser layer controls, image decoding/resampling, file hash verification, saved layer-stack integration and real-avatar UV validation remain pending.
